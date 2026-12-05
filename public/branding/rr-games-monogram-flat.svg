@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Pure Flat Architectural Octagonal Twin-R Monogram -->
+  <path d="M36 8H84L112 36V84L84 112H36L8 84V36L36 8Z" stroke="#E8E4DA" stroke-width="4.5" fill="#0F0F0E"/>
+  <!-- Recessed Warm Brass R -->
+  <path fill-rule="evenodd" clip-rule="evenodd"
+    d="M48 30H74C88 30 94 37 94 48C94 58 88 64 77 66L95 90H81L66 67H60V90H48V30ZM60 40V57H72C78.5 57 82 54 82 48.5C82 43 78.5 40 72 40H60Z"
+    fill="#C4A46B"/>
+  <!-- Crisp Separation Cut -->
+  <path fill-rule="evenodd" clip-rule="evenodd" transform="translate(2.5, 0)"
+    d="M27 30H53C67 30 73 37 73 48C73 58 67 64 56 66L74 90H60L45 67H39V90H27V30ZM39 40V57H51C57.5 57 61 54 61 48.5C61 43 57.5 40 51 40H39Z"
+    fill="#0F0F0E"/>
+  <!-- Foreground Warm Off-White R -->
+  <path fill-rule="evenodd" clip-rule="evenodd"
+    d="M27 30H53C67 30 73 37 73 48C73 58 67 64 56 66L74 90H60L45 67H39V90H27V30ZM39 40V57H51C57.5 57 61 54 61 48.5C61 43 57.5 40 51 40H39Z"
+    fill="#F0EDE6"/>
+</svg>

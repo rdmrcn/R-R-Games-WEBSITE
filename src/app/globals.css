@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* R&R Games — Restrained Architectural Studio Palette (Zero Blue) */
+  --color-studio-bg: #0b0b0a;
+  --color-studio-surface: #131311;
+  --color-studio-elevated: #1b1a18;
+  --color-studio-ink: #eeece6;
+  --color-studio-muted: #928f87;
+  --color-studio-rule: #282724;
+  --color-studio-brass: #c4a46b;
+
+  /* Backrooms: Lost In Time — M.E.G. Archival Paper, Ochre, Olive & Charcoal */
+  --color-archive-paper: #efe9d8;
+  --color-archive-ivory: #f6f2e6;
+  --color-archive-cream: #e4dcc4;
+  --color-archive-ochre: #cbb67c;
+  --color-archive-amber: #a87628;
+  --color-archive-olive: #4c523c;
+  --color-archive-olive-muted: #666c54;
+  --color-archive-grey: #6b685f;
+  --color-archive-rule: #cec6b0;
+  --color-archive-ink: #1a1916;
+  --color-archive-ink-soft: #43413a;
+  --color-archive-dark: #11110f;
+  --color-archive-dark-panel: #181714;
+  --color-archive-dark-rule: #2b2924;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0b0b0a;
+  color: #eeece6;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle matte paper grain for printed M.E.G. archival sections */
+.archive-paper-texture {
+  background-color: #efe9d8;
+  background-image: radial-gradient(rgba(26, 25, 22, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Subtle dark industrial micro-rule for charcoal archival sections */
+.archive-dark-rule-bg {
+  background-color: #11110f;
+}
+
+/* Subtle horizontal caution stripe in muted ochre/charcoal (never neon) */
+.archive-caution-bar {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(168, 118, 40, 0.16),
+    rgba(168, 118, 40, 0.16) 7px,
+    transparent 7px,
+    transparent 14px
+  );
+}
+
+/* Hide scrollbars cleanly on touch-scrollable strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

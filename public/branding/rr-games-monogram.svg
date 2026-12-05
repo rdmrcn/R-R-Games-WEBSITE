@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="rr-rim" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F7FA"/>
+      <stop offset="32%" stop-color="#A5AEBC"/>
+      <stop offset="68%" stop-color="#4A5260"/>
+      <stop offset="100%" stop-color="#C8CFD9"/>
+    </linearGradient>
+    <linearGradient id="rr-obsidian" x1="18" y1="14" x2="102" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#222630"/>
+      <stop offset="48%" stop-color="#12151C"/>
+      <stop offset="100%" stop-color="#090B0F"/>
+    </linearGradient>
+    <linearGradient id="rr-inner-rim" x1="20" y1="16" x2="100" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#D4B886" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="rr-gold-face" x1="48" y1="28" x2="94" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6E5BD"/>
+      <stop offset="35%" stop-color="#D9BC84"/>
+      <stop offset="72%" stop-color="#AE8B4D"/>
+      <stop offset="100%" stop-color="#D6B97E"/>
+    </linearGradient>
+    <linearGradient id="rr-gold-depth" x1="48" y1="30" x2="96" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6F5629"/>
+      <stop offset="100%" stop-color="#3E2F14"/>
+    </linearGradient>
+    <linearGradient id="rr-silver-face" x1="27" y1="28" x2="74" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="38%" stop-color="#D8DDE5"/>
+      <stop offset="72%" stop-color="#98A2B2"/>
+      <stop offset="100%" stop-color="#CFD6E0"/>
+    </linearGradient>
+    <linearGradient id="rr-silver-depth" x1="27" y1="30" x2="76" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B6473"/>
+      <stop offset="100%" stop-color="#272C36"/>
+    </linearGradient>
+    <filter id="rr-drop" x="-16%" y="-14%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="3.5" stdDeviation="2.8" flood-color="#000000" flood-opacity="0.72"/>
+    </filter>
+    <filter id="rr-badge-shadow" x="-12%" y="-12%" width="128%" height="132%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Chamfered Octagonal Metallic Monolith -->
+  <g filter="url(#rr-badge-shadow)">
+    <path d="M36 8H84L112 36V84L84 112H36L8 84V36L36 8Z" fill="url(#rr-rim)"/>
+    <path d="M38.5 13H81.5L107 38.5V81.5L81.5 107H38.5L13 81.5V38.5L38.5 13Z" fill="url(#rr-obsidian)"/>
+    <path d="M40 16.5H80L103.5 40V80L80 103.5H40L16.5 80V40L40 16.5Z" stroke="url(#rr-inner-rim)" stroke-width="1.25"/>
+  </g>
+
+  <!-- Recessed 2.5D Champagne Gold R -->
+  <g>
+    <path fill-rule="evenodd" clip-rule="evenodd" transform="translate(2.2, 2.8)"
+      d="M48 30H74C88 30 94 37 94 48C94 58 88 64 77 66L95 90H81L66 67H60V90H48V30ZM60 40V57H72C78.5 57 82 54 82 48.5C82 43 78.5 40 72 40H60Z"
+      fill="url(#rr-gold-depth)"/>
+    <path fill-rule="evenodd" clip-rule="evenodd"
+      d="M48 30H74C88 30 94 37 94 48C94 58 88 64 77 66L95 90H81L66 67H60V90H48V30ZM60 40V57H72C78.5 57 82 54 82 48.5C82 43 78.5 40 72 40H60Z"
+      fill="url(#rr-gold-face)"/>
+    <path d="M48.5 30.6H74C84.5 30.6 90.5 34.8 92.6 41.5" stroke="#FFF6DF" stroke-opacity="0.65" stroke-width="1"/>
+  </g>
+
+  <!-- Foreground 2.5D Brushed Platinum Silver R -->
+  <g filter="url(#rr-drop)">
+    <path fill-rule="evenodd" clip-rule="evenodd" transform="translate(2, 2.6)"
+      d="M27 30H53C67 30 73 37 73 48C73 58 67 64 56 66L74 90H60L45 67H39V90H27V30ZM39 40V57H51C57.5 57 61 54 61 48.5C61 43 57.5 40 51 40H39Z"
+      fill="url(#rr-silver-depth)"/>
+    <path fill-rule="evenodd" clip-rule="evenodd"
+      d="M27 30H53C67 30 73 37 73 48C73 58 67 64 56 66L74 90H60L45 67H39V90H27V30ZM39 40V57H51C57.5 57 61 54 61 48.5C61 43 57.5 40 51 40H39Z"
+      fill="url(#rr-silver-face)"/>
+    <path d="M27.6 30.6H53C63.5 30.6 69.5 34.8 71.6 41.5" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="1.1"/>
+  </g>
+</svg>

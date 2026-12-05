@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="fav-rim" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F7FA"/>
+      <stop offset="45%" stop-color="#9CA6B5"/>
+      <stop offset="100%" stop-color="#515A68"/>
+    </linearGradient>
+    <linearGradient id="fav-gold" x1="25" y1="15" x2="52" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6E5BD"/>
+      <stop offset="55%" stop-color="#D4B886"/>
+      <stop offset="100%" stop-color="#A68245"/>
+    </linearGradient>
+    <linearGradient id="fav-silver" x1="13" y1="15" x2="40" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#DCE1E8"/>
+      <stop offset="100%" stop-color="#9FA9B8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- High-Contrast Octagonal Emblem Optimized for 16px-64px -->
+  <path d="M19 3H45L61 19V45L45 61H19L3 45V19L19 3Z" fill="url(#fav-rim)"/>
+  <path d="M20.8 6.5H43.2L57.5 20.8V43.2L43.2 57.5H20.8L6.5 43.2V20.8L20.8 6.5Z" fill="#0D1016"/>
+
+  <!-- Champagne Gold Back R -->
+  <path fill-rule="evenodd" clip-rule="evenodd"
+    d="M25.5 16H39.8C47.4 16 50.8 19.8 50.8 25.8C50.8 31.2 47.4 34.6 41.4 35.7L51.2 48.5H43.4L35.4 36.2H32.2V48.5H25.5V16ZM32.2 21.8V30.6H38.8C42.2 30.6 44 29 44 26.2C44 23.4 42.2 21.8 38.8 21.8H32.2Z"
+    fill="url(#fav-gold)"/>
+
+  <!-- Dark separation shadow under front R -->
+  <path fill-rule="evenodd" clip-rule="evenodd" transform="translate(1.4, 1.4)"
+    d="M13.5 16H27.8C35.4 16 38.8 19.8 38.8 25.8C38.8 31.2 35.4 34.6 29.4 35.7L39.2 48.5H31.4L23.4 36.2H20.2V48.5H13.5V16ZM20.2 21.8V30.6H26.8C30.2 30.6 32 29 32 26.2C32 23.4 30.2 21.8 26.8 21.8H20.2Z"
+    fill="#07090D"/>
+
+  <!-- Brushed Silver Front R -->
+  <path fill-rule="evenodd" clip-rule="evenodd"
+    d="M13.5 16H27.8C35.4 16 38.8 19.8 38.8 25.8C38.8 31.2 35.4 34.6 29.4 35.7L39.2 48.5H31.4L23.4 36.2H20.2V48.5H13.5V16ZM20.2 21.8V30.6H26.8C30.2 30.6 32 29 32 26.2C32 23.4 30.2 21.8 26.8 21.8H20.2Z"
+    fill="url(#fav-silver)"/>
+</svg>

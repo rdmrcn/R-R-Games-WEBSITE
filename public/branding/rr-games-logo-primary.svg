@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <radialGradient id="pri-bg-glow" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#1E2534"/>
+      <stop offset="55%" stop-color="#0E1118"/>
+      <stop offset="100%" stop-color="#07080B"/>
+    </radialGradient>
+    <linearGradient id="pri-rim" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F8FB"/>
+      <stop offset="30%" stop-color="#A5AEBC"/>
+      <stop offset="68%" stop-color="#48505E"/>
+      <stop offset="100%" stop-color="#CFD6E0"/>
+    </linearGradient>
+    <linearGradient id="pri-obsidian" x1="18" y1="14" x2="102" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#242934"/>
+      <stop offset="50%" stop-color="#12151C"/>
+      <stop offset="100%" stop-color="#090B0F"/>
+    </linearGradient>
+    <linearGradient id="pri-gold" x1="48" y1="28" x2="94" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8E8C2"/>
+      <stop offset="38%" stop-color="#D9BC84"/>
+      <stop offset="75%" stop-color="#A98547"/>
+      <stop offset="100%" stop-color="#D9BD82"/>
+    </linearGradient>
+    <linearGradient id="pri-silver" x1="27" y1="28" x2="74" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="38%" stop-color="#D9DEE6"/>
+      <stop offset="75%" stop-color="#96A0B0"/>
+      <stop offset="100%" stop-color="#D2D8E2"/>
+    </linearGradient>
+    <linearGradient id="pri-text-silver" x1="180" y1="248" x2="180" y2="294" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E2E6EE"/>
+      <stop offset="100%" stop-color="#A7B0BF"/>
+    </linearGradient>
+    <linearGradient id="pri-text-gold" x1="360" y1="248" x2="360" y2="294" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7E7C0"/>
+      <stop offset="55%" stop-color="#D4B886"/>
+      <stop offset="100%" stop-color="#9E7C42"/>
+    </linearGradient>
+    <filter id="pri-drop" x="-18%" y="-14%" width="144%" height="144%">
+      <feDropShadow dx="2.4" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+    <filter id="pri-emblem-shadow" x="-16%" y="-16%" width="136%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <!-- Studio Backdrop Plate -->
+  <rect width="640" height="360" rx="20" fill="url(#pri-bg-glow)"/>
+  <rect x="1" y="1" width="638" height="358" rx="19" stroke="#D4B886" stroke-opacity="0.16" stroke-width="1.25"/>
+
+  <!-- Centered 2.5D Monolith Crest -->
+  <g transform="translate(224, 30) scale(1.6)" filter="url(#pri-emblem-shadow)">
+    <path d="M36 8H84L112 36V84L84 112H36L8 84V36L36 8Z" fill="url(#pri-rim)"/>
+    <path d="M38.5 13H81.5L107 38.5V81.5L81.5 107H38.5L13 81.5V38.5L38.5 13Z" fill="url(#pri-obsidian)"/>
+    <path d="M40 16.5H80L103.5 40V80L80 103.5H40L16.5 80V40L40 16.5Z" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.15"/>
+
+    <path fill-rule="evenodd" clip-rule="evenodd" transform="translate(2.2, 2.8)"
+      d="M48 30H74C88 30 94 37 94 48C94 58 88 64 77 66L95 90H81L66 67H60V90H48V30ZM60 40V57H72C78.5 57 82 54 82 48.5C82 43 78.5 40 72 40H60Z"
+      fill="#4D3A19"/>
+    <path fill-rule="evenodd" clip-rule="evenodd"
+      d="M48 30H74C88 30 94 37 94 48C94 58 88 64 77 66L95 90H81L66 67H60V90H48V30ZM60 40V57H72C78.5 57 82 54 82 48.5C82 43 78.5 40 72 40H60Z"
+      fill="url(#pri-gold)"/>
+
+    <g filter="url(#pri-drop)">
+      <path fill-rule="evenodd" clip-rule="evenodd" transform="translate(2, 2.6)"
+        d="M27 30H53C67 30 73 37 73 48C73 58 67 64 56 66L74 90H60L45 67H39V90H27V30ZM39 40V57H51C57.5 57 61 54 61 48.5C61 43 57.5 40 51 40H39Z"
+        fill="#282E39"/>
+      <path fill-rule="evenodd" clip-rule="evenodd"
+        d="M27 30H53C67 30 73 37 73 48C73 58 67 64 56 66L74 90H60L45 67H39V90H27V30ZM39 40V57H51C57.5 57 61 54 61 48.5C61 43 57.5 40 51 40H39Z"
+        fill="url(#pri-silver)"/>
+    </g>
+  </g>
+
+  <!-- Primary Studio Wordmark -->
+  <text x="320" y="286" text-anchor="middle" font-family="'Space Grotesk', 'Segoe UI', system-ui, sans-serif" font-size="42" font-weight="700" letter-spacing="7">
+    <tspan fill="url(#pri-text-silver)">R&amp;R</tspan>
+    <tspan dx="16" fill="url(#pri-text-gold)">GAMES</tspan>
+  </text>
+  <line x1="196" y1="304" x2="444" y2="304" stroke="#D4B886" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="320" y="326" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="5.5" fill="#9AA0AE">
+    INDEPENDENT GAME DEVELOPMENT STUDIO
+  </text>
+</svg>

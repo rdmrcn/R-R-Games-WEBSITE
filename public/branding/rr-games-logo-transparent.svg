@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" fill="none">
+  <defs>
+    <linearGradient id="tr-rim" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F8FB"/>
+      <stop offset="32%" stop-color="#A5AEBC"/>
+      <stop offset="68%" stop-color="#48505E"/>
+      <stop offset="100%" stop-color="#CFD6E0"/>
+    </linearGradient>
+    <linearGradient id="tr-obsidian" x1="18" y1="14" x2="102" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#242934"/>
+      <stop offset="50%" stop-color="#12151C"/>
+      <stop offset="100%" stop-color="#090B0F"/>
+    </linearGradient>
+    <linearGradient id="tr-gold" x1="48" y1="28" x2="94" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8E8C2"/>
+      <stop offset="38%" stop-color="#D9BC84"/>
+      <stop offset="75%" stop-color="#A98547"/>
+      <stop offset="100%" stop-color="#D9BD82"/>
+    </linearGradient>
+    <linearGradient id="tr-silver" x1="27" y1="28" x2="74" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="38%" stop-color="#D9DEE6"/>
+      <stop offset="75%" stop-color="#96A0B0"/>
+      <stop offset="100%" stop-color="#D2D8E2"/>
+    </linearGradient>
+    <linearGradient id="tr-word-silver" x1="140" y1="210" x2="140" y2="262" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="58%" stop-color="#E2E6EE"/>
+      <stop offset="100%" stop-color="#A7B0BF"/>
+    </linearGradient>
+    <linearGradient id="tr-word-gold" x1="340" y1="210" x2="340" y2="262" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7E7C0"/>
+      <stop offset="58%" stop-color="#D4B886"/>
+      <stop offset="100%" stop-color="#9E7C42"/>
+    </linearGradient>
+    <filter id="tr-drop" x="-18%" y="-14%" width="144%" height="144%">
+      <feDropShadow dx="2.2" dy="3.8" stdDeviation="2.8" flood-color="#000000" flood-opacity="0.72"/>
+    </filter>
+  </defs>
+
+  <!-- Transparent Background Full Studio Lockup -->
+  <g transform="translate(196, 12) scale(1.4)">
+    <path d="M36 8H84L112 36V84L84 112H36L8 84V36L36 8Z" fill="url(#tr-rim)"/>
+    <path d="M38.5 13H81.5L107 38.5V81.5L81.5 107H38.5L13 81.5V38.5L38.5 13Z" fill="url(#tr-obsidian)"/>
+    <path d="M40 16.5H80L103.5 40V80L80 103.5H40L16.5 80V40L40 16.5Z" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2"/>
+
+    <path fill-rule="evenodd" clip-rule="evenodd" transform="translate(2.2, 2.8)"
+      d="M48 30H74C88 30 94 37 94 48C94 58 88 64 77 66L95 90H81L66 67H60V90H48V30ZM60 40V57H72C78.5 57 82 54 82 48.5C82 43 78.5 40 72 40H60Z"
+      fill="#4D3A19"/>
+    <path fill-rule="evenodd" clip-rule="evenodd"
+      d="M48 30H74C88 30 94 37 94 48C94 58 88 64 77 66L95 90H81L66 67H60V90H48V30ZM60 40V57H72C78.5 57 82 54 82 48.5C82 43 78.5 40 72 40H60Z"
+      fill="url(#tr-gold)"/>
+
+    <g filter="url(#tr-drop)">
+      <path fill-rule="evenodd" clip-rule="evenodd" transform="translate(2, 2.6)"
+        d="M27 30H53C67 30 73 37 73 48C73 58 67 64 56 66L74 90H60L45 67H39V90H27V30ZM39 40V57H51C57.5 57 61 54 61 48.5C61 43 57.5 40 51 40H39Z"
+        fill="#282E39"/>
+      <path fill-rule="evenodd" clip-rule="evenodd"
+        d="M27 30H53C67 30 73 37 73 48C73 58 67 64 56 66L74 90H60L45 67H39V90H27V30ZM39 40V57H51C57.5 57 61 54 61 48.5C61 43 57.5 40 51 40H39Z"
+        fill="url(#tr-silver)"/>
+    </g>
+  </g>
+
+  <text x="280" y="246" text-anchor="middle" font-family="'Space Grotesk', 'Segoe UI', system-ui, sans-serif" font-size="42" font-weight="700" letter-spacing="7">
+    <tspan fill="url(#tr-word-silver)">R&amp;R</tspan>
+    <tspan dx="16" fill="url(#tr-word-gold)">GAMES</tspan>
+  </text>
+  <text x="280" y="278" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" letter-spacing="5.5" fill="#9AA0AE">
+    INDEPENDENT STUDIO
+  </text>
+</svg>
