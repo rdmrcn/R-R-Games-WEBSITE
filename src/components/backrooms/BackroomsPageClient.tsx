@@ -13,6 +13,7 @@ import { BackroomsEntitiesSection } from "./BackroomsEntitiesSection";
 import { BackroomsGallerySection } from "./BackroomsGallerySection";
 import { BackroomsDevelopmentSection } from "./BackroomsDevelopmentSection";
 import { BackroomsArchiveSection } from "./BackroomsArchiveSection";
+import { BackroomsTeaserSection } from "./BackroomsTeaserSection";
 import { BackroomsSteamSection } from "./BackroomsSteamSection";
 import { EarlyReleaseSection } from "./EarlyReleaseSection";
 import { BackroomsSocialsSection } from "./BackroomsSocialsSection";
@@ -51,6 +52,7 @@ export function BackroomsPageClient({
       <BackroomsGallerySection onSelectAsset={handleSelectAsset} />
       <BackroomsDevelopmentSection />
       <BackroomsArchiveSection onSelectAsset={handleSelectAsset} />
+      <BackroomsTeaserSection />
       <BackroomsSteamSection steamStoreUrl={steamStoreUrl} />
       <EarlyReleaseSection
         isDatabaseConfigured={isDatabaseConfigured}
