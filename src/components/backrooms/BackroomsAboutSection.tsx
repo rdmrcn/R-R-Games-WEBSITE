@@ -13,68 +13,92 @@ export function BackroomsAboutSection({
   return (
     <section
       id="about-game"
-      className="border-b border-archive-rule archive-paper-texture py-20 text-archive-ink sm:py-28"
+      className="border-b border-blit-rule blit-paper-grain py-20 text-blit-ink sm:py-28"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        {/* Document Header */}
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-archive-ink/25 pb-4 font-mono text-[11px] uppercase tracking-[0.18em]">
-          <span className="font-semibold text-archive-olive">
-            DOCUMENT 01 // MISSION OVERVIEW
-          </span>
-          <span className="text-archive-grey">
-            M.E.G. EXPEDITION BRIEFING
-          </span>
+        {/* About the Game Overview Bar */}
+        <div className="grid grid-cols-1 gap-8 border-b border-blit-ink/20 pb-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-blit-blue">
+              About the Game
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-blit-ink sm:text-4xl">
+              Cooperative Backrooms Survival Horror
+            </h2>
+          </div>
+
+          <div className="lg:col-span-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <p className="text-sm leading-relaxed text-blit-ink-soft sm:text-[15px]">
+              <strong className="font-semibold text-blit-ink">
+                Backrooms: Lost In Time
+              </strong>{" "}
+              places you and your friends inside the disorienting architecture
+              of the Backrooms as members of an M.E.G. research team. Every
+              level brings unfamiliar spaces, scarce supplies, and threats that
+              force careful coordination.
+            </p>
+            <p className="text-sm leading-relaxed text-blit-ink-soft sm:text-[15px]">
+              Built around atmospheric tension, environmental puzzles, and
+              shared survival, the experience emphasizes staying calm, reading
+              your surroundings, and working together to uncover a route forward.
+            </p>
+          </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Editorial Story Copy */}
+        {/* Story Section */}
+        <div
+          id="story"
+          className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start"
+        >
           <div className="lg:col-span-5">
-            <h2 className="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-archive-ink sm:text-4xl">
-              A research assignment turned fight for survival.
-            </h2>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-blit-amber">
+              The Story // M.E.G. Expedition Briefing
+            </p>
+            <h3 className="mt-3 font-display text-2xl font-bold leading-[1.12] tracking-[-0.02em] text-blit-ink sm:text-3xl">
+              A Research Mission Turned Fight for Survival
+            </h3>
 
-            <p className="mt-6 text-base font-medium leading-relaxed text-archive-ink sm:text-[17px]">
+            <p className="mt-5 text-base font-medium leading-relaxed text-blit-ink">
               {BLIT_STORY.lead}
             </p>
 
-            <div className="mt-5 max-w-[54ch] space-y-4 text-sm leading-relaxed text-archive-ink-soft sm:text-[15px]">
+            <div className="mt-4 max-w-[54ch] space-y-4 text-sm leading-relaxed text-blit-ink-soft sm:text-[15px]">
               {BLIT_STORY.paragraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
             </div>
 
-            {/* Printed Briefing Stamp Ledger */}
-            <dl className="mt-9 divide-y divide-archive-rule border-y border-archive-ink/20 font-mono text-xs">
+            <dl className="mt-8 divide-y divide-blit-rule border-y border-blit-ink/20 font-mono text-xs">
               <div className="flex items-center justify-between py-3">
-                <dt className="uppercase tracking-[0.14em] text-archive-grey">
-                  Personnel Role
+                <dt className="uppercase tracking-[0.14em] text-blit-grey">
+                  Assigned Role
                 </dt>
-                <dd className="font-medium text-archive-ink">
+                <dd className="font-medium text-blit-ink">
                   M.E.G. Research Scientist
                 </dd>
               </div>
               <div className="flex items-center justify-between py-3">
-                <dt className="uppercase tracking-[0.14em] text-archive-grey">
-                  Primary Directive
+                <dt className="uppercase tracking-[0.14em] text-blit-grey">
+                  Objective
                 </dt>
-                <dd className="font-medium text-archive-olive">
-                  Explore, Survive &amp; Locate an Exit
+                <dd className="font-medium text-blit-blue">
+                  Explore, Survive &amp; Find a Way Out
                 </dd>
               </div>
             </dl>
           </div>
 
-          {/* Unobstructed Archival Plate — Level 1 */}
+          {/* Unobstructed Level 1 Photographic Plate */}
           <div className="lg:col-span-7">
-            <figure className="border border-archive-ink/25 bg-archive-ivory">
-              <div className="flex items-center justify-between border-b border-archive-rule bg-archive-cream px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em]">
-                <span className="font-medium text-archive-ink">
-                  PLATE 01 // LEVEL 1
+            <figure className="border border-blit-ink/25 bg-white">
+              <div className="flex items-center justify-between border-b border-blit-rule bg-blit-blue-soft px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em]">
+                <span className="font-semibold text-blit-blue">
+                  FIELD RECORD // LEVEL 1
                 </span>
                 <button
                   type="button"
                   onClick={() => onSelectAsset(BLIT_ASSETS.level1)}
-                  className="text-archive-olive hover:text-archive-ink transition-colors"
+                  className="text-blit-ink hover:text-blit-blue transition-colors"
                 >
                   [ZOOM]
                 </button>
@@ -94,8 +118,8 @@ export function BackroomsAboutSection({
                 />
               </button>
 
-              <figcaption className="border-t border-archive-rule px-4 py-3 text-xs leading-relaxed text-archive-ink-soft">
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-archive-olive">
+              <figcaption className="border-t border-blit-rule px-4 py-3 text-xs leading-relaxed text-blit-ink-soft">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-blit-blue">
                   Observation Note &mdash;
                 </span>{" "}
                 {BLIT_ASSETS.level1.caption}

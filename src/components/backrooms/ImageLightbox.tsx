@@ -53,26 +53,23 @@ export function ImageLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={`Screenshot preview: ${asset.title}`}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#090908]/95 p-3 sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#080807]/95 p-3 sm:p-6"
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden border border-archive-dark-rule bg-archive-dark"
+        className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden border border-blit-dark-rule bg-blit-black"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Archival Bar */}
-        <div className="flex items-center justify-between border-b border-archive-dark-rule bg-archive-dark-panel px-4 py-3">
+        <div className="flex items-center justify-between border-b border-blit-dark-rule bg-blit-charcoal px-4 py-3">
           <div className="flex items-center gap-3 min-w-0 font-mono text-xs">
-            <span className="border border-archive-ochre/40 px-2 py-0.5 text-[10px] uppercase tracking-[0.16em] text-archive-ochre">
+            <span className="border border-blit-yellow/40 px-2 py-0.5 text-[10px] uppercase tracking-[0.16em] text-blit-yellow">
               {asset.category}
             </span>
-            <p className="truncate font-medium text-studio-ink">
-              {asset.title}
-            </p>
+            <p className="truncate font-medium text-blit-ivory">{asset.title}</p>
           </div>
           <div className="flex items-center gap-4 shrink-0">
             {hasMultiple && (
-              <span className="font-mono text-xs text-studio-muted">
+              <span className="font-mono text-xs text-corp-muted">
                 {activeIndex + 1} / {assets.length}
               </span>
             )}
@@ -80,15 +77,14 @@ export function ImageLightbox({
               type="button"
               onClick={onClose}
               aria-label="Close image viewer"
-              className="inline-flex h-8 w-8 items-center justify-center border border-archive-dark-rule text-studio-ink transition-colors hover:border-archive-ochre hover:text-archive-ochre"
+              className="inline-flex h-8 w-8 items-center justify-center border border-blit-dark-rule text-blit-ivory transition-colors hover:border-blit-yellow hover:text-blit-yellow"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        {/* Unobstructed Full Image Stage */}
-        <div className="relative flex min-h-[280px] flex-1 items-center justify-center bg-[#080807] p-2 sm:p-5">
+        <div className="relative flex min-h-[280px] flex-1 items-center justify-center bg-[#070706] p-2 sm:p-5">
           <div className="relative h-[60vh] w-full sm:h-[68vh]">
             <Image
               src={asset.src}
@@ -108,7 +104,7 @@ export function ImageLightbox({
                   onNavigate((activeIndex - 1 + assets.length) % assets.length)
                 }
                 aria-label="Previous screenshot"
-                className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center border border-archive-dark-rule bg-archive-dark/90 text-studio-ink transition-colors hover:border-archive-ochre hover:text-archive-ochre"
+                className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center border border-blit-dark-rule bg-blit-black/90 text-blit-ivory transition-colors hover:border-blit-yellow hover:text-blit-yellow"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -116,7 +112,7 @@ export function ImageLightbox({
                 type="button"
                 onClick={() => onNavigate((activeIndex + 1) % assets.length)}
                 aria-label="Next screenshot"
-                className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center border border-archive-dark-rule bg-archive-dark/90 text-studio-ink transition-colors hover:border-archive-ochre hover:text-archive-ochre"
+                className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center border border-blit-dark-rule bg-blit-black/90 text-blit-ivory transition-colors hover:border-blit-yellow hover:text-blit-yellow"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -124,12 +120,11 @@ export function ImageLightbox({
           )}
         </div>
 
-        {/* Caption Bar */}
-        <div className="flex flex-col justify-between gap-2 border-t border-archive-dark-rule bg-archive-dark-panel px-4 py-3 sm:flex-row sm:items-center sm:px-5">
-          <p className="text-xs leading-relaxed text-studio-ink/85 sm:text-sm">
+        <div className="flex flex-col justify-between gap-2 border-t border-blit-dark-rule bg-blit-charcoal px-4 py-3 sm:flex-row sm:items-center sm:px-5">
+          <p className="text-xs leading-relaxed text-blit-ivory/85 sm:text-sm">
             {asset.caption}
           </p>
-          <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-studio-muted">
+          <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-corp-muted">
             In-Game Capture &middot; ESC to close
           </span>
         </div>

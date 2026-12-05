@@ -1,39 +1,5 @@
 import React from "react";
 
-export function StudioMark({ className = "w-8 h-8" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <rect
-        x="1"
-        y="1"
-        width="38"
-        height="38"
-        rx="7"
-        fill="#11141C"
-        stroke="currentColor"
-        strokeOpacity="0.32"
-        strokeWidth="1.25"
-      />
-      {/* Left R */}
-      <path
-        d="M8.5 27.5V12.5H14.8C17.4 12.5 19 14 19 16.3C19 18.1 17.9 19.4 16.2 19.9L19.4 27.5H15.9L13 20.4H11.6V27.5H8.5ZM11.6 17.8H14.5C15.4 17.8 15.9 17.2 15.9 16.4C15.9 15.5 15.4 15 14.5 15H11.6V17.8Z"
-        fill="#F2F2EF"
-      />
-      {/* Right R */}
-      <path
-        d="M21.4 27.5V12.5H27.7C30.3 12.5 31.9 14 31.9 16.3C31.9 18.1 30.8 19.4 29.1 19.9L32.3 27.5H28.8L25.9 20.4H24.5V27.5H21.4ZM24.5 17.8H27.4C28.3 17.8 28.8 17.2 28.8 16.4C28.8 15.5 28.3 15 27.4 15H24.5V17.8Z"
-        fill="#D4B886"
-      />
-    </svg>
-  );
-}
-
 export function TikTokIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg
@@ -44,6 +10,34 @@ export function TikTokIcon({ className = "w-4 h-4" }: { className?: string }) {
       aria-hidden="true"
     >
       <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+    </svg>
+  );
+}
+
+export function YouTubeIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </svg>
+  );
+}
+
+export function XTwitterIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
     </svg>
   );
 }

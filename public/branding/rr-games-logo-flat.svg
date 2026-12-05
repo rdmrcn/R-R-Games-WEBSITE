@@ -1,21 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" fill="none">
-  <!-- Pure Flat Editorial Horizontal Studio Lockup -->
   <g transform="translate(4, 4) scale(0.7667)">
-    <path d="M36 8H84L112 36V84L84 112H36L8 84V36L36 8Z" stroke="#E8E4DA" stroke-width="5" fill="#0F0F0E"/>
+    <path d="M36 8H84L112 36V84L84 112H36L8 84V36L36 8Z" stroke="#C5CBD6" stroke-width="5" fill="#141923"/>
     <path fill-rule="evenodd" clip-rule="evenodd"
       d="M48 30H74C88 30 94 37 94 48C94 58 88 64 77 66L95 90H81L66 67H60V90H48V30ZM60 40V57H72C78.5 57 82 54 82 48.5C82 43 78.5 40 72 40H60Z"
-      fill="#C4A46B"/>
+      fill="#7E91AD"/>
     <path fill-rule="evenodd" clip-rule="evenodd" transform="translate(2.5, 0)"
       d="M27 30H53C67 30 73 37 73 48C73 58 67 64 56 66L74 90H60L45 67H39V90H27V30ZM39 40V57H51C57.5 57 61 54 61 48.5C61 43 57.5 40 51 40H39Z"
-      fill="#0F0F0E"/>
+      fill="#141923"/>
     <path fill-rule="evenodd" clip-rule="evenodd"
       d="M27 30H53C67 30 73 37 73 48C73 58 67 64 56 66L74 90H60L45 67H39V90H27V30ZM39 40V57H51C57.5 57 61 54 61 48.5C61 43 57.5 40 51 40H39Z"
-      fill="#F0EDE6"/>
+      fill="#F0F1F3"/>
   </g>
-  <text x="114" y="54" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="4" fill="#F0EDE6">
-    R&amp;R <tspan fill="#C4A46B">GAMES</tspan>
+  <text x="114" y="54" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="32" font-weight="700" letter-spacing="4" fill="#F0F1F3">
+    R&amp;R <tspan fill="#9CB0CC">GAMES</tspan>
   </text>
-  <text x="115" y="76" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" letter-spacing="4.2" fill="#8C8982">
+  <text x="115" y="76" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" letter-spacing="4" fill="#A6ACB6">
     INDEPENDENT GAME STUDIO
   </text>
 </svg>

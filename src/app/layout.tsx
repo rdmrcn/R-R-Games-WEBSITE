@@ -1,9 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Inter } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_CONFIG } from "@/config/site";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
 import "./globals.css";
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,7 +27,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0a",
+  themeColor: "#111318",
   width: "device-width",
   initialScale: 1,
 };
@@ -27,32 +35,31 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: "R&R Games — Independent Game Development Studio",
+    default: "R&R Games — Independent Game Development & Publishing Studio",
     template: "%s | R&R Games",
   },
   description:
-    "Official website of R&R Games, an independent game development and publishing studio creating atmospheric worlds and memorable gameplay. Creators of Backrooms: Lost In Time.",
+    "Official corporate website of R&R Games, an independent game development and publishing studio creating immersive worlds and distinctive gaming experiences.",
   keywords: [
     "R&R Games",
     "independent game studio",
+    "game publisher",
+    "indie games",
     "Backrooms: Lost In Time",
-    "Backrooms horror game",
-    "cooperative horror game",
-    "M.E.G. research team",
   ],
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "R&R Games",
-    title: "R&R Games — Independent Game Development Studio",
+    title: "R&R Games — Independent Game Development & Publishing Studio",
     description:
-      "Independent game development and publishing studio crafting immersive, atmospheric games. Discover our debut project: Backrooms: Lost In Time.",
+      "Independent worlds. Distinctive experiences. Official website of R&R Games.",
     images: [
       {
-        url: "/images/blit/level-sewers.png",
-        width: 1389,
-        height: 765,
-        alt: "Backrooms: Lost In Time — R&R Games",
+        url: "/branding/rr-games-logo-3d.png",
+        width: 1376,
+        height: 768,
+        alt: "R&R Games — Independent Game Development Studio",
       },
     ],
   },
@@ -60,8 +67,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "R&R Games — Independent Game Development Studio",
     description:
-      "Independent game development studio behind Backrooms: Lost In Time.",
-    images: ["/images/blit/level-sewers.png"],
+      "Independent worlds. Distinctive experiences. Official website of R&R Games.",
+    images: ["/branding/rr-games-logo-3d.png"],
   },
   robots: {
     index: true,
@@ -75,11 +82,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${ibmPlexMono.variable}`}>
-      <body className="min-h-screen flex flex-col bg-studio-bg text-studio-ink antialiased selection:bg-archive-ochre selection:text-archive-ink">
+    <html
+      lang="en"
+      className={`${plusJakarta.variable} ${inter.variable} ${ibmPlexMono.variable}`}
+    >
+      <body className="min-h-screen flex flex-col bg-corp-bg text-corp-ink antialiased selection:bg-corp-navy-accent selection:text-white">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <AnalyticsTracker />
       </body>
     </html>
   );

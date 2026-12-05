@@ -13,11 +13,11 @@ export function RRGamesLogo({
   tone = "dark",
   className = "",
 }: RRGamesLogoProps) {
-  const primaryText = tone === "light" ? "text-archive-ink" : "text-studio-ink";
+  const primaryText = tone === "light" ? "text-blit-ink" : "text-corp-ink";
   const accentText =
-    tone === "light" ? "text-archive-amber" : "text-studio-brass";
+    tone === "light" ? "text-blit-blue" : "text-corp-silver";
   const subText =
-    tone === "light" ? "text-archive-grey" : "text-studio-muted";
+    tone === "light" ? "text-blit-grey" : "text-corp-muted";
 
   if (variant === "monogram") {
     return (
@@ -45,7 +45,7 @@ export function RRGamesLogo({
           className="h-5 w-5 shrink-0"
         />
         <span
-          className={`font-sans text-xs font-semibold tracking-[0.16em] uppercase ${primaryText}`}
+          className={`font-display text-xs font-bold tracking-[0.16em] uppercase ${primaryText}`}
         >
           R&amp;R <span className={accentText}>GAMES</span>
         </span>
@@ -57,7 +57,7 @@ export function RRGamesLogo({
     return (
       <div className={`inline-flex items-center gap-3.5 ${className}`}>
         <Image
-          src={BRAND_ASSETS.flatMonogramSvg}
+          src={BRAND_ASSETS.monogramSvg}
           alt="R&R Games Studio Emblem"
           width={52}
           height={52}
@@ -67,7 +67,7 @@ export function RRGamesLogo({
         />
         <div className="flex flex-col leading-none">
           <span
-            className={`font-sans text-xl font-semibold tracking-[0.16em] uppercase sm:text-2xl ${primaryText}`}
+            className={`font-display text-xl font-bold tracking-[0.16em] uppercase sm:text-2xl ${primaryText}`}
           >
             R&amp;R <span className={accentText}>GAMES</span>
           </span>
@@ -94,21 +94,21 @@ export function RRGamesLogo({
         />
         <div className="flex flex-col leading-none">
           <span
-            className={`font-sans text-base font-semibold tracking-[0.16em] uppercase ${primaryText}`}
+            className={`font-display text-base font-bold tracking-[0.16em] uppercase ${primaryText}`}
           >
             R&amp;R <span className={accentText}>GAMES</span>
           </span>
           <span
             className={`mt-1 font-mono text-[9.5px] uppercase tracking-[0.2em] ${subText}`}
           >
-            Independent Studio
+            Development &amp; Publishing
           </span>
         </div>
       </div>
     );
   }
 
-  // Default: flat crisp header variant
+  // Default: flat crisp corporate header variant
   return (
     <div className={`inline-flex items-center gap-2.5 ${className}`}>
       <Image
@@ -122,7 +122,7 @@ export function RRGamesLogo({
       />
       <div className="flex flex-col leading-none">
         <span
-          className={`font-sans text-sm font-semibold tracking-[0.16em] uppercase ${primaryText}`}
+          className={`font-display text-sm font-bold tracking-[0.16em] uppercase ${primaryText}`}
         >
           R&amp;R <span className={accentText}>GAMES</span>
         </span>

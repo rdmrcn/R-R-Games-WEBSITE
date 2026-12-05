@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" fill="none">
+  <defs>
+    <linearGradient id="blit-hero-gold" x1="0" y1="30" x2="0" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF0CB"/>
+      <stop offset="50%" stop-color="#E2CB82"/>
+      <stop offset="100%" stop-color="#A98F47"/>
+    </linearGradient>
+    <linearGradient id="blit-hero-rule" x1="0" y1="0" x2="540" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DFC87E" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#6A82A6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#6A82A6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left Architectural Corridor Threshold Seal -->
+  <g transform="translate(2, 24)">
+    <rect x="2" y="2" width="118" height="142" stroke="#DFC87E" stroke-opacity="0.65" stroke-width="1.5" fill="#0B0B0A" fill-opacity="0.78"/>
+    <rect x="16" y="16" width="90" height="114" stroke="#6A82A6" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="30" y="30" width="62" height="86" stroke="#DFC87E" stroke-opacity="0.35" stroke-width="1"/>
+    <line x1="2" y1="2" x2="30" y2="30" stroke="#DFC87E" stroke-opacity="0.4" stroke-width="1"/>
+    <line x1="120" y1="2" x2="92" y2="30" stroke="#DFC87E" stroke-opacity="0.4" stroke-width="1"/>
+    <line x1="2" y1="144" x2="30" y2="116" stroke="#DFC87E" stroke-opacity="0.4" stroke-width="1"/>
+    <line x1="120" y1="144" x2="92" y2="116" stroke="#DFC87E" stroke-opacity="0.4" stroke-width="1"/>
+    <!-- Fractured Time Mark inside Corridor Aperture -->
+    <path d="M61 52L79 73L61 94L43 73Z" stroke="#E8D494" stroke-width="1.5"/>
+    <path d="M61 60V73L70 79" stroke="#FAF0CB" stroke-width="1.6" stroke-linecap="square"/>
+  </g>
+
+  <!-- Right Editorial Horror Typography -->
+  <text x="150" y="103" font-family="'Plus Jakarta Sans', 'Inter', 'Helvetica Neue', sans-serif" font-size="74" font-weight="800" letter-spacing="8" fill="#080807" transform="translate(0, 3)">
+    BACKROOMS
+  </text>
+  <text x="150" y="103" font-family="'Plus Jakarta Sans', 'Inter', 'Helvetica Neue', sans-serif" font-size="74" font-weight="800" letter-spacing="8" fill="url(#blit-hero-gold)">
+    BACKROOMS
+  </text>
+
+  <rect x="152" y="122" width="540" height="2" fill="url(#blit-hero-rule)"/>
+
+  <text x="153" y="158" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="23" font-weight="600" letter-spacing="14" fill="#F4F1E6">
+    LOST IN TIME
+  </text>
+</svg>

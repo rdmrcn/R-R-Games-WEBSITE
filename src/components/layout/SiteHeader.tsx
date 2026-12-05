@@ -1,67 +1,185 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight } from "lucide-react";
-import { SITE_CONFIG } from "@/config/site";
-import { TikTokIcon } from "@/components/icons/BrandIcons";
+import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
+import { STUDIO_GAMES } from "@/data/games";
 import { RRGamesLogo } from "@/components/brand/RRGamesLogo";
+import { trackEvent } from "@/lib/analytics/client";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [gamesMenuOpen, setGamesMenuOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const isBackroomsPage = pathname?.startsWith("/games/backrooms-lost-in-time");
+  const isDeveloperRoute = pathname?.startsWith("/developer");
+
+  useEffect(() => {
+    function handleOutsideClick(event: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setGamesMenuOpen(false);
+      }
+    }
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setGamesMenuOpen(false);
+        setMobileOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleOutsideClick);
+    window.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  if (isDeveloperRoute) {
+    return null;
+  }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-studio-rule bg-[#0b0b0a]/95 text-studio-ink backdrop-blur-sm">
+    <header className="sticky top-0 z-50 border-b border-corp-border bg-corp-bg/95 text-corp-ink backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between px-4 sm:px-6 lg:px-10">
-        {/* Studio Brand */}
+        {/* R&R Games Primary Corporate Brand */}
         <Link
           href="/"
           aria-label="R&R Games — Home"
-          className="group flex items-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-studio-brass"
-          onClick={() => setMobileOpen(false)}
+          className="group flex items-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-corp-silver"
+          onClick={() => {
+            setMobileOpen(false);
+            trackEvent("nav_click", { target: "home_logo" });
+          }}
         >
           <RRGamesLogo variant="header" />
         </Link>
 
-        {/* Minimalist Desktop Navigation */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
-          {SITE_CONFIG.navLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="font-mono text-xs uppercase tracking-[0.14em] text-studio-muted transition-colors hover:text-studio-ink"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        {/* Right Actions — Sharp Commercial Chrome */}
-        <div className="hidden md:flex items-center gap-4">
-          <a
-            href={SITE_CONFIG.social.tiktok.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Visit Backrooms: Lost In Time on TikTok"
-            className="inline-flex h-8 w-8 items-center justify-center border border-studio-rule text-studio-muted transition-colors hover:border-studio-ink/50 hover:text-studio-ink"
-            title={SITE_CONFIG.social.tiktok.label}
+        {/* Desktop Navigation: Home, Studio, Games (Dropdown), Upcoming Releases, News, Contact */}
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
+          <Link
+            href="/#home"
+            onClick={() => trackEvent("nav_click", { target: "home" })}
+            className="text-xs font-medium tracking-[0.06em] text-corp-muted transition-colors hover:text-corp-ink"
           >
-            <TikTokIcon className="h-3.5 w-3.5" />
-          </a>
+            Home
+          </Link>
 
           <Link
-            href={SITE_CONFIG.featuredGamePath}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-colors ${
-              isBackroomsPage
-                ? "border border-archive-ochre/60 bg-archive-dark-panel text-archive-ochre"
-                : "bg-studio-ink text-[#0b0b0a] hover:bg-archive-ochre"
-            }`}
+            href="/studio"
+            onClick={() => trackEvent("nav_click", { target: "studio" })}
+            className="text-xs font-medium tracking-[0.06em] text-corp-muted transition-colors hover:text-corp-ink"
           >
-            <span>Backrooms: Lost In Time</span>
+            Studio
+          </Link>
+
+          {/* Games Dropdown */}
+          <div ref={dropdownRef} className="relative">
+            <button
+              type="button"
+              aria-expanded={gamesMenuOpen}
+              aria-haspopup="menu"
+              onClick={() => setGamesMenuOpen((prev) => !prev)}
+              className="inline-flex items-center gap-1 text-xs font-medium tracking-[0.06em] text-corp-muted transition-colors hover:text-corp-ink focus-visible:outline-none focus-visible:text-corp-ink"
+            >
+              <span>Games</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                  gamesMenuOpen ? "rotate-180 text-corp-ink" : ""
+                }`}
+              />
+            </button>
+
+            {gamesMenuOpen && (
+              <div
+                role="menu"
+                className="absolute left-0 top-full mt-3 w-80 border border-corp-border bg-corp-surface shadow-2xl shadow-black/60"
+              >
+                <div className="border-b border-corp-border bg-corp-navy/50 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-corp-muted">
+                  Published &amp; Upcoming Titles
+                </div>
+                <div className="divide-y divide-corp-border">
+                  {STUDIO_GAMES.map((game) => (
+                    <Link
+                      key={game.slug}
+                      href={game.href}
+                      role="menuitem"
+                      onClick={() => {
+                        setGamesMenuOpen(false);
+                        trackEvent("backrooms_card_click", {
+                          source: "nav_dropdown",
+                          game: game.slug,
+                        });
+                      }}
+                      className="group flex items-start justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-corp-navy/60"
+                    >
+                      <div>
+                        <p className="font-display text-sm font-semibold text-corp-ink group-hover:text-white">
+                          {game.title}
+                        </p>
+                        <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-corp-muted">
+                          {game.status} &middot; {game.genre}
+                        </p>
+                      </div>
+                      <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-corp-muted group-hover:text-corp-ink" />
+                    </Link>
+                  ))}
+                </div>
+                <div className="border-t border-corp-border bg-corp-bg/80 px-4 py-2.5">
+                  <Link
+                    href="/games"
+                    role="menuitem"
+                    onClick={() => setGamesMenuOpen(false)}
+                    className="font-mono text-[10px] uppercase tracking-[0.16em] text-corp-silver hover:text-white"
+                  >
+                    View Full Studio Portfolio &rarr;
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <Link
+            href="/#upcoming-releases"
+            onClick={() =>
+              trackEvent("nav_click", { target: "upcoming_releases" })
+            }
+            className="text-xs font-medium tracking-[0.06em] text-corp-muted transition-colors hover:text-corp-ink"
+          >
+            Upcoming Releases
+          </Link>
+
+          <Link
+            href="/#news"
+            onClick={() => trackEvent("nav_click", { target: "news" })}
+            className="text-xs font-medium tracking-[0.06em] text-corp-muted transition-colors hover:text-corp-ink"
+          >
+            News
+          </Link>
+
+          <Link
+            href="/#contact"
+            onClick={() => trackEvent("contact_click", { source: "header_nav" })}
+            className="text-xs font-medium tracking-[0.06em] text-corp-muted transition-colors hover:text-corp-ink"
+          >
+            Contact
+          </Link>
+        </nav>
+
+        {/* Corporate Action CTA */}
+        <div className="hidden lg:flex items-center gap-3">
+          <Link
+            href="/games/backrooms-lost-in-time"
+            onClick={() =>
+              trackEvent("backrooms_card_click", { source: "header_cta" })
+            }
+            className="inline-flex items-center gap-1.5 border border-corp-navy-accent bg-corp-navy px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-corp-ink transition-colors hover:border-corp-silver hover:bg-corp-navy-accent"
+          >
+            <span>Featured: Backrooms</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -73,7 +191,7 @@ export function SiteHeader() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="inline-flex md:hidden h-9 w-9 items-center justify-center border border-studio-rule text-studio-ink hover:border-studio-ink/40"
+          className="inline-flex lg:hidden h-9 w-9 items-center justify-center border border-corp-border text-corp-ink hover:border-corp-silver"
         >
           {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>
@@ -83,41 +201,70 @@ export function SiteHeader() {
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="md:hidden border-t border-studio-rule bg-[#0e0e0c] px-4 pb-6 pt-4"
+          className="lg:hidden border-t border-corp-border bg-corp-surface px-4 pb-6 pt-4"
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-studio-rule/70">
-            {SITE_CONFIG.navLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="py-3 font-mono text-xs uppercase tracking-[0.16em] text-studio-muted hover:text-studio-ink"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="mt-5 flex flex-col gap-2.5 pt-4 border-t border-studio-rule">
+          <nav
+            aria-label="Mobile navigation"
+            className="flex flex-col divide-y divide-corp-border/70"
+          >
             <Link
-              href={SITE_CONFIG.featuredGamePath}
+              href="/#home"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex items-center justify-center gap-2 bg-studio-ink px-4 py-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0b0b0a]"
+              className="py-3 text-sm font-medium text-corp-muted hover:text-corp-ink"
             >
-              <span>Backrooms: Lost In Time</span>
-              <ArrowUpRight className="h-4 w-4" />
+              Home
             </Link>
-
-            <a
-              href={SITE_CONFIG.social.tiktok.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 border border-studio-rule px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-studio-ink"
+            <Link
+              href="/studio"
+              onClick={() => setMobileOpen(false)}
+              className="py-3 text-sm font-medium text-corp-muted hover:text-corp-ink"
             >
-              <TikTokIcon className="h-3.5 w-3.5" />
-              <span>TikTok {SITE_CONFIG.social.tiktok.handle}</span>
-            </a>
-          </div>
+              Studio
+            </Link>
+            <div className="py-3 space-y-2">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-corp-muted">
+                Games
+              </p>
+              {STUDIO_GAMES.map((game) => (
+                <Link
+                  key={game.slug}
+                  href={game.href}
+                  onClick={() => {
+                    setMobileOpen(false);
+                    trackEvent("backrooms_card_click", {
+                      source: "mobile_menu",
+                      game: game.slug,
+                    });
+                  }}
+                  className="flex items-center justify-between border border-corp-border bg-corp-navy/50 px-3.5 py-2.5 text-sm font-medium text-corp-ink"
+                >
+                  <span>{game.title}</span>
+                  <ArrowUpRight className="h-4 w-4 text-corp-silver" />
+                </Link>
+              ))}
+            </div>
+            <Link
+              href="/#upcoming-releases"
+              onClick={() => setMobileOpen(false)}
+              className="py-3 text-sm font-medium text-corp-muted hover:text-corp-ink"
+            >
+              Upcoming Releases
+            </Link>
+            <Link
+              href="/#news"
+              onClick={() => setMobileOpen(false)}
+              className="py-3 text-sm font-medium text-corp-muted hover:text-corp-ink"
+            >
+              News
+            </Link>
+            <Link
+              href="/#contact"
+              onClick={() => setMobileOpen(false)}
+              className="py-3 text-sm font-medium text-corp-muted hover:text-corp-ink"
+            >
+              Contact
+            </Link>
+          </nav>
         </div>
       )}
     </header>

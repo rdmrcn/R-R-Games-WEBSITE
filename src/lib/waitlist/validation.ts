@@ -38,7 +38,10 @@ const RATE_LIMIT_MAX_ATTEMPTS = 8;
 
 const requestLog = new Map<string, number[]>();
 
-export function checkRateLimit(key: string): {
+export function checkRateLimit(
+  key: string,
+  maxAttempts = RATE_LIMIT_MAX_ATTEMPTS
+): {
   allowed: boolean;
   retryAfterSeconds: number;
 } {
@@ -46,7 +49,7 @@ export function checkRateLimit(key: string): {
   const windowStart = now - RATE_LIMIT_WINDOW_MS;
   const timestamps = (requestLog.get(key) || []).filter((ts) => ts > windowStart);
 
-  if (timestamps.length >= RATE_LIMIT_MAX_ATTEMPTS) {
+  if (timestamps.length >= maxAttempts) {
     const oldest = timestamps[0] || now;
     const retryAfterSeconds = Math.max(
       1,

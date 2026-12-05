@@ -1,121 +1,131 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { BRAND_ASSETS } from "@/data/branding";
 import { SITE_CONFIG } from "@/config/site";
-import { BLIT_ASSETS } from "@/data/assets";
-import { TikTokIcon } from "@/components/icons/BrandIcons";
 import { RRGamesLogo } from "@/components/brand/RRGamesLogo";
+import { trackEvent } from "@/lib/analytics/client";
 
 export function StudioHero() {
   return (
     <section
       id="home"
-      className="border-b border-studio-rule bg-studio-bg text-studio-ink"
+      className="border-b border-corp-border bg-corp-bg text-corp-ink"
     >
-      {/* Upper Editorial Statement Band */}
-      <div className="mx-auto max-w-[1380px] px-4 pb-12 pt-14 sm:px-6 sm:pt-20 lg:px-10 lg:pt-24">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+      <div className="mx-auto max-w-[1380px] px-4 py-16 sm:px-6 sm:py-24 lg:px-10 lg:py-28">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+          {/* Left: Independent Corporate Brand Positioning */}
+          <div className="lg:col-span-6">
             <RRGamesLogo variant="hero-lockup" />
 
-            <h1 className="mt-9 max-w-3xl text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-studio-ink sm:text-5xl lg:text-[4rem]">
-              Independent games built on atmosphere, tension, and craft.
+            <h1 className="mt-10 font-display text-4xl font-bold leading-[1.04] tracking-[-0.03em] text-corp-ink sm:text-5xl lg:text-[3.65rem]">
+              INDEPENDENT WORLDS.
+              <span className="block text-corp-silver">
+                DISTINCTIVE EXPERIENCES.
+              </span>
             </h1>
-          </div>
 
-          <div className="lg:col-span-5 lg:pb-1.5">
-            <p className="max-w-md text-sm leading-relaxed text-studio-muted sm:text-base">
-              <span className="text-studio-ink">R&amp;R Games</span> is an
-              independent game development and publishing studio creating
-              original, atmospheric worlds. Our debut title is{" "}
-              <Link
-                href={SITE_CONFIG.featuredGamePath}
-                className="text-studio-ink underline decoration-studio-brass/70 underline-offset-4 transition-colors hover:text-studio-brass"
-              >
-                Backrooms: Lost In Time
-              </Link>
-              .
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-corp-muted sm:text-[17px]">
+              R&amp;R Games is an independent game development and publishing
+              studio creating immersive worlds and original gaming experiences.
+              We build projects driven by atmosphere, focused gameplay, and
+              creative identity.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
-                href={SITE_CONFIG.featuredGamePath}
-                className="inline-flex items-center gap-2.5 bg-studio-ink px-5 py-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0b0b0a] transition-colors hover:bg-archive-ochre"
+                href="/#featured-game"
+                onClick={() =>
+                  trackEvent("nav_click", { target: "hero_featured_game" })
+                }
+                className="inline-flex items-center gap-2.5 bg-corp-ink px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-corp-bg transition-colors hover:bg-corp-silver"
               >
-                <span>Backrooms: Lost In Time</span>
+                <span>View Featured Project</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
 
-              <a
-                href={SITE_CONFIG.social.tiktok.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-studio-rule px-4 py-3 font-mono text-xs uppercase tracking-[0.12em] text-studio-ink transition-colors hover:border-studio-brass hover:text-studio-brass"
-              >
-                <TikTokIcon className="h-3.5 w-3.5" />
-                <span>{SITE_CONFIG.social.tiktok.handle}</span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Full-Width Unobstructed Featured Visual Strip */}
-      <div className="mx-auto max-w-[1380px] px-4 pb-16 sm:px-6 lg:px-10 lg:pb-24">
-        <div className="border border-studio-rule bg-studio-surface">
-          {/* Archival Caption Header Above Image (Zero Overlay on Art) */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-studio-rule px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em]">
-            <span className="text-studio-muted">
-              FEATURED PROJECT 01 // BACKROOMS: LOST IN TIME
-            </span>
-            <Link
-              href={SITE_CONFIG.featuredGamePath}
-              className="inline-flex items-center gap-1.5 text-studio-brass hover:text-studio-ink transition-colors"
-            >
-              <span>Enter Official Game Page</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-
-          <Link
-            href={SITE_CONFIG.featuredGamePath}
-            className="group relative block aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-black"
-          >
-            <Image
-              src={BLIT_ASSETS.level1.src}
-              alt={BLIT_ASSETS.level1.alt}
-              fill
-              priority
-              sizes="(max-width: 1380px) 100vw, 1320px"
-              className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.015]"
-            />
-          </Link>
-
-          <div className="grid grid-cols-1 divide-y divide-studio-rule border-t border-studio-rule sm:grid-cols-3 sm:divide-x sm:divide-y-0 font-mono text-[11px]">
-            <div className="px-4 py-3 flex items-center justify-between">
-              <span className="uppercase tracking-[0.14em] text-studio-muted">
-                Genre
-              </span>
-              <span className="text-studio-ink">Co-op Survival Horror</span>
-            </div>
-            <div className="px-4 py-3 flex items-center justify-between">
-              <span className="uppercase tracking-[0.14em] text-studio-muted">
-                Status
-              </span>
-              <span className="text-studio-brass">In Development</span>
-            </div>
-            <div className="px-4 py-3 flex items-center justify-between">
-              <span className="uppercase tracking-[0.14em] text-studio-muted">
-                Early Release List
-              </span>
               <Link
-                href="/games/backrooms-lost-in-time#early-access"
-                className="text-studio-ink underline decoration-studio-brass/70 underline-offset-4 hover:text-studio-brass"
+                href="/#studio"
+                onClick={() =>
+                  trackEvent("nav_click", { target: "hero_about_studio" })
+                }
+                className="inline-flex items-center gap-2 border border-corp-border bg-corp-surface px-5 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-corp-ink transition-colors hover:border-corp-silver hover:bg-corp-navy"
               >
-                Open Now &rarr;
+                <span>About the Studio</span>
               </Link>
+            </div>
+
+            {/* Compact Featured Project Preview Bar (Subtle, Never Dominates Corporate Identity) */}
+            <div className="mt-12 border-t border-corp-border pt-6">
+              <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-corp-muted">
+                    Current Featured Release
+                  </p>
+                  <p className="mt-1 font-display text-sm font-semibold text-corp-ink">
+                    Backrooms: Lost In Time{" "}
+                    <span className="ml-2 font-mono text-[10px] font-normal uppercase tracking-[0.14em] text-corp-silver">
+                      Upcoming Release
+                    </span>
+                  </p>
+                </div>
+
+                <Link
+                  href={SITE_CONFIG.featuredGamePath}
+                  onClick={() =>
+                    trackEvent("backrooms_card_click", {
+                      source: "hero_preview_bar",
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-corp-silver underline decoration-corp-navy-accent underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                >
+                  <span>Explore the Game</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Original Corporate 2.5D/3D Studio Editorial Artwork */}
+          <div className="lg:col-span-6">
+            <div className="border border-corp-border bg-corp-surface">
+              <div className="flex items-center justify-between border-b border-corp-border bg-corp-navy/40 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-corp-muted">
+                <span>R&amp;R GAMES // STUDIO ARCHITECTURE</span>
+                <span className="text-corp-silver">ORIGINAL VISUAL</span>
+              </div>
+
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-corp-bg">
+                <Image
+                  src={BRAND_ASSETS.corporateArtworkWebp}
+                  alt="R&R Games original architectural monolith studio illustration in anthracite, dark navy, and brushed silver"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 divide-x divide-corp-border border-t border-corp-border font-mono text-[11px]">
+                <div className="px-4 py-3">
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-corp-muted">
+                    Focus
+                  </p>
+                  <p className="mt-0.5 text-corp-ink">
+                    Original Independent Games
+                  </p>
+                </div>
+                <div className="px-4 py-3">
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-corp-muted">
+                    Publishing Model
+                  </p>
+                  <p className="mt-0.5 text-corp-ink">
+                    Multi-Title Studio Catalog
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

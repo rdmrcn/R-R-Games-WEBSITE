@@ -7,9 +7,9 @@ import { BackroomsPageClient } from "@/components/backrooms/BackroomsPageClient"
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Backrooms: Lost In Time — Official Game Page",
+  title: "Backrooms: Lost In Time — Official Game Website",
   description:
-    "Play as a scientist with the M.E.G. research team trapped inside the Backrooms. Explore Level 1, Level Sewers, Misery Hotel, Level Heaven, and Level The End, survive unknown entities, and sign up for early-release notifications.",
+    "Play as a scientist with the M.E.G. research team trapped inside the Backrooms. Explore Level 1, Level Sewers, Misery Hotel, Level Heaven, and Level The End, survive unknown entities, and join the M.E.G. Research List.",
   alternates: {
     canonical: "/games/backrooms-lost-in-time",
   },
@@ -21,10 +21,10 @@ export const metadata: Metadata = {
     url: "/games/backrooms-lost-in-time",
     images: [
       {
-        url: "/images/blit/level-sewers.png",
-        width: 1389,
-        height: 765,
-        alt: "Backrooms: Lost In Time — Official Gameplay Screenshot",
+        url: "/branding/blit/blit-logo-dimensional.png",
+        width: 1376,
+        height: 768,
+        alt: "Backrooms: Lost In Time — Official Game Logo",
       },
     ],
   },
@@ -32,19 +32,50 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Backrooms: Lost In Time | R&R Games",
     description:
-      "Cooperative Backrooms survival horror by R&R Games. Join the M.E.G. Research List for early-release notifications.",
-    images: ["/images/blit/level-sewers.png"],
+      "Cooperative Backrooms survival horror by R&R Games. Upcoming Steam release — join the M.E.G. Research List.",
+    images: ["/branding/blit/blit-logo-dimensional.png"],
   },
 };
 
 export default function BackroomsLostInTimePage() {
   const isDatabaseConfigured = isSupabaseConfigured();
-  const steamStoreUrl = SITE_CONFIG.backrooms.steamStoreUrl;
+
+  const videoGameJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    name: "Backrooms: Lost In Time",
+    description:
+      "Play as a scientist with the M.E.G. research team trapped inside the Backrooms. Explore distinct levels, investigate anomalies, solve environmental puzzles, and cooperate to survive unknown entities.",
+    genre: ["Survival Horror", "Cooperative Horror", "Exploration"],
+    gamePlatform: "PC",
+    playMode: ["SinglePlayer", "CoOp"],
+    url: `${SITE_CONFIG.siteUrl}/games/backrooms-lost-in-time`,
+    image: `${SITE_CONFIG.siteUrl}/branding/blit/blit-logo-dimensional.png`,
+    author: {
+      "@type": "Organization",
+      name: SITE_CONFIG.studioName,
+      url: SITE_CONFIG.siteUrl,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_CONFIG.studioName,
+      url: SITE_CONFIG.siteUrl,
+    },
+  };
 
   return (
-    <BackroomsPageClient
-      isDatabaseConfigured={isDatabaseConfigured}
-      steamStoreUrl={steamStoreUrl}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(videoGameJsonLd),
+        }}
+      />
+      <BackroomsPageClient
+        isDatabaseConfigured={isDatabaseConfigured}
+        steamStoreUrl={SITE_CONFIG.backrooms.steamStoreUrl}
+        socials={SITE_CONFIG.backrooms.socials}
+      />
+    </>
   );
 }

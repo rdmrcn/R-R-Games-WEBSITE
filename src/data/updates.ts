@@ -1,44 +1,42 @@
 export interface StudioUpdate {
   id: string;
   dateLabel: string;
-  category: "Studio" | "Backrooms: Lost In Time" | "Community";
+  category: "Studio" | "Backrooms: Lost In Time" | "Development";
   title: string;
   summary: string;
   href?: string;
-  external?: boolean;
   ctaLabel?: string;
 }
 
 export const STUDIO_UPDATES: StudioUpdate[] = [
   {
-    id: "early-release-research-list",
-    dateLabel: "ACTIVE",
+    id: "blit-research-list",
+    dateLabel: "ANNOUNCEMENT",
     category: "Backrooms: Lost In Time",
-    title: "Early Release Notification & Research List Now Open",
+    title: "Early-Release Notification List Open for Backrooms: Lost In Time",
     summary:
-      "Players interested in Backrooms: Lost In Time can now register for early-release notifications, development announcements, and a chance to receive an early-access opportunity.",
+      "Players following our upcoming debut release can register on the Backrooms: Lost In Time game page for early-release updates and a chance to receive early access.",
     href: "/games/backrooms-lost-in-time#early-access",
-    ctaLabel: "Join the Research List",
+    ctaLabel: "Open Game Registration",
   },
   {
-    id: "project-showcase-environments",
+    id: "blit-official-showcase",
     dateLabel: "DEVELOPMENT",
     category: "Backrooms: Lost In Time",
-    title: "First Look Across Five In-Game Environments",
+    title: "Dedicated Game Showcase & Confirmed Level Archive Live",
     summary:
-      "Explore confirmed in-game captures from Level 1, Level Sewers, Misery Hotel, Level Heaven, and Level The End inside the dedicated M.E.G. research showcase.",
-    href: "/games/backrooms-lost-in-time#levels",
-    ctaLabel: "Explore Level Archive",
+      "Explore confirmed in-game captures from Level 1, Level Sewers, Misery Hotel, Level Heaven, and Level The End on the standalone Backrooms: Lost In Time website.",
+    href: "/games/backrooms-lost-in-time",
+    ctaLabel: "Explore the Game",
   },
   {
-    id: "official-tiktok-channel",
-    dateLabel: "COMMUNITY",
-    category: "Community",
-    title: "Follow Development Progress on Official TikTok",
+    id: "studio-multi-title-foundation",
+    dateLabel: "STUDIO",
+    category: "Studio",
+    title: "R&R Games Corporate Identity & Multi-Title Portfolio Architecture",
     summary:
-      "Short clips, atmosphere previews, and project updates for Backrooms: Lost In Time are shared directly on our official TikTok channel (@projectmegr).",
-    href: "https://www.tiktok.com/@projectmegr?_r=1&_t=ZS-9Byy3ll81lV",
-    external: true,
-    ctaLabel: "Visit @projectmegr on TikTok",
+      "Our studio site is structured to support multiple independent releases under R&R Games, giving every title its own dedicated home and creative identity.",
+    href: "/#upcoming-releases",
+    ctaLabel: "View Upcoming Releases",
   },
 ];

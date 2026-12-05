@@ -1,18 +1,25 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { SITE_CONFIG } from "@/config/site";
-import { TikTokIcon } from "@/components/icons/BrandIcons";
+import { STUDIO_GAMES } from "@/data/games";
 import { RRGamesLogo } from "@/components/brand/RRGamesLogo";
 
 export function SiteFooter() {
+  const pathname = usePathname();
   const year = new Date().getFullYear();
 
+  if (pathname?.startsWith("/developer")) {
+    return null;
+  }
+
   return (
-    <footer className="border-t border-studio-rule bg-[#090908] text-studio-muted">
+    <footer className="border-t border-corp-border bg-[#0d0f14] text-corp-muted">
       <div className="mx-auto max-w-[1380px] px-4 py-14 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          {/* Studio Col */}
+          {/* Corporate Brand Column */}
           <div className="md:col-span-5 space-y-4">
             <Link
               href="/"
@@ -21,23 +28,24 @@ export function SiteFooter() {
             >
               <RRGamesLogo variant="footer" />
             </Link>
-            <p className="max-w-sm text-sm leading-relaxed text-studio-muted">
-              Independent game development and publishing studio creating
-              atmospheric worlds and focused player experiences.
+            <p className="max-w-sm text-sm leading-relaxed text-corp-muted">
+              An independent game development and publishing studio creating
+              original worlds, distinctive atmosphere, and focused player
+              experiences.
             </p>
           </div>
 
-          {/* Index */}
+          {/* Studio Navigation */}
           <div className="md:col-span-3 space-y-3">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-studio-ink">
-              Navigation
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-corp-ink">
+              Company
             </h2>
             <ul className="space-y-2 text-sm">
               {SITE_CONFIG.navLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="transition-colors hover:text-studio-ink"
+                    className="transition-colors hover:text-corp-ink"
                   >
                     {item.label}
                   </Link>
@@ -46,57 +54,45 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Projects & Confirmed Social */}
-          <div className="md:col-span-4 space-y-4">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-studio-ink">
-              Projects &amp; Official Channel
+          {/* Games Catalog */}
+          <div className="md:col-span-4 space-y-3">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-corp-ink">
+              Games
             </h2>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link
-                  href="/games/backrooms-lost-in-time"
-                  className="text-studio-ink transition-colors hover:text-studio-brass"
-                >
-                  Backrooms: Lost In Time
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/games/backrooms-lost-in-time#early-access"
-                  className="transition-colors hover:text-studio-ink"
-                >
-                  Early Release Research List
-                </Link>
-              </li>
+            <ul className="space-y-2.5 text-sm">
+              {STUDIO_GAMES.map((game) => (
+                <li key={game.slug}>
+                  <Link
+                    href={game.href}
+                    className="text-corp-ink transition-colors hover:text-corp-silver"
+                  >
+                    {game.title}
+                  </Link>
+                  <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.14em] text-corp-muted">
+                    ({game.status})
+                  </span>
+                </li>
+              ))}
             </ul>
-
-            <div className="pt-2">
-              <a
-                href={SITE_CONFIG.social.tiktok.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 border border-studio-rule bg-studio-surface px-3.5 py-2 font-mono text-xs text-studio-ink transition-colors hover:border-studio-brass/60 hover:text-studio-brass"
-              >
-                <TikTokIcon className="h-3.5 w-3.5" />
-                <span>TikTok / {SITE_CONFIG.social.tiktok.handle}</span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
-              </a>
-              <p className="mt-2 font-mono text-[11px] text-studio-muted/80">
-                Official Backrooms: Lost In Time channel.
-              </p>
-            </div>
+            <p className="pt-2 text-xs leading-relaxed text-corp-muted/85">
+              Each title published by R&amp;R Games maintains its own dedicated
+              game page and social channels.
+            </p>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-studio-rule pt-6 font-mono text-[11px] text-studio-muted sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-corp-border pt-6 font-mono text-[11px] text-corp-muted sm:flex-row sm:items-center">
           <p>
             &copy; {year} {SITE_CONFIG.studioName}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-6">
-            <Link href="/privacy" className="transition-colors hover:text-studio-ink">
+            <Link href="/privacy" className="transition-colors hover:text-corp-ink">
               Privacy Policy
             </Link>
-            <Link href="/unsubscribe" className="transition-colors hover:text-studio-ink">
+            <Link
+              href="/unsubscribe"
+              className="transition-colors hover:text-corp-ink"
+            >
               Unsubscribe
             </Link>
           </div>

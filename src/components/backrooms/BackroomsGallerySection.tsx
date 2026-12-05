@@ -30,20 +30,19 @@ export function BackroomsGallerySection({
   return (
     <section
       id="gallery"
-      className="border-b border-archive-dark-rule bg-archive-dark-panel py-20 text-studio-ink sm:py-28"
+      className="border-b border-blit-dark-rule bg-blit-charcoal py-20 text-blit-ivory sm:py-28"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col justify-between gap-6 border-b border-archive-dark-rule pb-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-blit-dark-rule pb-6 md:flex-row md:items-end">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-archive-ochre">
-              DOCUMENT 05 // PHOTOGRAPHIC CONTACT SHEET
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-blit-yellow">
+              Media Gallery
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-studio-ink sm:text-4xl">
-              Screenshots &amp; Media Gallery
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-blit-ivory sm:text-4xl">
+              Screenshots &amp; Field Captures
             </h2>
           </div>
 
-          {/* Minimal Underlined Editorial Filters (Zero Pill Clutter) */}
           <div
             role="tablist"
             aria-label="Filter gallery captures"
@@ -60,8 +59,8 @@ export function BackroomsGallerySection({
                   onClick={() => setFilter(category)}
                   className={`pb-1 font-mono text-xs uppercase tracking-[0.14em] transition-colors ${
                     active
-                      ? "border-b-2 border-archive-ochre text-archive-ochre"
-                      : "text-studio-muted hover:text-studio-ink"
+                      ? "border-b-2 border-blit-yellow text-blit-yellow"
+                      : "text-corp-muted hover:text-blit-ivory"
                   }`}
                 >
                   {category}
@@ -71,7 +70,7 @@ export function BackroomsGallerySection({
           </div>
         </div>
 
-        {/* Editorial Contact Sheet Grid — Asymmetric 2+3+2 Layout (Zero Orphan Rows) */}
+        {/* Asymmetric 2+3+2 Contact Sheet Grid */}
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-6">
           {visibleAssets.map((asset, idx) => {
             const spanClass =
@@ -88,11 +87,11 @@ export function BackroomsGallerySection({
                 key={asset.id}
                 type="button"
                 onClick={() => onSelectAsset(asset)}
-                className={`group flex flex-col border border-archive-dark-rule bg-archive-dark text-left transition-colors hover:border-archive-ochre/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-archive-ochre ${spanClass}`}
+                className={`group flex flex-col border border-blit-dark-rule bg-blit-black text-left transition-colors hover:border-blit-yellow/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blit-yellow ${spanClass}`}
               >
-                <div className="flex items-center justify-between border-b border-archive-dark-rule px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-studio-muted">
+                <div className="flex items-center justify-between border-b border-blit-dark-rule px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-blit-grey">
                   <span>IMG_{String(idx + 1).padStart(2, "0")}</span>
-                  <span className="text-archive-ochre/85">{asset.category}</span>
+                  <span className="text-blit-yellow/90">{asset.category}</span>
                 </div>
 
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
@@ -107,10 +106,10 @@ export function BackroomsGallerySection({
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between p-4">
-                  <h3 className="text-sm font-semibold text-studio-ink">
+                  <h3 className="font-display text-sm font-semibold text-blit-ivory">
                     {asset.title}
                   </h3>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-studio-muted">
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-corp-muted">
                     {asset.caption}
                   </p>
                 </div>

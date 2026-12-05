@@ -1,8 +1,11 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { StudioGame } from "@/data/games";
+import { trackEvent } from "@/lib/analytics/client";
 
 interface GameCardProps {
   game: StudioGame;
@@ -10,76 +13,64 @@ interface GameCardProps {
 
 export function GameCard({ game }: GameCardProps) {
   return (
-    <article className="grid grid-cols-1 gap-8 border-t border-studio-rule pt-10 lg:grid-cols-12 lg:gap-12">
-      {/* Unobstructed Large Gameplay Frame */}
-      <div className="lg:col-span-7">
-        <div className="border border-studio-rule bg-studio-bg">
-          <div className="flex items-center justify-between border-b border-studio-rule px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-studio-muted">
-            <span>{game.catalogId}</span>
-            <span>{game.status}</span>
-          </div>
-          <Link
-            href={game.href}
-            className="group relative block aspect-[16/10] w-full overflow-hidden bg-black"
-          >
-            <Image
-              src={game.heroImage}
-              alt={game.heroImageAlt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 58vw"
-              className="object-cover object-[center_42%] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-            />
-          </Link>
-        </div>
-      </div>
+    <article className="grid grid-cols-1 border border-corp-border bg-corp-surface lg:grid-cols-12">
+      {/* Unobstructed Portfolio Screenshot */}
+      <Link
+        href={game.href}
+        onClick={() =>
+          trackEvent("backrooms_card_click", {
+            source: "upcoming_releases_card",
+            game: game.slug,
+          })
+        }
+        className="group relative block aspect-[16/10] w-full overflow-hidden bg-black lg:col-span-6 lg:aspect-auto lg:min-h-[340px]"
+      >
+        <Image
+          src={game.portfolioImage}
+          alt={game.portfolioImageAlt}
+          fill
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+        />
+      </Link>
 
-      {/* Editorial Game Sheet */}
-      <div className="flex flex-col justify-between lg:col-span-5">
+      {/* Release Specification Column */}
+      <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:p-10">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-studio-brass">
-            {game.genre} &middot; {game.players}
-          </p>
-          <h3 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-studio-ink sm:text-4xl">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-corp-border pb-4 font-mono text-[11px] uppercase tracking-[0.16em]">
+            <span className="text-corp-muted">{game.catalogId}</span>
+            <span className="border border-corp-navy-accent bg-corp-navy px-2.5 py-1 text-[10px] font-semibold text-corp-ink">
+              {game.status}
+            </span>
+          </div>
+
+          <h3 className="mt-5 font-display text-2xl font-bold tracking-[-0.02em] text-corp-ink sm:text-3xl">
             {game.title}
           </h3>
-          <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-studio-muted">
-            {game.subtitle}
+          <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.14em] text-corp-silver">
+            {game.genre} &middot; {game.players}
           </p>
 
-          <p className="mt-6 text-sm leading-relaxed text-studio-muted sm:text-[15px]">
+          <p className="mt-4 text-sm leading-relaxed text-corp-muted">
             {game.summary}
           </p>
-
-          <dl className="mt-7 divide-y divide-studio-rule border-y border-studio-rule font-mono text-xs">
-            <div className="flex items-center justify-between py-2.5">
-              <dt className="uppercase tracking-[0.14em] text-studio-muted">
-                Focus
-              </dt>
-              <dd className="text-studio-ink">{game.tags.join(" / ")}</dd>
-            </div>
-            <div className="flex items-center justify-between py-2.5">
-              <dt className="uppercase tracking-[0.14em] text-studio-muted">
-                Publisher
-              </dt>
-              <dd className="text-studio-ink">R&amp;R Games</dd>
-            </div>
-          </dl>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-corp-border pt-5">
+          <span className="font-mono text-[11px] text-corp-muted">
+            {game.platform}
+          </span>
           <Link
             href={game.href}
-            className="inline-flex items-center gap-2 bg-studio-ink px-5 py-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0b0b0a] transition-colors hover:bg-archive-ochre"
+            onClick={() =>
+              trackEvent("backrooms_card_click", {
+                source: "upcoming_releases_cta",
+                game: game.slug,
+              })
+            }
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-corp-ink underline decoration-corp-silver/60 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
           >
-            <span>Explore Game Page</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-
-          <Link
-            href={`${game.href}#early-access`}
-            className="inline-flex items-center gap-1.5 border border-studio-rule px-4 py-3 font-mono text-xs uppercase tracking-[0.12em] text-studio-ink transition-colors hover:border-studio-brass hover:text-studio-brass"
-          >
-            <span>Early Release List</span>
+            <span>Open Dedicated Game Page</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>

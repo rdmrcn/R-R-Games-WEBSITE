@@ -10,7 +10,6 @@ interface BackroomsLevelsSectionProps {
 export function BackroomsLevelsSection({
   onSelectAsset,
 }: BackroomsLevelsSectionProps) {
-  // Sequence: Panoramic lead (Level Heaven) followed by curated diptych pairs
   const leadLevel =
     LEVEL_ARCHIVE.find((item) => item.id === "level-heaven") || LEVEL_ARCHIVE[0];
   const remainingLevels = LEVEL_ARCHIVE.filter(
@@ -20,17 +19,17 @@ export function BackroomsLevelsSection({
   const renderPlate = (level: LevelEntry, large = false) => (
     <figure
       key={level.id}
-      className="border border-archive-dark-rule bg-archive-dark-panel"
+      id={`sector-${level.id}`}
+      className="scroll-mt-32 border border-blit-dark-rule bg-blit-charcoal"
     >
-      {/* Slim Archival Header Above Image (100% Unobstructed Screenshot) */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-archive-dark-rule px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em]">
-        <span className="text-archive-ochre">{level.recordCode}</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blit-dark-rule px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
+        <span className="text-blit-yellow">{level.recordCode}</span>
         <div className="flex items-center gap-4">
-          <span className="text-studio-muted">{level.category}</span>
+          <span className="text-blit-grey">{level.category}</span>
           <button
             type="button"
             onClick={() => onSelectAsset(level.asset)}
-            className="text-studio-ink hover:text-archive-ochre transition-colors"
+            className="text-blit-ivory hover:text-blit-yellow transition-colors"
           >
             [ZOOM]
           </button>
@@ -59,17 +58,17 @@ export function BackroomsLevelsSection({
         />
       </button>
 
-      <figcaption className="grid grid-cols-1 gap-3 border-t border-archive-dark-rule px-5 py-5 sm:grid-cols-12 sm:items-baseline">
+      <figcaption className="grid grid-cols-1 gap-3 border-t border-blit-dark-rule px-5 py-5 sm:grid-cols-12 sm:items-baseline">
         <div className={large ? "sm:col-span-4" : "sm:col-span-12"}>
-          <h3 className="text-xl font-semibold tracking-[-0.02em] text-studio-ink">
+          <h3 className="font-display text-xl font-bold text-blit-ivory">
             {level.name}
           </h3>
         </div>
         <div className={large ? "sm:col-span-8" : "sm:col-span-12"}>
-          <p className="text-sm leading-relaxed text-studio-muted">
+          <p className="text-sm leading-relaxed text-corp-muted">
             {level.summary}
           </p>
-          <p className="mt-2.5 font-mono text-[11px] text-archive-ochre/90">
+          <p className="mt-2.5 font-mono text-[11px] text-blit-yellow/90">
             FIELD NOTE: {level.observation}
           </p>
         </div>
@@ -80,29 +79,43 @@ export function BackroomsLevelsSection({
   return (
     <section
       id="levels"
-      className="border-b border-archive-dark-rule bg-archive-dark py-20 text-studio-ink sm:py-28"
+      className="border-b border-blit-dark-rule bg-blit-black py-20 text-blit-ivory sm:py-28"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        {/* Editorial Section Header */}
-        <div className="grid grid-cols-1 gap-6 border-b border-archive-dark-rule pb-8 md:grid-cols-12 md:items-end">
+        <div className="grid grid-cols-1 gap-6 border-b border-blit-dark-rule pb-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-archive-ochre">
-              DOCUMENT 03 // ENVIRONMENTAL EXPLORATION ARCHIVE
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-blit-yellow">
+              Level Exploration
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-studio-ink sm:text-4xl">
-              Confirmed Levels
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-blit-ivory sm:text-4xl">
+              Confirmed Environments
             </h2>
           </div>
-          <p className="md:col-span-6 md:max-w-lg md:justify-self-end text-sm leading-relaxed text-studio-muted">
-            Five distinct in-game environments documented during M.E.G.
-            expeditions. Every level shifts architecture, visibility, and risk.
+          <p className="md:col-span-6 md:max-w-lg md:justify-self-end text-sm leading-relaxed text-corp-muted">
+            Five confirmed in-game levels documented during M.E.G. exploration.
+            Each environment shifts architecture, sightlines, and survival
+            pressure.
           </p>
         </div>
 
-        {/* Panoramic Lead Plate */}
-        <div className="mt-12">{renderPlate(leadLevel, true)}</div>
+        {/* Interactive Confirmed Sector Index Strip */}
+        <div className="mt-8 flex flex-wrap gap-2">
+          {[leadLevel, ...remainingLevels].map((level) => (
+            <a
+              key={level.id}
+              href={`#sector-${level.id}`}
+              className="inline-flex items-center gap-2 border border-blit-dark-rule bg-blit-charcoal px-3 py-1.5 font-mono text-[11px] text-corp-muted transition-colors hover:border-blit-yellow hover:text-blit-yellow"
+            >
+              <span className="text-blit-yellow/80">
+                {level.recordCode.replace("REC // ", "")}
+              </span>
+              <span>{level.name}</span>
+            </a>
+          ))}
+        </div>
 
-        {/* Curated 2-Column Photographic Diptychs */}
+        <div className="mt-8">{renderPlate(leadLevel, true)}</div>
+
         <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
           {remainingLevels.map((level) => renderPlate(level, false))}
         </div>

@@ -2,39 +2,44 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 
-  /* R&R Games — Restrained Architectural Studio Palette (Zero Blue) */
-  --color-studio-bg: #0b0b0a;
-  --color-studio-surface: #131311;
-  --color-studio-elevated: #1b1a18;
-  --color-studio-ink: #eeece6;
-  --color-studio-muted: #928f87;
-  --color-studio-rule: #282724;
-  --color-studio-brass: #c4a46b;
+  /* =====================================================================
+     IDENTITY A — R&R GAMES CORPORATE PALETTE (Anthracite, Graphite, Dark Navy, Silver)
+     ===================================================================== */
+  --color-corp-bg: #111318;
+  --color-corp-surface: #191d26;
+  --color-corp-navy: #202b3b;
+  --color-corp-navy-accent: #34445c;
+  --color-corp-ink: #f0f1f3;
+  --color-corp-muted: #a6acb6;
+  --color-corp-silver: #c8cfd9;
+  --color-corp-border: #303642;
 
-  /* Backrooms: Lost In Time — M.E.G. Archival Paper, Ochre, Olive & Charcoal */
-  --color-archive-paper: #efe9d8;
-  --color-archive-ivory: #f6f2e6;
-  --color-archive-cream: #e4dcc4;
-  --color-archive-ochre: #cbb67c;
-  --color-archive-amber: #a87628;
-  --color-archive-olive: #4c523c;
-  --color-archive-olive-muted: #666c54;
-  --color-archive-grey: #6b685f;
-  --color-archive-rule: #cec6b0;
-  --color-archive-ink: #1a1916;
-  --color-archive-ink-soft: #43413a;
-  --color-archive-dark: #11110f;
-  --color-archive-dark-panel: #181714;
-  --color-archive-dark-rule: #2b2924;
+  /* =====================================================================
+     IDENTITY B — BACKROOMS: LOST IN TIME (Aged Yellow, Warm Cream, Black, White, Muted Blue, Grey, Amber)
+     ===================================================================== */
+  --color-blit-black: #0e0e0c;
+  --color-blit-charcoal: #171714;
+  --color-blit-dark-rule: #2c2b26;
+  --color-blit-paper: #efe9d8;
+  --color-blit-ivory: #f8f5ec;
+  --color-blit-cream: #e5dec7;
+  --color-blit-yellow: #d9c378;
+  --color-blit-amber: #b37d26;
+  --color-blit-blue: #384e6c;
+  --color-blit-blue-soft: #e6ecf4;
+  --color-blit-grey: #6b6a64;
+  --color-blit-rule: #cfc7b2;
+  --color-blit-ink: #171714;
+  --color-blit-ink-soft: #43423c;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #0b0b0a;
-  color: #eeece6;
+  background-color: #111318;
+  color: #f0f1f3;
 }
 
 body {
@@ -44,24 +49,19 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle matte paper grain for printed M.E.G. archival sections */
-.archive-paper-texture {
+/* Subtle archival print texture strictly for Backrooms paper sections */
+.blit-paper-grain {
   background-color: #efe9d8;
-  background-image: radial-gradient(rgba(26, 25, 22, 0.04) 1px, transparent 0);
+  background-image: radial-gradient(rgba(23, 23, 20, 0.035) 1px, transparent 0);
   background-size: 24px 24px;
 }
 
-/* Subtle dark industrial micro-rule for charcoal archival sections */
-.archive-dark-rule-bg {
-  background-color: #11110f;
-}
-
-/* Subtle horizontal caution stripe in muted ochre/charcoal (never neon) */
-.archive-caution-bar {
+/* Subtle industrial caution hatching for M.E.G. incident dossier headers */
+.blit-caution-strip {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(168, 118, 40, 0.16),
-    rgba(168, 118, 40, 0.16) 7px,
+    rgba(179, 125, 38, 0.14),
+    rgba(179, 125, 38, 0.14) 7px,
     transparent 7px,
     transparent 14px
   );

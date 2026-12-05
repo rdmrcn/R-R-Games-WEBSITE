@@ -5,85 +5,102 @@ import { BRAND_ASSETS } from "@/data/branding";
 const PRINCIPLES = [
   {
     index: "01",
-    title: "Atmospheric Worlds",
-    body: "Lighting, architecture, sound, and pacing are treated as gameplay systems—building spaces that hold tension without visual clutter.",
+    title: "Creative Identity First",
+    body: "Each project under R&R Games is art-directed around its own mood, mechanics, and world rather than forcing every game into one house genre.",
   },
   {
     index: "02",
-    title: "Memorable Gameplay",
-    body: "Readable mechanics that reward exploration, resource awareness, and cooperation whether playing solo or with friends.",
+    title: "Atmosphere & Gameplay Depth",
+    body: "We focus on lighting, spatial storytelling, sound design, and responsive systems that hold tension and reward attentive play.",
   },
   {
     index: "03",
-    title: "Long-Term Studio Vision",
-    body: "Structured as an independent developer and publisher focused on delivering multiple original commercial titles over time.",
+    title: "Independent Development & Publishing",
+    body: "R&R Games operates as a long-term independent studio focused on building and publishing original commercial releases directly for players.",
   },
 ];
 
 export function AboutStudioSection() {
   return (
     <section
-      id="about"
-      className="border-b border-studio-rule bg-studio-bg py-20 sm:py-28"
+      id="studio"
+      className="border-b border-corp-border bg-corp-surface py-20 sm:py-28"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Dimensional 3D Studio Emblem Plate */}
-          <div className="lg:col-span-5">
-            <div className="border border-studio-rule bg-[#090908]">
-              <div className="flex items-center justify-between border-b border-studio-rule px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-studio-muted">
-                <span>STUDIO IDENTITY</span>
-                <span>R&amp;R GAMES</span>
+          {/* Left: Corporate 3D Identity Emblem + Geometric Studio Study */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="border border-corp-border bg-corp-bg">
+              <div className="flex items-center justify-between border-b border-corp-border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-corp-muted">
+                <span>CORPORATE IDENTITY</span>
+                <span className="text-corp-silver">R&amp;R GAMES</span>
               </div>
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#090908]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-corp-bg">
                 <Image
                   src={BRAND_ASSETS.dimensional3dWebp}
-                  alt="R&R Games Official 3D Studio Emblem"
+                  alt="R&R Games official 3D dimensional studio logo"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover sepia-[0.14] contrast-[1.06] brightness-[0.95]"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="border border-corp-border bg-corp-bg">
+              <div className="flex items-center justify-between border-b border-corp-border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-corp-muted">
+                <span>GEOMETRIC STUDY // 02</span>
+                <span>STUDIO MARK SYSTEM</span>
+              </div>
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#131720]">
+                <Image
+                  src={BRAND_ASSETS.corporateArtworkSvg}
+                  alt="R&R Games custom geometric architectural vector illustration"
+                  fill
+                  unoptimized
+                  className="object-cover"
                 />
               </div>
             </div>
           </div>
 
-          {/* Borderless Editorial Studio Prose */}
+          {/* Right: Editorial Studio Manifesto & Ruled Principles */}
           <div className="lg:col-span-7">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-studio-brass">
-              02 / About R&amp;R Games
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-corp-silver">
+              About the Studio
             </p>
-            <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.03em] text-studio-ink sm:text-4xl">
-              An independent studio focused on immersion, restraint, and craft.
+            <h2 className="mt-2 max-w-2xl font-display text-3xl font-bold tracking-[-0.025em] text-corp-ink sm:text-4xl">
+              An independent studio built for original worlds and long-term
+              craft.
             </h2>
 
-            <div className="mt-6 max-w-[62ch] space-y-4 text-sm leading-relaxed text-studio-muted sm:text-[15px]">
+            <div className="mt-6 max-w-[62ch] space-y-4 text-sm leading-relaxed text-corp-muted sm:text-[15px]">
               <p>
                 R&amp;R Games is an independent game development and publishing
-                studio dedicated to crafting atmospheric worlds and memorable
-                gameplay experiences.
+                studio. We create original games grounded in strong atmosphere,
+                thoughtful worldbuilding, and memorable gameplay.
               </p>
               <p>
-                We focus on grounded visual storytelling, deliberate pacing, and
-                experiences built directly for players—starting with{" "}
-                <span className="text-studio-ink">Backrooms: Lost In Time</span>{" "}
-                and expanding into a multi-title independent catalog.
+                Rather than tying our studio identity to a single franchise or
+                genre, we give every project its own distinct visual direction
+                and dedicated space—beginning with our upcoming cooperative
+                horror release,{" "}
+                <span className="text-corp-ink">Backrooms: Lost In Time</span>.
               </p>
             </div>
 
-            {/* Clean Architectural Principles Ledger (No Repetitive Cards) */}
-            <div className="mt-10 divide-y divide-studio-rule border-t border-studio-rule">
+            <div className="mt-10 divide-y divide-corp-border border-y border-corp-border">
               {PRINCIPLES.map((item) => (
                 <div
                   key={item.index}
                   className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6"
                 >
-                  <span className="font-mono text-xs text-studio-brass sm:col-span-1">
+                  <span className="font-mono text-xs text-corp-silver sm:col-span-1">
                     {item.index}
                   </span>
-                  <h3 className="text-sm font-semibold text-studio-ink sm:col-span-4">
+                  <h3 className="font-display text-sm font-semibold text-corp-ink sm:col-span-4">
                     {item.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-studio-muted sm:col-span-7">
+                  <p className="text-sm leading-relaxed text-corp-muted sm:col-span-7">
                     {item.body}
                   </p>
                 </div>

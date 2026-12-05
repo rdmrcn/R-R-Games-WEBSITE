@@ -10,7 +10,8 @@ import {
   Mail,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
-import { SteamLogo, TikTokIcon } from "@/components/icons/BrandIcons";
+import { SteamLogo } from "@/components/icons/BrandIcons";
+import { trackEvent } from "@/lib/analytics/client";
 
 interface EarlyReleaseSectionProps {
   isDatabaseConfigured: boolean;
@@ -31,8 +32,16 @@ export function EarlyReleaseSection({
   );
   const [feedback, setFeedback] = useState<string>("");
   const mountedAtRef = useRef<number>(Date.now());
+  const startedTrackedRef = useRef<boolean>(false);
 
   const resolvedSteamUrl = steamStoreUrl?.trim() || null;
+
+  function handleEmailFocus() {
+    if (!startedTrackedRef.current) {
+      startedTrackedRef.current = true;
+      trackEvent("email_signup_start", { game: "backrooms-lost-in-time" });
+    }
+  }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -87,6 +96,7 @@ export function EarlyReleaseSection({
       );
       setEmail("");
       setConsent(false);
+      trackEvent("email_signup_complete", { game: "backrooms-lost-in-time" });
     } catch {
       setStatus("error");
       setFeedback(
@@ -98,44 +108,42 @@ export function EarlyReleaseSection({
   return (
     <section
       id="early-access"
-      className="bg-archive-ivory py-20 text-archive-ink sm:py-28"
+      className="border-b border-blit-rule bg-blit-ivory py-20 text-blit-ink sm:py-28"
     >
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-10">
-        {/* Official Printed M.E.G. Expedition Enrollment Form */}
-        <div className="border-2 border-archive-ink bg-archive-paper">
-          {/* Heavy Charcoal Top Registry Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 bg-archive-ink px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-archive-paper">
+        <div className="border-2 border-blit-ink bg-blit-paper">
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-blit-ink px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-blit-ivory">
             <span>FORM MEG-07-R // RESEARCH LIST ENROLLMENT</span>
-            <span className="text-archive-ochre">BACKROOMS: LOST IN TIME</span>
+            <span className="text-blit-yellow">BACKROOMS: LOST IN TIME</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Dispatch Brief */}
-            <div className="border-b border-archive-rule p-6 sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-r flex flex-col justify-between gap-8">
+            <div className="border-b border-blit-rule p-6 sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-r flex flex-col justify-between gap-8">
               <div>
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-archive-olive">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-blit-blue">
                   EARLY RELEASE NOTIFICATION
                 </p>
-                <h2 className="mt-3 text-3xl font-semibold leading-[1.06] tracking-[-0.03em] text-archive-ink sm:text-4xl">
+                <h2 className="mt-3 font-display text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-blit-ink sm:text-4xl">
                   JOIN THE M.E.G. RESEARCH LIST
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-archive-ink-soft sm:text-[15px]">
-                  Register your email to receive{" "}
-                  <strong className="font-semibold text-archive-ink">
+                <p className="mt-4 text-sm leading-relaxed text-blit-ink-soft sm:text-[15px]">
+                  Register your email address to receive{" "}
+                  <strong className="font-semibold text-blit-ink">
                     Backrooms: Lost In Time
                   </strong>{" "}
                   early-release notifications, development updates and a chance
-                  to gain early access.
+                  to get early access.
                 </p>
 
-                <div className="mt-6 border-l-2 border-archive-amber bg-archive-ivory p-4 text-xs leading-relaxed text-archive-ink-soft">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-archive-amber">
+                <div className="mt-6 border-l-2 border-blit-amber bg-white p-4 text-xs leading-relaxed text-blit-ink-soft">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-blit-amber">
                     Eligibility Notice
                   </p>
                   <p className="mt-1.5">
                     Signing up provides a{" "}
-                    <strong className="text-archive-ink">
-                      chance to gain an early-access opportunity
+                    <strong className="text-blit-ink">
+                      chance to receive an early-access opportunity
                     </strong>
                     , not an automatic or guaranteed invitation. You may
                     unsubscribe at any time.
@@ -143,79 +151,71 @@ export function EarlyReleaseSection({
                 </div>
               </div>
 
-              <div className="border-t border-archive-rule pt-5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-archive-grey">
-                  Official Project Channel
-                </p>
-                <a
-                  href={SITE_CONFIG.social.tiktok.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2.5 inline-flex items-center gap-2 border border-archive-ink/30 bg-archive-ivory px-3.5 py-2 font-mono text-xs text-archive-ink transition-colors hover:border-archive-ink hover:bg-archive-ink hover:text-archive-paper"
-                >
-                  <TikTokIcon className="h-3.5 w-3.5" />
-                  <span>TikTok / {SITE_CONFIG.social.tiktok.handle}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
-                </a>
-              </div>
+              <p className="border-t border-blit-rule pt-5 text-xs leading-relaxed text-blit-grey">
+                Stay informed about development progress, release announcements
+                and potential early-access opportunities.
+              </p>
             </div>
 
             {/* Right Registration Desk */}
-            <div className="p-6 sm:p-10 lg:col-span-7 bg-archive-ivory">
-              {/* Coherent Side-by-Side Steam & Email Dispatch Strip */}
-              <div className="mb-6 grid grid-cols-1 divide-y divide-archive-rule border border-archive-ink/30 bg-archive-paper sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-                {/* Steam Platform Cell (Clickable Wishlist CTA when URL is supplied) */}
+            <div className="p-6 sm:p-10 lg:col-span-7 bg-white">
+              {/* Cohesive Side-by-Side Steam & Email Strip */}
+              <div className="mb-6 grid grid-cols-1 divide-y divide-blit-rule border border-blit-ink/30 bg-blit-ivory sm:grid-cols-2 sm:divide-x sm:divide-y-0">
                 {resolvedSteamUrl ? (
                   <a
                     href={resolvedSteamUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-archive-ink hover:text-archive-paper"
+                    onClick={() =>
+                      trackEvent("steam_wishlist_click", {
+                        source: "early_access_strip",
+                      })
+                    }
+                    className="group flex items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-blit-ink hover:text-blit-ivory"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-archive-ink/25 bg-archive-ivory text-archive-ink transition-colors group-hover:border-archive-ochre/60 group-hover:bg-archive-dark group-hover:text-archive-ochre">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-blit-ink/25 bg-white text-blit-ink transition-colors group-hover:border-blit-yellow/60 group-hover:bg-blit-black group-hover:text-blit-yellow">
                         <SteamLogo className="h-5 w-5" />
                       </span>
                       <div className="min-w-0 leading-tight">
-                        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-archive-olive group-hover:text-archive-ochre">
+                        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-blit-blue group-hover:text-blit-yellow">
                           Steam Release
                         </p>
-                        <p className="mt-1 truncate text-xs font-semibold text-archive-ink group-hover:text-archive-paper">
+                        <p className="mt-1 truncate text-xs font-semibold text-blit-ink group-hover:text-white">
                           Wishlist on Steam
                         </p>
                       </div>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-archive-grey group-hover:text-archive-ochre" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-blit-grey group-hover:text-blit-yellow" />
                   </a>
                 ) : (
                   <div
                     className="flex items-center gap-3 px-4 py-3.5"
-                    aria-label="Planned for Steam — official store page coming soon"
+                    aria-label="Planned for Steam — will be released soon"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-archive-ink/25 bg-archive-ivory text-archive-ink">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-blit-ink/25 bg-white text-blit-ink">
                       <SteamLogo className="h-5 w-5" />
                     </span>
                     <div className="min-w-0 leading-tight">
-                      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-archive-olive">
-                        Planned for Steam
+                      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-blit-blue">
+                        Upcoming Steam Release
                       </p>
-                      <p className="mt-1 truncate text-xs font-medium text-archive-ink-soft">
-                        Store Page Coming Soon
+                      <p className="mt-1 truncate text-xs font-medium text-blit-ink-soft">
+                        Will Be Released Soon
                       </p>
                     </div>
                   </div>
                 )}
 
-                {/* Email Notification Cell */}
                 <div className="flex items-center gap-3 px-4 py-3.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-archive-ink/25 bg-archive-ivory text-archive-ink">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-blit-ink/25 bg-white text-blit-ink">
                     <Mail className="h-5 w-5 stroke-[1.75]" aria-hidden="true" />
                   </span>
                   <div className="min-w-0 leading-tight">
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-archive-amber">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-blit-amber">
                       Email Dispatch
                     </p>
-                    <p className="mt-1 truncate text-xs font-medium text-archive-ink">
+                    <p className="mt-1 truncate text-xs font-medium text-blit-ink">
                       Early Release &amp; Updates
                     </p>
                   </div>
@@ -225,14 +225,14 @@ export function EarlyReleaseSection({
               {!isDatabaseConfigured && (
                 <div
                   role="status"
-                  className="mb-6 flex items-start gap-3 border border-archive-amber/50 bg-archive-paper p-4 text-xs leading-relaxed text-archive-ink"
+                  className="mb-6 flex items-start gap-3 border border-blit-amber/50 bg-blit-ivory p-4 text-xs leading-relaxed text-blit-ink"
                 >
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-archive-amber" />
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-blit-amber" />
                   <div>
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-archive-amber">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-blit-amber">
                       Registration Opening Soon
                     </p>
-                    <p className="mt-1 text-archive-ink-soft">
+                    <p className="mt-1 text-blit-ink-soft">
                       The early-release mailing database is currently being
                       connected. Submissions are not being stored yet&mdash;please
                       check back shortly once live registration opens.
@@ -242,7 +242,6 @@ export function EarlyReleaseSection({
               )}
 
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                {/* Honeypot anti-spam field */}
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="waitlist-company">Company</label>
                   <input
@@ -259,14 +258,14 @@ export function EarlyReleaseSection({
                 <div>
                   <label
                     htmlFor="waitlist-email"
-                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-archive-ink"
+                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-blit-ink"
                   >
                     Email Address
                   </label>
                   <div className="relative mt-2">
                     <Mail
                       aria-hidden="true"
-                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-archive-grey"
+                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-blit-grey"
                     />
                     <input
                       id="waitlist-email"
@@ -276,9 +275,10 @@ export function EarlyReleaseSection({
                       autoComplete="email"
                       placeholder="Enter your email address"
                       value={email}
+                      onFocus={handleEmailFocus}
                       onChange={(e) => setEmail(e.target.value)}
                       disabled={status === "loading"}
-                      className="w-full border border-archive-ink/35 bg-white py-3.5 pl-10 pr-4 text-sm text-archive-ink placeholder:text-archive-grey/70 transition-colors focus:border-archive-ink focus:outline-none disabled:opacity-60"
+                      className="w-full border border-blit-ink/35 bg-blit-ivory/40 py-3.5 pl-10 pr-4 text-sm text-blit-ink placeholder:text-blit-grey/70 transition-colors focus:border-blit-blue focus:bg-white focus:outline-none disabled:opacity-60"
                     />
                   </div>
                 </div>
@@ -291,21 +291,21 @@ export function EarlyReleaseSection({
                     checked={consent}
                     onChange={(e) => setConsent(e.target.checked)}
                     disabled={status === "loading"}
-                    className="mt-1 h-4 w-4 accent-[#1a1916]"
+                    className="mt-1 h-4 w-4 accent-[#384e6c]"
                   />
                   <label
                     htmlFor="waitlist-consent"
-                    className="text-xs leading-relaxed text-archive-ink-soft"
+                    className="text-xs leading-relaxed text-blit-ink-soft"
                   >
                     I consent to R&amp;R Games storing my email address to send{" "}
-                    <strong className="font-medium text-archive-ink">
+                    <strong className="font-medium text-blit-ink">
                       Backrooms: Lost In Time
                     </strong>{" "}
                     early-release notifications, development updates, and
                     potential early-access invitations in accordance with the{" "}
                     <Link
                       href="/privacy"
-                      className="font-medium text-archive-ink underline decoration-archive-amber underline-offset-2 hover:text-archive-amber"
+                      className="font-medium text-blit-blue underline underline-offset-2 hover:text-blit-ink"
                     >
                       Privacy Policy
                     </Link>
@@ -316,7 +316,7 @@ export function EarlyReleaseSection({
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="inline-flex w-full items-center justify-center gap-2 bg-archive-ink px-6 py-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-archive-paper transition-colors hover:bg-archive-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-65"
+                  className="inline-flex w-full items-center justify-center gap-2 bg-blit-ink px-6 py-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-blit-ivory transition-colors hover:bg-blit-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blit-blue focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-65"
                 >
                   {status === "loading" ? (
                     <>
@@ -331,9 +331,9 @@ export function EarlyReleaseSection({
                 {status === "success" && feedback && (
                   <div
                     role="status"
-                    className="flex items-start gap-2.5 border border-archive-olive bg-archive-paper p-3.5 text-xs leading-relaxed text-archive-ink"
+                    className="flex items-start gap-2.5 border border-blit-blue bg-blit-blue-soft p-3.5 text-xs leading-relaxed text-blit-ink"
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-archive-olive" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blit-blue" />
                     <span>{feedback}</span>
                   </div>
                 )}
@@ -348,26 +348,25 @@ export function EarlyReleaseSection({
                   </div>
                 )}
 
-                {/* Small Privacy & Consent Notice Below the Form */}
-                <div className="space-y-2 border-t border-archive-rule pt-4">
-                  <p className="text-[11px] leading-relaxed text-archive-grey">
+                <div className="space-y-2 border-t border-blit-rule pt-4">
+                  <p className="text-[11px] leading-relaxed text-blit-grey">
                     Privacy &amp; consent notice: Your email is stored privately
                     for Backrooms: Lost In Time updates and release alerts only,
                     never sold or shared with third parties, and you can opt out
                     at any time.
                   </p>
-                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-archive-grey">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-blit-grey">
                     <span>Steam PC Release &middot; M.E.G. Dispatch</span>
                     <div className="flex items-center gap-5">
                       <Link
                         href="/privacy"
-                        className="underline underline-offset-2 hover:text-archive-ink"
+                        className="underline underline-offset-2 hover:text-blit-ink"
                       >
                         Privacy Policy
                       </Link>
                       <Link
                         href="/unsubscribe"
-                        className="underline underline-offset-2 hover:text-archive-ink"
+                        className="underline underline-offset-2 hover:text-blit-ink"
                       >
                         Unsubscribe
                       </Link>
