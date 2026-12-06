@@ -1,110 +1,93 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowLeft } from "lucide-react";
-import { BRAND_ASSETS } from "@/data/branding";
 
-const SECTION_LINKS = [
-  { id: "about-game", label: "About", href: "#about-game" },
-  { id: "story", label: "Story", href: "#story" },
-  { id: "features", label: "Gameplay", href: "#features" },
-  { id: "levels", label: "Levels", href: "#levels" },
-  { id: "entities", label: "Entities", href: "#entities" },
-  { id: "gallery", label: "Gallery", href: "#gallery" },
-  { id: "archive", label: "Archive", href: "#archive" },
-  { id: "steam-wishlist", label: "Steam", href: "#steam-wishlist" },
-  { id: "early-access", label: "Research List", href: "#early-access" },
-  { id: "teaser", label: "Teaser", href: "#teaser" },
+const NAV_LINKS = [
+  { id: "about-game", label: "OVERVIEW", href: "#about-game" },
+  { id: "story", label: "STORY", href: "#story" },
+  { id: "features", label: "GAMEPLAY", href: "#features" },
+  { id: "levels", label: "LEVELS", href: "#levels" },
+  { id: "entities", label: "ENTITIES", href: "#entities" },
+  { id: "gallery", label: "PHOTOS", href: "#gallery" },
+  { id: "archive", label: "TERM-07", href: "#archive" },
+  { id: "steam-wishlist", label: "STEAM", href: "#steam-wishlist" },
+  { id: "early-access", label: "RESEARCH LIST", href: "#early-access" },
+  { id: "teaser", label: "TAPE-07", href: "#teaser" },
 ];
 
-export function BackroomsSubNav() {
-  const [activeId, setActiveId] = useState<string>("about-game");
-  const [progress, setProgress] = useState<number>(0);
+interface BackroomsSubNavProps {
+  activeSection?: string;
+}
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const pct =
-        docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-      setProgress(pct);
-
-      const offset = 160;
-      let current = SECTION_LINKS[0].id;
-      for (const sec of SECTION_LINKS) {
-        const el = document.getElementById(sec.id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= offset) {
-            current = sec.id;
-          }
-        }
-      }
-      setActiveId(current);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
+export function BackroomsSubNav({
+  activeSection = "about-game",
+}: BackroomsSubNavProps) {
   return (
-    <div className="sticky top-16 z-40 border-b border-blit-dark-rule bg-blit-charcoal/95 text-blit-paper backdrop-blur-sm">
-      <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-6 overflow-x-auto no-scrollbar px-4 py-2 sm:px-6 lg:px-10">
-        <div className="flex shrink-0 items-center gap-4">
+    <div className="sticky top-16 z-40 border-b-2 border-[#595444] bg-[#d6d0bc] text-[#151410]">
+      {/* Classic Window Title Bar */}
+      <div className="retro-titlebar flex items-center justify-between gap-2 px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] sm:text-[11px]">
+        <div className="flex items-center gap-2 truncate">
+          <span className="inline-block h-2.5 w-2.5 border border-[#f5e5a4] bg-[#d4b85e]" />
+          <span className="truncate">
+            M.E.G. ARCHIVE PORTAL v2.4 &mdash; BACKROOMS: LOST IN TIME [INDEX.HTM]
+          </span>
+        </div>
+        <div className="hidden shrink-0 items-center gap-1 sm:flex" aria-hidden="true">
+          <span className="retro-win-btn">_</span>
+          <span className="retro-win-btn">□</span>
+          <span className="retro-win-btn">×</span>
+        </div>
+      </div>
+
+      {/* Classic Browser Address / Location Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#7a7461] bg-[#cfc8b3] px-2.5 py-1.5 font-mono text-[10px]">
+        <div className="flex items-center gap-2 min-w-0 flex-1">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-corp-muted transition-colors hover:text-white"
+            className="retro-btn shrink-0 px-2 py-0.5 font-bold uppercase tracking-[0.08em]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>R&amp;R Games</span>
+            &larr; R&amp;R Games
           </Link>
-          <span className="h-4 w-px bg-blit-dark-rule" aria-hidden="true" />
-          <a href="#top" className="inline-flex items-center">
-            <Image
-              src={BRAND_ASSETS.blitLogoNavSvg}
-              alt="Backrooms: Lost In Time"
-              width={185}
-              height={30}
-              unoptimized
-              className="h-7 w-auto"
-            />
-          </a>
+          <span className="hidden text-[#4c483b] sm:inline">LOCATION:</span>
+          <div className="retro-inset min-w-0 flex-1 truncate px-2 py-0.5 text-[#1b1a14]">
+            http://meg-archive.internal/games/backrooms-lost-in-time/index.htm
+          </div>
         </div>
+        <span className="hidden shrink-0 items-center gap-1.5 border border-[#4f4b3d] bg-[#161a15] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#b4d69c] md:inline-flex">
+          <span className="retro-blink inline-block h-1.5 w-1.5 bg-[#8fe06c]" />
+          SIGNAL ACTIVE
+        </span>
+      </div>
 
-        <nav
-          aria-label="Backrooms: Lost In Time sections"
-          className="flex items-center gap-5"
-        >
-          {SECTION_LINKS.map((item) => {
-            const isActive = activeId === item.id;
-            return (
+      {/* Classic Horizontal Bracket Directory Strip */}
+      <nav
+        aria-label="Backrooms: Lost In Time sections"
+        className="flex items-center gap-1 overflow-x-auto no-scrollbar bg-[#e5dec9] px-2.5 py-1.5 font-mono text-[10px] sm:text-[11px]"
+      >
+        {NAV_LINKS.map((item, idx) => {
+          const isActive = activeSection === item.id;
+          return (
+            <React.Fragment key={item.href}>
+              {idx > 0 && (
+                <span className="text-[#8a836f] select-none" aria-hidden="true">
+                  |
+                </span>
+              )}
               <a
-                key={item.href}
                 href={item.href}
-                className={`shrink-0 py-1 font-mono text-[11px] uppercase tracking-[0.13em] transition-colors ${
+                className={`shrink-0 px-1.5 py-0.5 uppercase tracking-[0.08em] transition-colors ${
                   isActive
-                    ? "text-blit-yellow font-medium"
-                    : "text-corp-muted hover:text-blit-ivory"
+                    ? "bg-[#18355c] font-bold text-[#f7e9a8]"
+                    : "text-[#103673] underline decoration-[#103673]/50 underline-offset-2 hover:bg-[#d4ccaf] hover:text-[#7c2511]"
                 }`}
               >
-                {item.label}
+                [{item.label}]
               </a>
-            );
-          })}
-        </nav>
-      </div>
-
-      {/* Subtle Scroll Progress Hairline */}
-      <div className="h-[2px] w-full bg-blit-black" aria-hidden="true">
-        <div
-          className="h-full bg-blit-yellow transition-[width] duration-150 ease-out"
-          style={{ width: `${progress}%` }}
-        />
-      </div>
+            </React.Fragment>
+          );
+        })}
+      </nav>
     </div>
   );
 }

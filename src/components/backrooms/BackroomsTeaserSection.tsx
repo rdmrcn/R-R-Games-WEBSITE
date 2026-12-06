@@ -23,7 +23,6 @@ export function BackroomsTeaserSection() {
         setIsPlaying(true);
         setHasStarted(true);
       } catch {
-        // Fallback: start muted if browser autoplay policy blocks sound
         video.muted = true;
         setIsMuted(true);
         await video.play();
@@ -54,82 +53,51 @@ export function BackroomsTeaserSection() {
   };
 
   return (
-    <section
-      id="teaser"
-      className="border-t border-blit-dark-rule bg-[#0b0b09] py-20 text-blit-ivory sm:py-28"
-    >
-      <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-6 border-b border-blit-dark-rule pb-8 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-7">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-blit-yellow">
-              Short Teaser Intro // 00:22 &middot; Sound On
+    <section id="teaser" className="scroll-mt-32 retro-window">
+      {/* Classic Retro Media Player Window Chrome */}
+      <div className="retro-titlebar-dark flex items-center justify-between gap-2 px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+        <span className="truncate">
+          MEDIA_PLAYER.EXE &mdash; TAPE // LAB-07 GATE MALFUNCTION (00:22)
+        </span>
+        <span className="flex shrink-0 gap-0.5" aria-hidden="true">
+          <span className="retro-win-btn">_</span>
+          <span className="retro-win-btn">□</span>
+          <span className="retro-win-btn">×</span>
+        </span>
+      </div>
+
+      <div className="bg-[#d6d0bc] p-3 text-[#151410] sm:p-4">
+        {/* Heading + Description Strip */}
+        <div className="retro-inset mb-3 flex flex-col justify-between gap-2 bg-[#f3ede0] p-3 sm:flex-row sm:items-center">
+          <div>
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a5b14]">
+              SHORT TEASER INTRO // 00:22 &middot; SOUND ON &middot; PAUSED UNTIL STARTED
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
+            <h2 className="mt-0.5 font-mono text-lg font-bold text-[#14130f] sm:text-xl">
               Containment Gate Malfunction
             </h2>
           </div>
-          <p className="md:col-span-5 text-sm leading-relaxed text-corp-muted">
-            A 22-second concept teaser with sound following two M.E.G. hazmat
-            researchers crossing into the Yellow Rooms as the steel containment
-            gate malfunctions, locks shut, and traps them inside.
+          <p className="max-w-md text-xs leading-relaxed text-[#38352b]">
+            Two M.E.G. hazmat researchers cross into the Yellow Rooms as the
+            steel containment gate malfunctions, locks shut, and traps them
+            inside.
           </p>
         </div>
 
-        {/* Archival Cinema Player Frame */}
-        <div className="mt-10 border border-blit-dark-rule bg-blit-black">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-blit-dark-rule bg-blit-charcoal px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em]">
-            <span className="text-blit-yellow">
-              TAPE // LAB-07 GATE MALFUNCTION &mdash; BLIT
-            </span>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={handleTogglePlay}
-                className="inline-flex items-center gap-1.5 text-blit-ivory transition-colors hover:text-blit-yellow"
-              >
-                {isPlaying ? (
-                  <>
-                    <Pause className="h-3.5 w-3.5" />
-                    <span>Pause</span>
-                  </>
-                ) : (
-                  <>
-                    <Play className="h-3.5 w-3.5" />
-                    <span>Play</span>
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={handleReplay}
-                className="inline-flex items-center gap-1 text-corp-muted transition-colors hover:text-blit-ivory"
-                aria-label="Replay teaser video"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Replay</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleToggleMute}
-                className="inline-flex items-center gap-1 text-corp-muted transition-colors hover:text-blit-ivory"
-                aria-label={isMuted ? "Unmute teaser audio" : "Mute teaser audio"}
-              >
-                {isMuted ? (
-                  <>
-                    <VolumeX className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">Muted</span>
-                  </>
-                ) : (
-                  <>
-                    <Volume2 className="h-3.5 w-3.5 text-blit-yellow" />
-                    <span className="hidden sm:inline">Sound On</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
+        {/* Classic LCD Deck Readout Bar */}
+        <div className="retro-inset-dark mb-2 flex flex-wrap items-center justify-between gap-2 bg-[#0d120e] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em]">
+          <span className="text-[#e6c96c]">
+            TAPE // LAB-07 GATE MALFUNCTION &mdash; BLIT
+          </span>
+          <span className="text-[#a5d199]">
+            STATE: {isPlaying ? "PLAYING" : "PAUSED"} &middot; AUDIO:{" "}
+            {isMuted ? "MUTED" : "SOUND ON"}
+          </span>
+        </div>
 
-          <div className="relative aspect-video w-full overflow-hidden bg-black">
+        {/* Sunken Video Monitor Viewport */}
+        <div className="retro-inset-dark relative aspect-video w-full overflow-hidden bg-black p-1">
+          <div className="relative h-full w-full overflow-hidden bg-black">
             <video
               ref={videoRef}
               src="/media/blit-teaser-intro.mp4?v=2"
@@ -152,28 +120,76 @@ export function BackroomsTeaserSection() {
               Your browser does not support HTML5 video playback.
             </video>
 
-            {/* Clean Editorial Center Play Trigger Before First Playback */}
+            {/* Classic Beveled Center Play Button (Strictly Paused Until Clicked) */}
             {!hasStarted && !isPlaying && (
               <button
                 type="button"
                 onClick={handleTogglePlay}
                 aria-label="Play 22-second Backrooms: Lost In Time teaser with sound"
-                className="group absolute inset-0 flex items-center justify-center bg-black/30 transition-colors hover:bg-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blit-yellow"
+                className="group absolute inset-0 flex items-center justify-center bg-black/35 transition-colors hover:bg-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e6c96c]"
               >
-                <span className="flex items-center gap-3 border border-blit-yellow/80 bg-[#0b0b09]/90 px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-blit-yellow transition-colors group-hover:bg-blit-yellow group-hover:text-blit-black">
+                <span className="retro-btn-yellow flex items-center gap-2.5 px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em]">
                   <Play className="h-4 w-4 fill-current" />
                   <span>Play Teaser With Sound (00:22)</span>
                 </span>
               </button>
             )}
           </div>
+        </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-blit-dark-rule bg-blit-charcoal px-4 py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-corp-muted">
-            <span>
-              Concept Teaser Intro &middot; M.E.G. Containment Gate Malfunction
-              (Paused Until Started)
-            </span>
-            <span className="text-blit-yellow">BLIT // R&amp;R GAMES</span>
+        {/* Classic Tactile 3D Deck Transport Controls */}
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.1em]">
+            <button
+              type="button"
+              onClick={handleTogglePlay}
+              className="retro-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5"
+            >
+              {isPlaying ? (
+                <>
+                  <Pause className="h-3.5 w-3.5" />
+                  <span>Pause</span>
+                </>
+              ) : (
+                <>
+                  <Play className="h-3.5 w-3.5" />
+                  <span>Play</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleReplay}
+              className="retro-btn inline-flex items-center gap-1.5 px-3 py-1.5"
+              aria-label="Replay teaser video"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>Replay</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleToggleMute}
+              className="retro-btn inline-flex items-center gap-1.5 px-3 py-1.5"
+              aria-label={isMuted ? "Unmute teaser audio" : "Mute teaser audio"}
+            >
+              {isMuted ? (
+                <>
+                  <VolumeX className="h-3.5 w-3.5 text-[#8f2d14]" />
+                  <span>Muted</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="h-3.5 w-3.5 text-[#18355c]" />
+                  <span>Sound On</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          <div className="retro-inset px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#3f3c31]">
+            CONCEPT TEASER INTRO &middot; BLIT // R&amp;R GAMES
           </div>
         </div>
       </div>

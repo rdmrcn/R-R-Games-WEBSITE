@@ -12,95 +12,111 @@ export function BackroomsFeaturesSection({
   onSelectAsset,
 }: BackroomsFeaturesSectionProps) {
   return (
-    <section
-      id="features"
-      className="border-b border-blit-rule bg-white py-20 text-blit-ink sm:py-28"
-    >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-6 border-b border-blit-ink/20 pb-8 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-6">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-blit-blue">
-              Gameplay Features
+    <section id="features" className="scroll-mt-32 retro-window">
+      <div className="retro-titlebar flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+        <span>DOCUMENT 02 // SPECS.HTM &mdash; GAMEPLAY FEATURES</span>
+        <span className="flex gap-0.5" aria-hidden="true">
+          <span className="retro-win-btn">_</span>
+          <span className="retro-win-btn">□</span>
+        </span>
+      </div>
+
+      <div className="bg-[#f2ecda] p-3.5 text-[#171612] sm:p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#8e8772] pb-2.5">
+          <div>
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#18355c]">
+              [SECTION 2.0] // CORE SYSTEMS
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-blit-ink sm:text-4xl">
+            <h2 className="mt-0.5 font-mono text-xl font-bold text-[#14130f] sm:text-2xl">
               Explore, Investigate &amp; Survive Together
             </h2>
           </div>
-          <p className="md:col-span-6 md:max-w-md md:justify-self-end text-sm leading-relaxed text-blit-ink-soft">
-            Every expedition demands careful observation, resource awareness,
-            and teamwork across shifting environments.
-          </p>
+          <span className="font-mono text-[10px] uppercase text-[#544f42]">
+            6 LOGGED SYSTEMS
+          </span>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Editorial Feature Ledger */}
-          <div className="lg:col-span-8">
-            <div className="divide-y divide-blit-rule border-b border-blit-rule">
-              {GAMEPLAY_FEATURES.map((feature, index) => (
-                <div
-                  key={feature.code}
-                  className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:gap-6 first:pt-0"
-                >
-                  <div className="flex items-baseline gap-3 sm:col-span-4">
-                    <span className="font-mono text-xs font-semibold text-blit-amber">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="font-display text-base font-semibold text-blit-ink">
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
+          {/* Classic Striped HTML Specification Table */}
+          <div className="overflow-x-auto lg:col-span-8">
+            <table className="w-full border-collapse border border-[#6e6857] text-left">
+              <thead>
+                <tr className="bg-[#cfc7ae] font-mono text-[10px] uppercase tracking-[0.12em] text-[#1e1c16]">
+                  <th className="w-[74px] border border-[#6e6857] px-2.5 py-2">
+                    CODE
+                  </th>
+                  <th className="w-[180px] border border-[#6e6857] px-2.5 py-2">
+                    SYSTEM
+                  </th>
+                  <th className="border border-[#6e6857] px-2.5 py-2">
+                    FIELD DESCRIPTION
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="text-xs leading-relaxed sm:text-[13px]">
+                {GAMEPLAY_FEATURES.map((feature, index) => (
+                  <tr
+                    key={feature.code}
+                    className={index % 2 === 0 ? "bg-[#f6f2e4]" : "bg-[#eae3cd]"}
+                  >
+                    <td className="border border-[#6e6857] px-2.5 py-2.5 align-top font-mono text-[11px] font-bold text-[#8a5b14]">
+                      {feature.code}
+                    </td>
+                    <td className="border border-[#6e6857] px-2.5 py-2.5 align-top font-mono text-xs font-bold text-[#14130f]">
                       {feature.title}
-                    </h3>
-                  </div>
-                  <p className="text-sm leading-relaxed text-blit-ink-soft sm:col-span-8">
-                    {feature.description}
-                  </p>
-                </div>
-              ))}
-            </div>
+                    </td>
+                    <td className="border border-[#6e6857] px-2.5 py-2.5 align-top text-[#2b2922]">
+                      {feature.description}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
 
           {/* Dedicated Separate Compact Co-op "Have Fun With Friends" Click-to-Zoom Photo */}
           <aside className="lg:col-span-4">
-            <div className="border border-blit-ink/25 bg-blit-ivory p-4">
-              <div className="flex items-center justify-between border-b border-blit-rule pb-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
-                <span className="font-semibold text-blit-blue">
-                  CO-OP SNAPSHOT
-                </span>
-                <span className="text-blit-grey">CLICK TO ZOOM</span>
+            <div className="retro-window">
+              <div className="retro-titlebar-amber flex items-center justify-between px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.1em]">
+                <span>COOP_SNAPSHOT.PNG</span>
+                <span>CLICK TO ZOOM</span>
               </div>
-
-              <button
-                type="button"
-                onClick={() => onSelectAsset(BLIT_ASSETS.coopFriends)}
-                aria-label="Zoom co-op screenshot: Play Co-op and Have Fun With Friends"
-                className="group relative mt-3 block w-full overflow-hidden border border-blit-ink/20 bg-black text-left"
-              >
-                <div className="relative aspect-[5/4] w-full">
-                  <Image
-                    src={BLIT_ASSETS.coopFriends.src}
-                    alt={BLIT_ASSETS.coopFriends.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 360px"
-                    className="object-cover object-[center_32%] transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-              </button>
-
-              <div className="mt-4 space-y-2">
-                <h3 className="font-display text-base font-bold text-blit-ink">
-                  Play Co-op &amp; Have Fun With Friends
-                </h3>
-                <p className="text-xs leading-relaxed text-blit-ink-soft">
-                  Surviving alongside friends brings tense coordination—and
-                  unforgettable chaotic moments when an expedition goes
-                  sideways.
-                </p>
+              <div className="bg-[#ebe5d2] p-2.5">
                 <button
                   type="button"
                   onClick={() => onSelectAsset(BLIT_ASSETS.coopFriends)}
-                  className="inline-flex items-center gap-1.5 pt-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-blit-blue underline decoration-blit-blue/40 underline-offset-4 hover:text-blit-ink"
+                  aria-label="Zoom co-op screenshot: Play Co-op and Have Fun With Friends"
+                  className="retro-inset block w-full overflow-hidden bg-black p-1 text-left"
                 >
-                  <ZoomIn className="h-3.5 w-3.5" />
-                  <span>Inspect Full Image</span>
+                  <div className="relative aspect-[5/4] w-full">
+                    <Image
+                      src={BLIT_ASSETS.coopFriends.src}
+                      alt={BLIT_ASSETS.coopFriends.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 280px"
+                      className="object-cover object-[center_32%]"
+                    />
+                  </div>
                 </button>
+
+                <div className="mt-2.5 space-y-1.5">
+                  <h3 className="font-mono text-xs font-bold uppercase text-[#14130f]">
+                    Play Co-op &amp; Have Fun With Friends
+                  </h3>
+                  <p className="text-xs leading-relaxed text-[#353229]">
+                    Surviving alongside friends brings tense coordination&mdash;and
+                    unforgettable chaotic moments when an expedition goes
+                    sideways.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onSelectAsset(BLIT_ASSETS.coopFriends)}
+                    className="retro-btn mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.1em]"
+                  >
+                    <ZoomIn className="h-3 w-3" />
+                    <span>Inspect Full Image</span>
+                  </button>
+                </div>
               </div>
             </div>
           </aside>

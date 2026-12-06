@@ -67,6 +67,214 @@ body {
   );
 }
 
+/* =====================================================================
+   RETRO OLD-WEB PORTAL PRIMITIVES (Scoped strictly to Backrooms page)
+   Late-90s / Early-2000s M.E.G. Intranet & Classic Table-Frame Aesthetic
+   ===================================================================== */
+.retro-desktop-bg {
+  background-color: #191c18;
+  background-image:
+    linear-gradient(45deg, rgba(217, 195, 120, 0.035) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(217, 195, 120, 0.035) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(217, 195, 120, 0.035) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(217, 195, 120, 0.035) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.retro-window {
+  background-color: #d6d0bc;
+  color: #151410;
+  border-top: 2px solid #f4f0e1;
+  border-left: 2px solid #f4f0e1;
+  border-right: 2px solid #595444;
+  border-bottom: 2px solid #595444;
+  box-shadow: 0 0 0 1px #11110d;
+}
+
+.retro-panel {
+  background-color: #ebe5d2;
+  color: #151410;
+  border: 1px solid #6b6554;
+}
+
+.retro-inset {
+  background-color: #f6f2e4;
+  color: #151410;
+  border-top: 2px solid #5b5647;
+  border-left: 2px solid #5b5647;
+  border-right: 2px solid #faf7eb;
+  border-bottom: 2px solid #faf7eb;
+}
+
+.retro-inset-dark {
+  background-color: #0b0e0c;
+  color: #e6e2cf;
+  border-top: 2px solid #2c2a22;
+  border-left: 2px solid #2c2a22;
+  border-right: 2px solid #6b6656;
+  border-bottom: 2px solid #6b6656;
+}
+
+.retro-titlebar {
+  background: linear-gradient(90deg, #102542 0%, #264873 70%, #375c88 100%);
+  color: #f7f4e8;
+}
+
+.retro-titlebar-amber {
+  background: linear-gradient(90deg, #2d2410 0%, #5e4414 70%, #86611c 100%);
+  color: #faf3dc;
+}
+
+.retro-titlebar-dark {
+  background: linear-gradient(90deg, #161816 0%, #2d3129 70%, #3d4238 100%);
+  color: #e9d999;
+}
+
+.retro-win-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 14px;
+  background-color: #d6d0bc;
+  color: #151410;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  border-top: 1px solid #faf7eb;
+  border-left: 1px solid #faf7eb;
+  border-right: 1px solid #494538;
+  border-bottom: 1px solid #494538;
+  user-select: none;
+}
+
+.retro-btn {
+  background-color: #d6d0bc;
+  color: #151410;
+  border-top: 2px solid #f7f3e4;
+  border-left: 2px solid #f7f3e4;
+  border-right: 2px solid #514d3f;
+  border-bottom: 2px solid #514d3f;
+  box-shadow: 0 0 0 1px #1d1c16;
+  transition: background-color 120ms ease;
+}
+
+.retro-btn:hover:not(:disabled) {
+  background-color: #e4decb;
+}
+
+.retro-btn:active:not(:disabled) {
+  border-top: 2px solid #514d3f;
+  border-left: 2px solid #514d3f;
+  border-right: 2px solid #f7f3e4;
+  border-bottom: 2px solid #f7f3e4;
+  transform: translateY(1px);
+}
+
+.retro-btn-primary {
+  background-color: #1c3a63;
+  color: #f9f6ea;
+  border-top: 2px solid #5a82b5;
+  border-left: 2px solid #5a82b5;
+  border-right: 2px solid #0b182c;
+  border-bottom: 2px solid #0b182c;
+  box-shadow: 0 0 0 1px #091220;
+  transition: background-color 120ms ease;
+}
+
+.retro-btn-primary:hover:not(:disabled) {
+  background-color: #254b7e;
+}
+
+.retro-btn-primary:active:not(:disabled) {
+  border-top: 2px solid #0b182c;
+  border-left: 2px solid #0b182c;
+  border-right: 2px solid #5a82b5;
+  border-bottom: 2px solid #5a82b5;
+  transform: translateY(1px);
+}
+
+.retro-btn-yellow {
+  background-color: #d4b85e;
+  color: #14130e;
+  border-top: 2px solid #f5e5a4;
+  border-left: 2px solid #f5e5a4;
+  border-right: 2px solid #6b571c;
+  border-bottom: 2px solid #6b571c;
+  box-shadow: 0 0 0 1px #1a170c;
+  transition: background-color 120ms ease;
+}
+
+.retro-btn-yellow:hover:not(:disabled) {
+  background-color: #e3ca74;
+}
+
+.retro-btn-yellow:active:not(:disabled) {
+  border-top: 2px solid #6b571c;
+  border-left: 2px solid #6b571c;
+  border-right: 2px solid #f5e5a4;
+  border-bottom: 2px solid #f5e5a4;
+  transform: translateY(1px);
+}
+
+.retro-hr {
+  border: 0;
+  border-top: 1px solid #6f6958;
+  border-bottom: 1px solid #f8f4e6;
+  height: 2px;
+}
+
+.retro-link {
+  color: #113a7a;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.retro-link:hover {
+  color: #8f2d14;
+  background-color: rgba(217, 195, 120, 0.35);
+}
+
+.retro-crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.retro-hazard-bar {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #231f12,
+    #231f12 8px,
+    #c9a642 8px,
+    #c9a642 16px
+  );
+}
+
+@keyframes retro-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.25;
+  }
+}
+
+.retro-blink {
+  animation: retro-blink 1.2s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-blink {
+    animation: none;
+  }
+}
+
 /* Hide scrollbars cleanly on touch-scrollable strips */
 .no-scrollbar {
   -ms-overflow-style: none;

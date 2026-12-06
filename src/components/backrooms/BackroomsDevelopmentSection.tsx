@@ -29,45 +29,55 @@ const DEV_FACTS = [
 
 export function BackroomsDevelopmentSection() {
   return (
-    <section
-      id="development"
-      className="border-b border-blit-rule bg-white py-20 text-blit-ink sm:py-24"
-    >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-blit-blue">
-              Development Information
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-blit-ink sm:text-4xl">
-              Project Status &amp; Focus
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-blit-ink-soft">
-              Transparent overview of where Backrooms: Lost In Time currently
-              stands under development at R&amp;R Games.
-            </p>
-          </div>
+    <section id="development" className="scroll-mt-32 retro-window">
+      <div className="retro-titlebar flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+        <span>LOG // DEVLOG.TXT &mdash; PROJECT STATUS &amp; FOCUS</span>
+        <span className="flex gap-0.5" aria-hidden="true">
+          <span className="retro-win-btn">_</span>
+          <span className="retro-win-btn">□</span>
+        </span>
+      </div>
 
-          <div className="lg:col-span-8">
-            <div className="divide-y divide-blit-rule border-y border-blit-ink/20">
-              {DEV_FACTS.map((item) => (
-                <div
+      <div className="bg-[#f2ecda] p-3.5 text-[#171612] sm:p-5">
+        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#18355c]">
+          [SECTION 6.0] // DEVELOPMENT INFORMATION
+        </p>
+        <h2 className="mt-0.5 font-mono text-xl font-bold text-[#14130f] sm:text-2xl">
+          Project Status &amp; Focus
+        </h2>
+
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full border-collapse border border-[#6e6857] text-left">
+            <thead>
+              <tr className="bg-[#cfc7ae] font-mono text-[10px] uppercase tracking-[0.12em] text-[#1e1c16]">
+                <th className="w-[150px] border border-[#6e6857] px-2.5 py-2">
+                  PARAMETER
+                </th>
+                <th className="w-[165px] border border-[#6e6857] px-2.5 py-2">
+                  CURRENT STATUS
+                </th>
+                <th className="border border-[#6e6857] px-2.5 py-2">NOTES</th>
+              </tr>
+            </thead>
+            <tbody className="text-xs leading-relaxed sm:text-[13px]">
+              {DEV_FACTS.map((item, idx) => (
+                <tr
                   key={item.label}
-                  className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6"
+                  className={idx % 2 === 0 ? "bg-[#f6f2e4]" : "bg-[#eae3cd]"}
                 >
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-blit-grey sm:col-span-3">
+                  <td className="border border-[#6e6857] px-2.5 py-2.5 align-top font-mono text-[11px] font-semibold uppercase text-[#4d483b]">
                     {item.label}
-                  </span>
-                  <strong className="font-display text-sm font-bold text-blit-ink sm:col-span-3">
+                  </td>
+                  <td className="border border-[#6e6857] px-2.5 py-2.5 align-top font-mono text-xs font-bold text-[#102542]">
                     {item.value}
-                  </strong>
-                  <p className="text-sm leading-relaxed text-blit-ink-soft sm:col-span-6">
+                  </td>
+                  <td className="border border-[#6e6857] px-2.5 py-2.5 align-top text-[#2a2821]">
                     {item.detail}
-                  </p>
-                </div>
+                  </td>
+                </tr>
               ))}
-            </div>
-          </div>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>

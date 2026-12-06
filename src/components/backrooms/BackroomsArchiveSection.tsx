@@ -26,38 +26,29 @@ export function BackroomsArchiveSection({
   };
 
   return (
-    <section
-      id="archive"
-      className="border-b border-blit-rule bg-blit-cream py-20 text-blit-ink sm:py-28"
-    >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-6 border-b border-blit-ink/25 pb-8 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-6">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-blit-blue">
-              M.E.G. Research Section // Terminal 07
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-blit-ink sm:text-4xl">
-              Research &amp; Survival Archive
-            </h2>
-          </div>
-          <p className="md:col-span-6 md:max-w-lg md:justify-self-end text-sm leading-relaxed text-blit-ink-soft">
-            Recovered terminal transmissions, environmental records, and field
-            survival directives logged by M.E.G. personnel.
-          </p>
-        </div>
+    <section id="archive" className="scroll-mt-32 retro-window">
+      <div className="retro-titlebar flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+        <span>TERMINAL_07.EXE &mdash; M.E.G. RESEARCH &amp; SURVIVAL ARCHIVE</span>
+        <span className="flex gap-0.5" aria-hidden="true">
+          <span className="retro-win-btn">_</span>
+          <span className="retro-win-btn">□</span>
+          <span className="retro-win-btn">×</span>
+        </span>
+      </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+      <div className="bg-[#e8e2ce] p-3.5 text-[#171612] sm:p-5">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
           {/* Authentic In-Game CRT Monitor Capture */}
           <div className="lg:col-span-5">
-            <figure className="border border-blit-ink/30 bg-white">
-              <div className="flex items-center justify-between border-b border-blit-rule bg-blit-blue-soft px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em]">
-                <span className="font-semibold text-blit-blue">
-                  RECOVERED UNIT // TERMINAL 07
+            <figure className="retro-inset bg-[#ded7c1] p-2">
+              <div className="mb-1.5 flex items-center justify-between border-b border-[#8e8772] pb-1 font-mono text-[10px] uppercase tracking-[0.1em]">
+                <span className="font-bold text-[#102542]">
+                  RECOVERED UNIT // TERM-07
                 </span>
                 <button
                   type="button"
                   onClick={() => onSelectAsset(BLIT_ASSETS.megTerminal)}
-                  className="text-blit-ink hover:text-blit-blue transition-colors"
+                  className="retro-link font-bold"
                 >
                   [ZOOM]
                 </button>
@@ -66,97 +57,94 @@ export function BackroomsArchiveSection({
               <button
                 type="button"
                 onClick={() => onSelectAsset(BLIT_ASSETS.megTerminal)}
-                className="group relative block aspect-[1002/870] w-full overflow-hidden bg-blit-black text-left"
+                className="relative block aspect-[1002/870] w-full overflow-hidden border border-[#24221c] bg-black text-left"
               >
                 <Image
                   src={BLIT_ASSETS.megTerminal.src}
                   alt={BLIT_ASSETS.megTerminal.alt}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  sizes="(max-width: 1024px) 100vw, 320px"
+                  className="object-cover"
                 />
               </button>
 
-              <figcaption className="border-t border-blit-rule px-4 py-3 font-mono text-[11px] leading-relaxed text-blit-ink-soft">
+              <figcaption className="mt-1.5 font-mono text-[10px] leading-relaxed text-[#434036]">
                 In-game M.E.G. Archives Terminal 07 transmission capture.
               </figcaption>
             </figure>
           </div>
 
-          {/* Muted Blue & Charcoal Archival Computer Reader */}
+          {/* Retro DOS / Classic Blue-Screen CRT Reader matching Terminal 07 */}
           <div className="lg:col-span-7">
-            <div className="border border-blit-ink/35 bg-blit-black text-blit-ivory">
-              <div
-                role="tablist"
-                aria-label="M.E.G. Archive Categories"
-                className="grid grid-cols-2 border-b border-blit-dark-rule sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-blit-dark-rule"
-              >
-                {MEG_ARCHIVE_TABS.map((tab, index) => {
-                  const active = index === activeIndex;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setActiveIndex(index)}
-                      className={`flex min-h-[48px] items-center px-3 py-2.5 text-left font-mono text-[10px] font-medium uppercase leading-snug tracking-[0.1em] transition-colors ${
-                        active
-                          ? "bg-blit-blue text-white font-semibold"
-                          : "bg-blit-charcoal text-corp-muted hover:text-blit-ivory"
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
+            <div
+              role="tablist"
+              aria-label="M.E.G. Archive Categories"
+              className="grid grid-cols-2 gap-1 sm:grid-cols-4"
+            >
+              {MEG_ARCHIVE_TABS.map((tab, index) => {
+                const active = index === activeIndex;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveIndex(index)}
+                    className={`px-2 py-2 text-left font-mono text-[10px] font-bold uppercase leading-tight ${
+                      active ? "retro-btn-primary" : "retro-btn text-[#2e2b23]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
 
-              <div className="min-h-[360px] p-6 font-mono sm:p-8 flex flex-col justify-between">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blit-dark-rule pb-3 text-[11px] uppercase tracking-[0.14em] text-corp-muted">
-                    <span className="text-blit-yellow">
-                      {currentTab.heading}
-                    </span>
-                    <span>
-                      PAGE {activeIndex + 1} OF {MEG_ARCHIVE_TABS.length}
-                    </span>
-                  </div>
-
-                  <div className="mt-7 space-y-7">
-                    {currentTab.entries.map((entry) => (
-                      <div key={entry.title} className="space-y-2">
-                        <p className="text-[10px] uppercase tracking-[0.2em] text-blit-yellow">
-                          [{entry.tag}] // {entry.title}
-                        </p>
-                        <p className="text-xs leading-relaxed text-blit-ivory/90 sm:text-sm">
-                          {entry.body}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
+            <div className="retro-inset-dark retro-crt-scanlines mt-2 flex min-h-[330px] flex-col justify-between bg-[#0c2142] p-4 font-mono text-[#e4edf8] sm:p-5">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#4c71a8]/60 pb-2 text-[10px] uppercase tracking-[0.14em]">
+                  <span className="font-bold text-[#f3de8a]">
+                    {currentTab.heading}
+                  </span>
+                  <span className="text-[#a8c4e8]">
+                    PAGE {activeIndex + 1} / {MEG_ARCHIVE_TABS.length}
+                  </span>
                 </div>
 
-                <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-blit-dark-rule pt-4 text-[11px] tracking-[0.14em]">
-                  <span className="text-corp-muted">
-                    - M.E.G. ARCHIVES, TERMINAL 07_
-                  </span>
-                  <div className="flex items-center gap-5">
-                    <button
-                      type="button"
-                      onClick={handlePrev}
-                      className="text-blit-ivory hover:text-blit-yellow transition-colors"
-                    >
-                      [&lt;] PREV
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleNext}
-                      className="text-blit-ivory hover:text-blit-yellow transition-colors"
-                    >
-                      NEXT [&gt;]
-                    </button>
-                  </div>
+                <div className="mt-5 space-y-5">
+                  {currentTab.entries.map((entry) => (
+                    <div key={entry.title} className="space-y-1.5">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#f3de8a]">
+                        &gt; [{entry.tag}] // {entry.title}
+                      </p>
+                      <p className="text-xs leading-relaxed text-[#e9f1fc] sm:text-[13px]">
+                        {entry.body}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#4c71a8]/60 pt-3 text-[10px] tracking-[0.12em]">
+                <span className="text-[#a8c4e8]">
+                  - M.E.G. ARCHIVES, TERMINAL 07
+                  <span className="retro-blink">_</span>
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    className="retro-btn px-2.5 py-1 text-[10px] font-bold"
+                  >
+                    &lt; PREV
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    className="retro-btn px-2.5 py-1 text-[10px] font-bold"
+                  >
+                    NEXT &gt;
+                  </button>
                 </div>
               </div>
             </div>

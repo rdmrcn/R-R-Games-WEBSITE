@@ -20,16 +20,20 @@ export function BackroomsLevelsSection({
     <figure
       key={level.id}
       id={`sector-${level.id}`}
-      className="scroll-mt-32 border border-blit-dark-rule bg-blit-charcoal"
+      className="scroll-mt-36 retro-inset bg-[#e7e0cb] p-2"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blit-dark-rule px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
-        <span className="text-blit-yellow">{level.recordCode}</span>
-        <div className="flex items-center gap-4">
-          <span className="text-blit-grey">{level.category}</span>
+      <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#8e8772] pb-1 font-mono text-[10px] uppercase tracking-[0.1em]">
+        <span className="font-bold text-[#102542]">
+          {level.recordCode} &mdash; {level.name}
+        </span>
+        <div className="flex items-center gap-2.5">
+          <span className="bg-[#cfc7ae] px-1.5 py-0.5 text-[9px] font-semibold text-[#333027]">
+            {level.category}
+          </span>
           <button
             type="button"
             onClick={() => onSelectAsset(level.asset)}
-            className="text-blit-ivory hover:text-blit-yellow transition-colors"
+            className="retro-link font-bold"
           >
             [ZOOM]
           </button>
@@ -40,8 +44,8 @@ export function BackroomsLevelsSection({
         type="button"
         onClick={() => onSelectAsset(level.asset)}
         aria-label={`Inspect ${level.name}`}
-        className={`group relative block w-full overflow-hidden bg-black text-left ${
-          large ? "aspect-[16/9] sm:aspect-[21/10]" : "aspect-[16/10]"
+        className={`relative block w-full overflow-hidden border border-[#25231c] bg-black text-left ${
+          large ? "aspect-[16/9]" : "aspect-[16/10]"
         }`}
       >
         <Image
@@ -50,73 +54,74 @@ export function BackroomsLevelsSection({
           fill
           sizes={
             large
-              ? "(max-width: 1380px) 100vw, 1320px"
-              : "(max-width: 768px) 100vw, 50vw"
+              ? "(max-width: 1024px) 100vw, 780px"
+              : "(max-width: 768px) 100vw, 390px"
           }
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+          className="object-cover"
           style={{ objectPosition: level.asset.objectPosition }}
         />
       </button>
 
-      <figcaption className="grid grid-cols-1 gap-3 border-t border-blit-dark-rule px-5 py-5 sm:grid-cols-12 sm:items-baseline">
-        <div className={large ? "sm:col-span-4" : "sm:col-span-12"}>
-          <h3 className="font-display text-xl font-bold text-blit-ivory">
-            {level.name}
-          </h3>
-        </div>
-        <div className={large ? "sm:col-span-8" : "sm:col-span-12"}>
-          <p className="text-sm leading-relaxed text-corp-muted">
-            {level.summary}
-          </p>
-          <p className="mt-2.5 font-mono text-[11px] text-blit-yellow/90">
-            FIELD NOTE: {level.observation}
-          </p>
-        </div>
+      <figcaption className="mt-2 space-y-1.5">
+        <p className="text-xs leading-relaxed text-[#25231c] sm:text-[13px]">
+          <strong className="font-mono uppercase text-[#14130f]">
+            {level.name}:
+          </strong>{" "}
+          {level.summary}
+        </p>
+        <p className="border-l-2 border-[#9a6b1d] bg-[#f4eedc] px-2 py-1 font-mono text-[10px] leading-relaxed text-[#5c4110]">
+          <strong>FIELD NOTE:</strong> {level.observation}
+        </p>
       </figcaption>
     </figure>
   );
 
   return (
-    <section
-      id="levels"
-      className="border-b border-blit-dark-rule bg-blit-black py-20 text-blit-ivory sm:py-28"
-    >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-6 border-b border-blit-dark-rule pb-8 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-blit-yellow">
-              Level Exploration
+    <section id="levels" className="scroll-mt-32 retro-window">
+      <div className="retro-titlebar-dark flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+        <span>DATABASE // LEVELS.DB &mdash; CONFIRMED ENVIRONMENTS (5)</span>
+        <span className="flex gap-0.5" aria-hidden="true">
+          <span className="retro-win-btn">_</span>
+          <span className="retro-win-btn">□</span>
+        </span>
+      </div>
+
+      <div className="bg-[#f2ecda] p-3.5 text-[#171612] sm:p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#8e8772] pb-2.5">
+          <div>
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a5b14]">
+              [SECTION 3.0] // LEVEL EXPLORATION
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-blit-ivory sm:text-4xl">
-              Confirmed Environments
+            <h2 className="mt-0.5 font-mono text-xl font-bold text-[#14130f] sm:text-2xl">
+              Confirmed Backrooms Sectors
             </h2>
           </div>
-          <p className="md:col-span-6 md:max-w-lg md:justify-self-end text-sm leading-relaxed text-corp-muted">
-            Five confirmed in-game levels documented during M.E.G. exploration.
-            Each environment shifts architecture, sightlines, and survival
-            pressure.
-          </p>
+          <span className="font-mono text-[10px] uppercase text-[#544f42]">
+            CLICK ANY RECORD TO INSPECT
+          </span>
         </div>
 
-        {/* Interactive Confirmed Sector Index Strip */}
-        <div className="mt-8 flex flex-wrap gap-2">
-          {[leadLevel, ...remainingLevels].map((level) => (
-            <a
-              key={level.id}
-              href={`#sector-${level.id}`}
-              className="inline-flex items-center gap-2 border border-blit-dark-rule bg-blit-charcoal px-3 py-1.5 font-mono text-[11px] text-corp-muted transition-colors hover:border-blit-yellow hover:text-blit-yellow"
-            >
-              <span className="text-blit-yellow/80">
-                {level.recordCode.replace("REC // ", "")}
-              </span>
-              <span>{level.name}</span>
-            </a>
-          ))}
+        {/* Classic Old-Web Horizontal Sector Index Links */}
+        <div className="mt-3 retro-inset bg-[#ebe4cf] px-3 py-2 font-mono text-[11px]">
+          <span className="mr-2 font-bold uppercase text-[#4d493c]">
+            JUMP TO RECORD:
+          </span>
+          <span className="inline-flex flex-wrap gap-x-2.5 gap-y-1">
+            {[leadLevel, ...remainingLevels].map((level) => (
+              <a
+                key={level.id}
+                href={`#sector-${level.id}`}
+                className="retro-link font-semibold"
+              >
+                [{level.recordCode.replace("REC // ", "")}: {level.name}]
+              </a>
+            ))}
+          </span>
         </div>
 
-        <div className="mt-8">{renderPlate(leadLevel, true)}</div>
+        <div className="mt-4">{renderPlate(leadLevel, true)}</div>
 
-        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
           {remainingLevels.map((level) => renderPlate(level, false))}
         </div>
       </div>

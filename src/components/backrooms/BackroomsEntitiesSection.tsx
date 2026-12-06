@@ -17,46 +17,46 @@ export function BackroomsEntitiesSection({
   const [activeTab, setActiveTab] = useState<ReportTab>("advisory");
 
   return (
-    <section
-      id="entities"
-      className="border-b border-blit-rule blit-paper-grain py-20 text-blit-ink sm:py-28"
-    >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-6 border-b border-blit-ink/25 pb-8 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-6">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-blit-amber">
-              Entity Archive // Threat Observation
+    <section id="entities" className="scroll-mt-32 retro-window">
+      <div className="retro-titlebar-amber flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+        <span>
+          INCIDENT REPORT // {ENTITY_OBSERVATION.fileId} &mdash; ENTITIES
+        </span>
+        <span className="bg-[#1b1407] px-1.5 py-0.5 text-[9px] text-[#f4d36c]">
+          STATUS: ACTIVE THREAT
+        </span>
+      </div>
+
+      {/* Caution Hazard Strip */}
+      <div className="retro-hazard-bar h-2 w-full border-b border-[#252116]" />
+
+      <div className="bg-[#f2ecda] p-3.5 text-[#171612] sm:p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#8e8772] pb-2.5">
+          <div>
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8f2d14]">
+              [SECTION 4.0] // THREAT OBSERVATION
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-blit-ink sm:text-4xl">
+            <h2 className="mt-0.5 font-mono text-xl font-bold text-[#14130f] sm:text-2xl">
               Entities &amp; Unknown Threats
             </h2>
           </div>
-          <p className="md:col-span-6 md:max-w-lg md:justify-self-end text-sm leading-relaxed text-blit-ink-soft">
-            Recovered M.E.G. field photography confirms hostile presence inside
-            active exploration corridors.
-          </p>
+          <span className="border border-[#7b2914] bg-[#f7e3db] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#7b2914]">
+            {ENTITY_OBSERVATION.status}
+          </span>
         </div>
 
-        <div className="mt-12 border border-blit-ink/35 bg-white">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-blit-ink/25 bg-blit-cream px-5 py-3 blit-caution-strip">
-            <span className="border border-blit-ink/25 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-blit-ink">
-              {ENTITY_OBSERVATION.fileId}
-            </span>
-            <span className="bg-blit-ink px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-blit-yellow">
-              STATUS: {ENTITY_OBSERVATION.status}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="border-b border-blit-rule p-5 sm:p-7 lg:col-span-7 lg:border-b-0 lg:border-r">
-              <div className="flex items-center justify-between pb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-blit-grey">
-                <span>
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+          {/* Evidence Photograph */}
+          <div className="lg:col-span-7">
+            <figure className="retro-inset bg-[#e7e0cb] p-2">
+              <div className="mb-1.5 flex items-center justify-between border-b border-[#8e8772] pb-1 font-mono text-[10px] uppercase tracking-[0.1em]">
+                <span className="font-bold text-[#7b2914]">
                   EVIDENCE PHOTO // {ENTITY_OBSERVATION.location.toUpperCase()}
                 </span>
                 <button
                   type="button"
                   onClick={() => onSelectAsset(ENTITY_OBSERVATION.asset)}
-                  className="font-semibold text-blit-blue hover:text-blit-ink transition-colors"
+                  className="retro-link font-bold"
                 >
                   [INSPECT FULL PHOTO]
                 </button>
@@ -65,85 +65,91 @@ export function BackroomsEntitiesSection({
               <button
                 type="button"
                 onClick={() => onSelectAsset(ENTITY_OBSERVATION.asset)}
-                className="group relative block aspect-[16/10] w-full overflow-hidden border border-blit-ink/25 bg-black text-left"
+                className="relative block aspect-[16/10] w-full overflow-hidden border border-[#25231c] bg-black text-left"
               >
                 <Image
                   src={ENTITY_OBSERVATION.asset.src}
                   alt={ENTITY_OBSERVATION.asset.alt}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 56vw"
-                  className="object-cover object-[center_40%] transition-transform duration-700 group-hover:scale-[1.02]"
+                  sizes="(max-width: 1024px) 100vw, 480px"
+                  className="object-cover object-[center_40%]"
                 />
               </button>
 
-              <p className="mt-4 text-xs leading-relaxed text-blit-ink-soft sm:text-sm">
+              <figcaption className="mt-2 text-xs leading-relaxed text-[#2d2b24]">
                 {ENTITY_OBSERVATION.summary}
-              </p>
-            </div>
+              </figcaption>
+            </figure>
+          </div>
 
-            <div className="flex flex-col justify-between p-5 sm:p-7 lg:col-span-5">
-              <div>
-                <dl className="divide-y divide-blit-rule border-y border-blit-ink/20 font-mono text-xs">
-                  <div className="flex items-center justify-between py-2.5">
-                    <dt className="uppercase tracking-[0.14em] text-blit-grey">
-                      Observed Sector
-                    </dt>
-                    <dd className="font-semibold text-blit-ink">
+          {/* Right Dossier File with Classic Folder Tabs */}
+          <div className="flex flex-col justify-between gap-4 lg:col-span-5">
+            <div>
+              <table className="w-full border-collapse border border-[#6e6857] font-mono text-[11px]">
+                <tbody>
+                  <tr className="border-b border-[#6e6857] bg-[#e5dec6]">
+                    <th className="border-r border-[#6e6857] px-2 py-1.5 text-left uppercase text-[#4a463a]">
+                      Sector
+                    </th>
+                    <td className="px-2 py-1.5 font-bold text-[#151410]">
                       {ENTITY_OBSERVATION.location}
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between py-2.5">
-                    <dt className="uppercase tracking-[0.14em] text-blit-grey">
-                      Classification
-                    </dt>
-                    <dd className="font-semibold text-blit-amber">
-                      Unidentified
-                    </dd>
-                  </div>
-                </dl>
+                    </td>
+                  </tr>
+                  <tr className="bg-[#f6f2e4]">
+                    <th className="border-r border-[#6e6857] px-2 py-1.5 text-left uppercase text-[#4a463a]">
+                      Class
+                    </th>
+                    <td className="px-2 py-1.5 font-bold text-[#8a5b14]">
+                      Unidentified Hostile
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
 
-                <h3 className="mt-6 font-display text-xl font-bold text-blit-ink">
-                  {ENTITY_OBSERVATION.headline}
-                </h3>
+              <h3 className="mt-3 font-mono text-base font-bold text-[#14130f]">
+                {ENTITY_OBSERVATION.headline}
+              </h3>
 
-                <div className="mt-5 flex gap-6 border-b border-blit-rule">
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("advisory")}
-                    className={`pb-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-colors ${
-                      activeTab === "advisory"
-                        ? "border-b-2 border-blit-blue text-blit-blue"
-                        : "text-blit-grey hover:text-blit-ink"
-                    }`}
-                  >
-                    Field Advisory
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("protocol")}
-                    className={`pb-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-colors ${
-                      activeTab === "protocol"
-                        ? "border-b-2 border-blit-blue text-blit-blue"
-                        : "text-blit-grey hover:text-blit-ink"
-                    }`}
-                  >
-                    Survival Protocol
-                  </button>
-                </div>
+              {/* Classic Beveled Folder Tabs */}
+              <div className="mt-3 flex gap-1 font-mono text-[10px] font-bold uppercase tracking-[0.08em]">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("advisory")}
+                  className={`px-3 py-1.5 ${
+                    activeTab === "advisory"
+                      ? "retro-btn-primary"
+                      : "retro-btn text-[#333027]"
+                  }`}
+                >
+                  Field Advisory
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("protocol")}
+                  className={`px-3 py-1.5 ${
+                    activeTab === "protocol"
+                      ? "retro-btn-primary"
+                      : "retro-btn text-[#333027]"
+                  }`}
+                >
+                  Survival Protocol
+                </button>
+              </div>
 
+              <div className="retro-inset mt-2 p-3 text-xs leading-relaxed text-[#25231c]">
                 {activeTab === "advisory" ? (
-                  <ul className="mt-5 space-y-3.5 text-sm leading-relaxed text-blit-ink-soft">
+                  <ul className="space-y-2.5">
                     {ENTITY_OBSERVATION.advisories.map((note, idx) => (
-                      <li key={idx} className="flex items-start gap-3">
-                        <span className="font-mono text-xs font-semibold text-blit-amber">
-                          0{idx + 1}
+                      <li key={idx} className="flex items-start gap-2">
+                        <span className="font-mono font-bold text-[#8a5b14]">
+                          [0{idx + 1}]
                         </span>
                         <span>{note}</span>
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <div className="mt-5 space-y-3.5 text-sm leading-relaxed text-blit-ink-soft">
+                  <div className="space-y-2.5">
                     <p>
                       When moving through unfamiliar corridors, keep teammates
                       within earshot and establish a clear fallback route before
@@ -157,10 +163,10 @@ export function BackroomsEntitiesSection({
                   </div>
                 )}
               </div>
+            </div>
 
-              <div className="mt-8 border-t border-blit-ink/20 pt-4 font-mono text-[11px] leading-relaxed text-blit-blue">
-                ARCHIVE RECORD: {ENTITY_OBSERVATION.disclaimer}
-              </div>
+            <div className="border border-[#6e6857] bg-[#e5dec6] px-2.5 py-2 font-mono text-[10px] leading-relaxed text-[#18355c]">
+              <strong>ARCHIVE RECORD:</strong> {ENTITY_OBSERVATION.disclaimer}
             </div>
           </div>
         </div>
