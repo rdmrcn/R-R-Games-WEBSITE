@@ -29,7 +29,7 @@ const DEV_FACTS = [
 
 export function BackroomsDevelopmentSection() {
   return (
-    <section id="development" className="scroll-mt-32 retro-window">
+    <section id="development" className="scroll-mt-44 retro-window">
       <div className="retro-titlebar flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
         <span>LOG // DEVLOG.TXT &mdash; PROJECT STATUS &amp; FOCUS</span>
         <span className="flex gap-0.5" aria-hidden="true">

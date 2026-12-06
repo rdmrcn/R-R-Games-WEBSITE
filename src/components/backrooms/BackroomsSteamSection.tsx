@@ -15,7 +15,7 @@ export function BackroomsSteamSection({
   const resolvedUrl = steamStoreUrl?.trim() || null;
 
   return (
-    <section id="steam-wishlist" className="scroll-mt-32 retro-window">
+    <section id="steam-wishlist" className="scroll-mt-44 retro-window">
       <div className="retro-titlebar flex items-center justify-between gap-2 px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
         <span className="inline-flex items-center gap-2">
           <SteamLogo className="h-3.5 w-3.5 text-[#f7f4e8]" />

@@ -106,7 +106,7 @@ export function EarlyReleaseSection({
   }
 
   return (
-    <section id="early-access" className="scroll-mt-32 retro-window">
+    <section id="early-access" className="scroll-mt-44 retro-window">
       <div className="retro-titlebar flex items-center justify-between gap-2 px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
         <span>FORM MEG-07-R // SIGNUP.CGI &mdash; RESEARCH LIST ENROLLMENT</span>
         <span className="hidden text-[#f3de8a] sm:inline">

@@ -11,7 +11,7 @@ export function BackroomsAboutSection({
   onSelectAsset,
 }: BackroomsAboutSectionProps) {
   return (
-    <section id="about-game" className="scroll-mt-32 retro-window">
+    <section id="about-game" className="scroll-mt-44 retro-window">
       <div className="retro-titlebar flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
         <span>DOCUMENT 01 // OVERVIEW.HTM &mdash; ABOUT THE GAME &amp; STORY</span>
         <span className="flex gap-0.5" aria-hidden="true">
@@ -87,7 +87,7 @@ export function BackroomsAboutSection({
         <hr className="retro-hr my-5" />
 
         {/* Section 1.2: Expedition Story + Level 1 Field Photo */}
-        <div id="story" className="scroll-mt-32">
+        <div id="story" className="scroll-mt-44">
           <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a5b14]">
             [SECTION 1.2] // M.E.G. EXPEDITION BRIEFING
           </p>

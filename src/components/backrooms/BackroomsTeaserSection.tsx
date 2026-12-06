@@ -53,7 +53,7 @@ export function BackroomsTeaserSection() {
   };
 
   return (
-    <section id="teaser" className="scroll-mt-32 retro-window">
+    <section id="teaser" className="scroll-mt-44 retro-window">
       {/* Classic Retro Media Player Window Chrome */}
       <div className="retro-titlebar-dark flex items-center justify-between gap-2 px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
         <span className="truncate">

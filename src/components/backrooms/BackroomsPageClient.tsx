@@ -95,7 +95,7 @@ export function BackroomsPageClient({
             {/* LEFT SIDEBAR: Classic Retro Site Directory & Telemetry */}
             <aside
               aria-label="M.E.G. Archive Directory"
-              className="space-y-3 lg:sticky lg:top-[128px]"
+              className="space-y-3 lg:sticky lg:top-[172px]"
             >
               {/* Window 1: Main Directory Index */}
               <div className="retro-window">

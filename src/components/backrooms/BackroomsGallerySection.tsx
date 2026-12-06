@@ -28,7 +28,7 @@ export function BackroomsGallerySection({
       : GALLERY_ASSETS.filter((item) => item.category === filter);
 
   return (
-    <section id="gallery" className="scroll-mt-32 retro-window">
+    <section id="gallery" className="scroll-mt-44 retro-window">
       <div className="retro-titlebar flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
         <span>INDEX OF /PHOTOS/ &mdash; FIELD CAPTURES ({visibleAssets.length} FILES)</span>
         <span className="flex gap-0.5" aria-hidden="true">

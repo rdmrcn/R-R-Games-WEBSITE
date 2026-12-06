@@ -20,7 +20,7 @@ export function BackroomsLevelsSection({
     <figure
       key={level.id}
       id={`sector-${level.id}`}
-      className="scroll-mt-36 retro-inset bg-[#e7e0cb] p-2"
+      className="scroll-mt-44 retro-inset bg-[#e7e0cb] p-2"
     >
       <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#8e8772] pb-1 font-mono text-[10px] uppercase tracking-[0.1em]">
         <span className="font-bold text-[#102542]">
@@ -77,7 +77,7 @@ export function BackroomsLevelsSection({
   );
 
   return (
-    <section id="levels" className="scroll-mt-32 retro-window">
+    <section id="levels" className="scroll-mt-44 retro-window">
       <div className="retro-titlebar-dark flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
         <span>DATABASE // LEVELS.DB &mdash; CONFIRMED ENVIRONMENTS (5)</span>
         <span className="flex gap-0.5" aria-hidden="true">

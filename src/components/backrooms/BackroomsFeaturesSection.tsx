@@ -12,7 +12,7 @@ export function BackroomsFeaturesSection({
   onSelectAsset,
 }: BackroomsFeaturesSectionProps) {
   return (
-    <section id="features" className="scroll-mt-32 retro-window">
+    <section id="features" className="scroll-mt-44 retro-window">
       <div className="retro-titlebar flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
         <span>DOCUMENT 02 // SPECS.HTM &mdash; GAMEPLAY FEATURES</span>
         <span className="flex gap-0.5" aria-hidden="true">
