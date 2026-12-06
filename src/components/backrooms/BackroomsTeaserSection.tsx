@@ -17,6 +17,7 @@ export function BackroomsTeaserSection() {
       if (video.ended) {
         video.currentTime = 0;
       }
+      video.muted = isMuted;
       try {
         await video.play();
         setIsPlaying(true);
@@ -46,6 +47,7 @@ export function BackroomsTeaserSection() {
     const video = videoRef.current;
     if (!video) return;
     video.currentTime = 0;
+    video.muted = isMuted;
     await video.play();
     setIsPlaying(true);
     setHasStarted(true);
@@ -54,21 +56,22 @@ export function BackroomsTeaserSection() {
   return (
     <section
       id="teaser"
-      className="border-b border-blit-dark-rule bg-[#0b0b09] py-20 text-blit-ivory sm:py-28"
+      className="border-t border-blit-dark-rule bg-[#0b0b09] py-20 text-blit-ivory sm:py-28"
     >
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-6 border-b border-blit-dark-rule pb-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-blit-yellow">
-              Short Teaser Intro // 00:10
+              Short Teaser Intro // 00:22 &middot; Sound On
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
-              Beyond the Containment Gate
+              Containment Gate Malfunction
             </h2>
           </div>
           <p className="md:col-span-5 text-sm leading-relaxed text-corp-muted">
-            An atmospheric 10-second concept teaser following M.E.G. researchers
-            stepping from the laboratory threshold into the yellow Backrooms.
+            A 22-second concept teaser with sound following two M.E.G. hazmat
+            researchers crossing into the Yellow Rooms as the steel containment
+            gate malfunctions, locks shut, and traps them inside.
           </p>
         </div>
 
@@ -76,7 +79,7 @@ export function BackroomsTeaserSection() {
         <div className="mt-10 border border-blit-dark-rule bg-blit-black">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-blit-dark-rule bg-blit-charcoal px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em]">
             <span className="text-blit-yellow">
-              TAPE // LAB-07 THRESHOLD ENTRY &mdash; BLIT
+              TAPE // LAB-07 GATE MALFUNCTION &mdash; BLIT
             </span>
             <div className="flex items-center gap-3">
               <button
@@ -129,8 +132,8 @@ export function BackroomsTeaserSection() {
           <div className="relative aspect-video w-full overflow-hidden bg-black">
             <video
               ref={videoRef}
-              src="/media/blit-teaser-intro.mp4"
-              poster="/media/blit-teaser-poster.webp"
+              src="/media/blit-teaser-intro.mp4?v=2"
+              poster="/media/blit-teaser-poster.webp?v=2"
               controls
               playsInline
               preload="metadata"
@@ -140,6 +143,10 @@ export function BackroomsTeaserSection() {
               }}
               onPause={() => setIsPlaying(false)}
               onEnded={() => setIsPlaying(false)}
+              onVolumeChange={(e) => {
+                const el = e.currentTarget;
+                setIsMuted(el.muted || el.volume === 0);
+              }}
               className="h-full w-full object-cover"
             >
               Your browser does not support HTML5 video playback.
@@ -150,12 +157,12 @@ export function BackroomsTeaserSection() {
               <button
                 type="button"
                 onClick={handleTogglePlay}
-                aria-label="Play 10-second Backrooms: Lost In Time teaser intro"
+                aria-label="Play 22-second Backrooms: Lost In Time teaser with sound"
                 className="group absolute inset-0 flex items-center justify-center bg-black/30 transition-colors hover:bg-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blit-yellow"
               >
                 <span className="flex items-center gap-3 border border-blit-yellow/80 bg-[#0b0b09]/90 px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-blit-yellow transition-colors group-hover:bg-blit-yellow group-hover:text-blit-black">
                   <Play className="h-4 w-4 fill-current" />
-                  <span>Play Teaser (00:10)</span>
+                  <span>Play Teaser With Sound (00:22)</span>
                 </span>
               </button>
             )}
@@ -163,7 +170,8 @@ export function BackroomsTeaserSection() {
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-blit-dark-rule bg-blit-charcoal px-4 py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-corp-muted">
             <span>
-              Concept Teaser Intro &middot; M.E.G. Laboratory Gate Sequence
+              Concept Teaser Intro &middot; M.E.G. Containment Gate Malfunction
+              (Paused Until Started)
             </span>
             <span className="text-blit-yellow">BLIT // R&amp;R GAMES</span>
           </div>

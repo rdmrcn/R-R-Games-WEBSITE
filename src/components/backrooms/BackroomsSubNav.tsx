@@ -14,9 +14,9 @@ const SECTION_LINKS = [
   { id: "entities", label: "Entities", href: "#entities" },
   { id: "gallery", label: "Gallery", href: "#gallery" },
   { id: "archive", label: "Archive", href: "#archive" },
-  { id: "teaser", label: "Teaser", href: "#teaser" },
   { id: "steam-wishlist", label: "Steam", href: "#steam-wishlist" },
   { id: "early-access", label: "Research List", href: "#early-access" },
+  { id: "teaser", label: "Teaser", href: "#teaser" },
 ];
 
 export function BackroomsSubNav() {

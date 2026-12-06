@@ -52,13 +52,13 @@ export function BackroomsPageClient({
       <BackroomsGallerySection onSelectAsset={handleSelectAsset} />
       <BackroomsDevelopmentSection />
       <BackroomsArchiveSection onSelectAsset={handleSelectAsset} />
-      <BackroomsTeaserSection />
       <BackroomsSteamSection steamStoreUrl={steamStoreUrl} />
       <EarlyReleaseSection
         isDatabaseConfigured={isDatabaseConfigured}
         steamStoreUrl={steamStoreUrl}
       />
       <BackroomsSocialsSection socials={socials} />
+      <BackroomsTeaserSection />
 
       <ImageLightbox
         assets={GALLERY_ASSETS}
