@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { trackEvent } from "@/lib/analytics/client";
 
@@ -25,7 +27,11 @@ const INQUIRY_LANES = [
   },
 ];
 
-export function ContactSection() {
+export function ContactSection({
+  showPageLink = true,
+}: {
+  showPageLink?: boolean;
+}) {
   const contactEmail = SITE_CONFIG.contactEmail;
 
   return (
@@ -87,10 +93,24 @@ export function ContactSection() {
               </p>
             )}
           </div>
-          <p className="max-w-md text-xs leading-relaxed text-corp-muted">
-            Our dedicated corporate contact address will be published here once
-            finalized.
-          </p>
+          <div className="flex flex-col items-center gap-3 sm:items-end">
+            <p className="max-w-md text-xs leading-relaxed text-corp-muted sm:text-right">
+              Our dedicated corporate contact address will be published here
+              once finalized.
+            </p>
+            {showPageLink && (
+              <Link
+                href="/contact"
+                onClick={() =>
+                  trackEvent("contact_click", { source: "home_contact_page_cta" })
+                }
+                className="inline-flex items-center gap-2 border border-corp-navy-accent bg-corp-navy px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-corp-silver hover:bg-corp-navy-accent"
+              >
+                <span>Open Contact &amp; Social Links Page</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </section>

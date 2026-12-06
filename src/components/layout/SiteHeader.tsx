@@ -162,7 +162,7 @@ export function SiteHeader() {
           </Link>
 
           <Link
-            href="/#contact"
+            href="/contact"
             onClick={() => trackEvent("contact_click", { source: "header_nav" })}
             className="text-xs font-medium tracking-[0.06em] text-corp-muted transition-colors hover:text-corp-ink"
           >
@@ -258,7 +258,7 @@ export function SiteHeader() {
               News
             </Link>
             <Link
-              href="/#contact"
+              href="/contact"
               onClick={() => setMobileOpen(false)}
               className="py-3 text-sm font-medium text-corp-muted hover:text-corp-ink"
             >

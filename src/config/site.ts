@@ -6,6 +6,15 @@ export interface GameSocialChannel {
   active: boolean;
 }
 
+export interface StudioSocialChannel {
+  id: "youtube" | "twitter" | "discord" | "tiktok" | "steam-community";
+  label: string;
+  description: string;
+  handle: string | null;
+  url: string | null;
+  active: boolean;
+}
+
 export const SITE_CONFIG = {
   studioName: "R&R Games",
   studioTagline: "Independent Game Development & Publishing Studio",
@@ -18,8 +27,52 @@ export const SITE_CONFIG = {
     { label: "Games", href: "/games" },
     { label: "Upcoming Release", href: "/#featured-game" },
     { label: "News", href: "/news" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Contact", href: "/contact" },
   ],
+  studioSocials: [
+    {
+      id: "youtube",
+      label: "YouTube",
+      description: "Official trailers, developer logs, and studio showcases.",
+      handle: null,
+      url: process.env.NEXT_PUBLIC_STUDIO_YOUTUBE_URL?.trim() || null,
+      active: Boolean(process.env.NEXT_PUBLIC_STUDIO_YOUTUBE_URL?.trim()),
+    },
+    {
+      id: "twitter",
+      label: "Twitter / X",
+      description: "Studio announcements, milestone news, and quick updates.",
+      handle: null,
+      url: process.env.NEXT_PUBLIC_STUDIO_X_URL?.trim() || null,
+      active: Boolean(process.env.NEXT_PUBLIC_STUDIO_X_URL?.trim()),
+    },
+    {
+      id: "discord",
+      label: "Discord",
+      description: "Direct community hub, playtest feedback, and co-op squads.",
+      handle: null,
+      url: process.env.NEXT_PUBLIC_STUDIO_DISCORD_URL?.trim() || null,
+      active: Boolean(process.env.NEXT_PUBLIC_STUDIO_DISCORD_URL?.trim()),
+    },
+    {
+      id: "tiktok",
+      label: "TikTok",
+      description: "Short behind-the-scenes clips, level previews, and highlights.",
+      handle: null,
+      url: process.env.NEXT_PUBLIC_STUDIO_TIKTOK_URL?.trim() || null,
+      active: Boolean(process.env.NEXT_PUBLIC_STUDIO_TIKTOK_URL?.trim()),
+    },
+    {
+      id: "steam-community",
+      label: "Steam Community",
+      description: "Official Steam developer group, patch notes, and discussions.",
+      handle: null,
+      url: process.env.NEXT_PUBLIC_STUDIO_STEAM_COMMUNITY_URL?.trim() || null,
+      active: Boolean(
+        process.env.NEXT_PUBLIC_STUDIO_STEAM_COMMUNITY_URL?.trim()
+      ),
+    },
+  ] satisfies StudioSocialChannel[],
   backrooms: {
     // Official Steam store URL — remains null until Steam page is published
     steamStoreUrl: process.env.NEXT_PUBLIC_BLIT_STEAM_URL?.trim() || null,
