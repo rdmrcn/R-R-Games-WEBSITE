@@ -3,6 +3,7 @@ import { SITE_CONFIG } from "@/config/site";
 import { StudioHero } from "@/components/studio/StudioHero";
 import { StudioVisionSection } from "@/components/studio/StudioVisionSection";
 import { PlatformsFocusSection } from "@/components/studio/PlatformsFocusSection";
+import { StudioCraftSection } from "@/components/studio/StudioCraftSection";
 import { FeaturedGameSection } from "@/components/studio/FeaturedGameSection";
 import { UpdatesSection } from "@/components/studio/UpdatesSection";
 import { ContactSection } from "@/components/studio/ContactSection";
@@ -26,17 +27,19 @@ export default function HomePage() {
           __html: JSON.stringify(organizationJsonLd),
         }}
       />
-      {/* Layer 1/6: Studio Introduction */}
+      {/* 1. Studio Introduction */}
       <StudioHero />
-      {/* Layer 2/6: Studio Vision, Manifesto & 3D Black R&R Cube */}
+      {/* 2. Studio Vision, Manifesto & 3D Black R&R Cube */}
       <StudioVisionSection />
-      {/* Layer 3/6: Steam PC Primary Focus, Mobile (Google Play & iOS) & 4 Studio Pillars */}
+      {/* 3. Steam PC Primary Focus, Mobile (Google Play & iOS) & 4 Studio Pillars */}
       <PlatformsFocusSection />
-      {/* Layer 4/6: Now in Active Development — Backrooms: Lost In Time */}
+      {/* 4. Studio Production & Worldbuilding Craft Visual */}
+      <StudioCraftSection />
+      {/* 5. Now in Active Development — Backrooms: Lost In Time */}
       <FeaturedGameSection />
-      {/* Layer 5/6: Studio Announcements */}
+      {/* 6. Latest News Preview linking to dedicated /news Hub */}
       <UpdatesSection />
-      {/* Layer 6/6: Contact & Collaborations */}
+      {/* 7. Contact & Collaborations */}
       <ContactSection />
     </>
   );

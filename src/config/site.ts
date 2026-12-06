@@ -17,7 +17,7 @@ export const SITE_CONFIG = {
     { label: "Studio", href: "/studio" },
     { label: "Games", href: "/games" },
     { label: "Upcoming Release", href: "/#featured-game" },
-    { label: "News", href: "/#news" },
+    { label: "News", href: "/news" },
     { label: "Contact", href: "/#contact" },
   ],
   backrooms: {

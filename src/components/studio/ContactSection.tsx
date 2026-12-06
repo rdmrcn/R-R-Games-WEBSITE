@@ -29,7 +29,7 @@ export function ContactSection() {
   const contactEmail = SITE_CONFIG.contactEmail;
 
   return (
-    <section id="contact" className="scroll-mt-20 bg-corp-surface py-20 sm:py-24">
+    <section id="contact" className="scroll-mt-20 bg-corp-bg py-20 sm:py-24">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10">
         {/* Clean Centered Header */}
         <div className="mx-auto max-w-2xl text-center">
@@ -50,7 +50,7 @@ export function ContactSection() {
           {INQUIRY_LANES.map((lane) => (
             <div
               key={lane.code}
-              className="border border-corp-border bg-corp-bg p-6"
+              className="border border-corp-border bg-corp-surface p-6"
             >
               <span className="font-mono text-[11px] tracking-[0.18em] text-corp-silver">
                 {lane.code}
@@ -66,7 +66,7 @@ export function ContactSection() {
         </div>
 
         {/* Clean Centered Studio Contact Strip */}
-        <div className="mt-6 flex flex-col items-center justify-between gap-4 border border-corp-border bg-corp-bg px-6 py-5 text-center sm:flex-row sm:text-left">
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 border border-corp-border bg-corp-surface px-6 py-5 text-center sm:flex-row sm:text-left">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-corp-muted">
               Official Studio Contact Email

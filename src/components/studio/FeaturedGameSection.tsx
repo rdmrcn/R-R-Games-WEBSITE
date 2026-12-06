@@ -17,7 +17,7 @@ export function FeaturedGameSection() {
   return (
     <section
       id="featured-game"
-      className="scroll-mt-20 border-b border-corp-border bg-corp-surface py-20 sm:py-24"
+      className="scroll-mt-20 border-b border-corp-border bg-corp-bg py-20 sm:py-24"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10">
         {/* Clean Centered Section Header */}

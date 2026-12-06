@@ -38,7 +38,7 @@ const SIDEBAR_LINKS = [
   { id: "steam-wishlist", file: "STEAM.HTM", label: "Steam PC Release" },
   { id: "early-access", file: "SIGNUP.CGI", label: "Research List" },
   { id: "game-socials", file: "LINKS.HTM", label: "Official Channels" },
-  { id: "teaser", file: "TAPE_07.AVI", label: "Teaser Video (00:22)" },
+  { id: "teaser", file: "TAPE_07.AVI", label: "Video Slot (Pending)" },
 ];
 
 export function BackroomsPageClient({
@@ -194,7 +194,7 @@ export function BackroomsPageClient({
                     href="#teaser"
                     className="retro-btn-yellow block px-3.5 py-2.5 text-center"
                   >
-                    &gt; Watch Tape-07 (00:22)
+                    &gt; Video Archive Slot
                   </a>
                   <Link
                     href="/"

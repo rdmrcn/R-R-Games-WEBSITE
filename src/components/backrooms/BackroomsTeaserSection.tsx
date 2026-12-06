@@ -1,63 +1,20 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import React from "react";
+import { AlertTriangle, Play, RotateCcw, VolumeX } from "lucide-react";
 
+/**
+ * Retro M.E.G. Media Player slot preserved at the bottom of the Backrooms page.
+ * Currently displays an authentic "MEDIA NOT FOUND" state until the final
+ * replacement teaser clip is uploaded.
+ */
 export function BackroomsTeaserSection() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
-  const [hasStarted, setHasStarted] = useState(false);
-
-  const handleTogglePlay = async () => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    if (video.paused || video.ended) {
-      if (video.ended) {
-        video.currentTime = 0;
-      }
-      video.muted = isMuted;
-      try {
-        await video.play();
-        setIsPlaying(true);
-        setHasStarted(true);
-      } catch {
-        video.muted = true;
-        setIsMuted(true);
-        await video.play();
-        setIsPlaying(true);
-        setHasStarted(true);
-      }
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const handleToggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = !video.muted;
-    setIsMuted(video.muted);
-  };
-
-  const handleReplay = async () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.currentTime = 0;
-    video.muted = isMuted;
-    await video.play();
-    setIsPlaying(true);
-    setHasStarted(true);
-  };
-
   return (
-    <section id="teaser" className="scroll-mt-44 retro-window">
+    <section id="teaser" className="scroll-mt-48 retro-window">
       {/* Classic Retro Media Player Window Chrome */}
       <div className="retro-titlebar-dark flex items-center justify-between gap-2 px-3 py-2 font-mono text-xs font-bold uppercase tracking-[0.12em] sm:text-[13px]">
         <span className="truncate">
-          MEDIA_PLAYER.EXE &mdash; TAPE // LAB-07 GATE MALFUNCTION (00:22)
+          MEDIA_PLAYER.EXE &mdash; TAPE // ARCHIVAL VIDEO SLOT [MEDIA NOT FOUND]
         </span>
         <span className="flex shrink-0 gap-0.5" aria-hidden="true">
           <span className="retro-win-btn">_</span>
@@ -66,103 +23,79 @@ export function BackroomsTeaserSection() {
         </span>
       </div>
 
-      <div className="bg-[#d6d0bc] p-3 text-[#151410] sm:p-4">
+      <div className="bg-[#d6d0bc] p-3.5 text-[#151410] sm:p-5">
         {/* Heading + Description Strip */}
-        <div className="retro-inset mb-3 flex flex-col justify-between gap-2 bg-[#f3ede0] p-3 sm:flex-row sm:items-center">
+        <div className="retro-inset mb-3 flex flex-col justify-between gap-2 bg-[#f3ede0] p-3.5 sm:flex-row sm:items-center">
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a5b14]">
-              SHORT TEASER INTRO // 00:22 &middot; SOUND ON &middot; PAUSED UNTIL STARTED
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#8f2d14]">
+              VIDEO ARCHIVE SLOT // STATUS: MEDIA NOT FOUND
             </p>
-            <h2 className="mt-0.5 font-mono text-lg font-bold text-[#14130f] sm:text-xl">
-              Containment Gate Malfunction
+            <h2 className="mt-0.5 font-mono text-xl font-bold text-[#14130f] sm:text-2xl">
+              Teaser Footage Pending Upload
             </h2>
           </div>
-          <p className="max-w-md text-xs leading-relaxed text-[#38352b]">
-            Two M.E.G. hazmat researchers cross into the Yellow Rooms as the
-            steel containment gate malfunctions, locks shut, and traps them
-            inside.
+          <p className="max-w-md text-sm leading-relaxed text-[#38352b]">
+            This archival tape deck is reserved for an upcoming{" "}
+            <strong>Backrooms: Lost In Time</strong> video clip. New official
+            footage will be mounted here once ready.
           </p>
         </div>
 
         {/* Classic LCD Deck Readout Bar */}
-        <div className="retro-inset-dark mb-2 flex flex-wrap items-center justify-between gap-2 bg-[#0d120e] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em]">
+        <div className="retro-inset-dark mb-2.5 flex flex-wrap items-center justify-between gap-2 bg-[#0d120e] px-3.5 py-2 font-mono text-xs uppercase tracking-[0.14em]">
           <span className="text-[#e6c96c]">
-            TAPE // LAB-07 GATE MALFUNCTION &mdash; BLIT
+            TAPE // ARCHIVAL CLIP SLOT &mdash; BLIT
           </span>
-          <span className="text-[#a5d199]">
-            STATE: {isPlaying ? "PLAYING" : "PAUSED"} &middot; AUDIO:{" "}
-            {isMuted ? "MUTED" : "SOUND ON"}
+          <span className="text-[#e07b67]">
+            STATE: MEDIA NOT FOUND &middot; NO SIGNAL
           </span>
         </div>
 
-        {/* Sunken Video Monitor Viewport */}
-        <div className="retro-inset-dark relative aspect-video w-full overflow-hidden bg-black p-1">
-          <div className="relative h-full w-full overflow-hidden bg-black">
-            <video
-              ref={videoRef}
-              src="/media/blit-teaser-intro.mp4?v=2"
-              poster="/media/blit-teaser-poster.webp?v=2"
-              controls
-              playsInline
-              preload="metadata"
-              onPlay={() => {
-                setIsPlaying(true);
-                setHasStarted(true);
-              }}
-              onPause={() => setIsPlaying(false)}
-              onEnded={() => setIsPlaying(false)}
-              onVolumeChange={(e) => {
-                const el = e.currentTarget;
-                setIsMuted(el.muted || el.volume === 0);
-              }}
-              className="h-full w-full object-cover"
-            >
-              Your browser does not support HTML5 video playback.
-            </video>
+        {/* Sunken Retro CRT Monitor Viewport: MEDIA NOT FOUND */}
+        <div className="retro-inset-dark retro-crt-scanlines relative aspect-video w-full overflow-hidden bg-[#080a09] p-4 sm:p-8">
+          <div className="flex h-full w-full flex-col items-center justify-center border border-[#2d322b] bg-[#0b0e0c]/95 px-4 text-center font-mono">
+            <div className="inline-flex items-center gap-2 border border-[#a84432]/70 bg-[#26110d] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#f08b78]">
+              <AlertTriangle className="h-4 w-4" />
+              <span>ERR_404 // NO TAPE MOUNTED</span>
+            </div>
 
-            {/* Classic Beveled Center Play Button (Strictly Paused Until Clicked) */}
-            {!hasStarted && !isPlaying && (
-              <button
-                type="button"
-                onClick={handleTogglePlay}
-                aria-label="Play 22-second Backrooms: Lost In Time teaser with sound"
-                className="group absolute inset-0 flex items-center justify-center bg-black/35 transition-colors hover:bg-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e6c96c]"
-              >
-                <span className="retro-btn-yellow flex items-center gap-3 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.14em] sm:text-sm">
-                  <Play className="h-4 w-4 fill-current" />
-                  <span>Play Teaser With Sound (00:22)</span>
-                </span>
-              </button>
-            )}
+            <p className="mt-5 text-2xl font-bold uppercase tracking-[0.22em] text-[#f3eee0] sm:text-4xl">
+              MEDIA NOT FOUND
+            </p>
+
+            <p className="mt-3 max-w-lg text-xs leading-relaxed text-[#9e9b89] sm:text-sm">
+              REQUESTED ARCHIVAL FOOTAGE IS CURRENTLY UNAVAILABLE ON TERMINAL 07.
+              A NEW VIDEO CLIP WILL BE UPLOADED TO THIS SLOT SOON.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-[11px] uppercase tracking-[0.16em] text-[#7e8579]">
+              <span>CHANNEL: AUX-07</span>
+              <span>&middot;</span>
+              <span>TIMECODE: --:-- / --:--</span>
+              <span>&middot;</span>
+              <span className="retro-blink text-[#d9c378]">AWAITING SIGNAL_</span>
+            </div>
           </div>
         </div>
 
-        {/* Classic Tactile 3D Deck Transport Controls */}
+        {/* Disabled Classic Tactile 3D Deck Transport Controls (Ready for Future Clip) */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.1em]">
             <button
               type="button"
-              onClick={handleTogglePlay}
-              className="retro-btn-primary inline-flex items-center gap-2 px-4 py-2"
+              disabled
+              aria-disabled="true"
+              className="retro-btn inline-flex cursor-not-allowed items-center gap-2 px-4 py-2 text-[#6b6658] opacity-70"
             >
-              {isPlaying ? (
-                <>
-                  <Pause className="h-4 w-4" />
-                  <span>Pause</span>
-                </>
-              ) : (
-                <>
-                  <Play className="h-4 w-4" />
-                  <span>Play</span>
-                </>
-              )}
+              <Play className="h-4 w-4" />
+              <span>Play</span>
             </button>
 
             <button
               type="button"
-              onClick={handleReplay}
-              className="retro-btn inline-flex items-center gap-2 px-4 py-2"
-              aria-label="Replay teaser video"
+              disabled
+              aria-disabled="true"
+              className="retro-btn inline-flex cursor-not-allowed items-center gap-2 px-4 py-2 text-[#6b6658] opacity-70"
             >
               <RotateCcw className="h-4 w-4" />
               <span>Replay</span>
@@ -170,26 +103,17 @@ export function BackroomsTeaserSection() {
 
             <button
               type="button"
-              onClick={handleToggleMute}
-              className="retro-btn inline-flex items-center gap-2 px-4 py-2"
-              aria-label={isMuted ? "Unmute teaser audio" : "Mute teaser audio"}
+              disabled
+              aria-disabled="true"
+              className="retro-btn inline-flex cursor-not-allowed items-center gap-2 px-4 py-2 text-[#6b6658] opacity-70"
             >
-              {isMuted ? (
-                <>
-                  <VolumeX className="h-4 w-4 text-[#8f2d14]" />
-                  <span>Muted</span>
-                </>
-              ) : (
-                <>
-                  <Volume2 className="h-4 w-4 text-[#18355c]" />
-                  <span>Sound On</span>
-                </>
-              )}
+              <VolumeX className="h-4 w-4" />
+              <span>No Audio</span>
             </button>
           </div>
 
           <div className="retro-inset px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#3f3c31]">
-            CONCEPT TEASER INTRO &middot; BLIT // R&amp;R GAMES
+            VIDEO SLOT RESERVED &middot; BLIT // R&amp;R GAMES
           </div>
         </div>
       </div>
