@@ -40,35 +40,38 @@ export function BackroomsArchiveSection({
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
           {/* Authentic In-Game CRT Monitor Capture */}
           <div className="lg:col-span-5">
-            <figure className="retro-inset bg-[#ded7c1] p-2">
-              <div className="mb-1.5 flex items-center justify-between border-b border-[#8e8772] pb-1 font-mono text-[10px] uppercase tracking-[0.1em]">
-                <span className="font-bold text-[#102542]">
-                  RECOVERED UNIT // TERM-07
+            <figure className="retro-photo-card group overflow-hidden">
+              <div className="flex items-center justify-between border-b-2 border-[#1e1d17] bg-[#262822] px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-[0.1em] text-[#e6dfc7] transition-colors group-hover:bg-[#102542] group-hover:text-[#f5e39d]">
+                <span className="inline-flex items-center gap-2">
+                  <span className="inline-block h-2 w-2 bg-[#d4b85e]" />
+                  <span>RECOVERED UNIT // TERM-07</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => onSelectAsset(BLIT_ASSETS.megTerminal)}
-                  className="retro-link font-bold"
+                  className="text-[#f5e39d] underline underline-offset-2 hover:text-white"
                 >
-                  [ZOOM]
+                  [ZOOM &rarr;]
                 </button>
               </div>
 
               <button
                 type="button"
                 onClick={() => onSelectAsset(BLIT_ASSETS.megTerminal)}
-                className="relative block aspect-[1002/870] w-full overflow-hidden border border-[#24221c] bg-black text-left"
+                className="block w-full bg-[#1b1c18] p-2 text-left"
               >
-                <Image
-                  src={BLIT_ASSETS.megTerminal.src}
-                  alt={BLIT_ASSETS.megTerminal.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 320px"
-                  className="object-cover"
-                />
+                <div className="relative aspect-[1002/870] w-full overflow-hidden border border-[#4a473a] bg-black">
+                  <Image
+                    src={BLIT_ASSETS.megTerminal.src}
+                    alt={BLIT_ASSETS.megTerminal.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 520px"
+                    className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
               </button>
 
-              <figcaption className="mt-1.5 font-mono text-[10px] leading-relaxed text-[#434036]">
+              <figcaption className="px-3.5 py-2.5 font-mono text-xs leading-relaxed text-[#25231c]">
                 In-game M.E.G. Archives Terminal 07 transmission capture.
               </figcaption>
             </figure>

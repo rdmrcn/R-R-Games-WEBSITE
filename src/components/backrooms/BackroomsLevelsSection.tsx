@@ -20,22 +20,25 @@ export function BackroomsLevelsSection({
     <figure
       key={level.id}
       id={`sector-${level.id}`}
-      className="scroll-mt-48 retro-inset bg-[#e7e0cb] p-2.5"
+      className="scroll-mt-48 retro-photo-card group overflow-hidden"
     >
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-[#8e8772] pb-1.5 font-mono text-xs uppercase tracking-[0.1em]">
-        <span className="font-bold text-[#102542]">
-          {level.recordCode} &mdash; {level.name}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#1e1d17] bg-[#262822] px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-[0.1em] text-[#e6dfc7] transition-colors group-hover:bg-[#102542] group-hover:text-[#f5e39d]">
+        <span className="inline-flex items-center gap-2">
+          <span className="inline-block h-2 w-2 bg-[#d4b85e]" />
+          <span>
+            {level.recordCode} &mdash; {level.name}
+          </span>
         </span>
         <div className="flex items-center gap-3">
-          <span className="bg-[#cfc7ae] px-2 py-0.5 text-[11px] font-semibold text-[#333027]">
+          <span className="border border-[#69634e] bg-[#191b16] px-2 py-0.5 text-[11px] font-semibold text-[#d9d1b6]">
             {level.category}
           </span>
           <button
             type="button"
             onClick={() => onSelectAsset(level.asset)}
-            className="retro-link font-bold"
+            className="text-[#f5e39d] underline underline-offset-2 hover:text-white"
           >
-            [ZOOM]
+            [ZOOM &rarr;]
           </button>
         </div>
       </div>
@@ -44,32 +47,39 @@ export function BackroomsLevelsSection({
         type="button"
         onClick={() => onSelectAsset(level.asset)}
         aria-label={`Inspect ${level.name}`}
-        className={`relative block w-full overflow-hidden border border-[#25231c] bg-black text-left ${
-          large ? "aspect-[16/9]" : "aspect-[16/10]"
-        }`}
+        className="block w-full bg-[#1b1c18] p-2 text-left"
       >
-        <Image
-          src={level.asset.src}
-          alt={level.asset.alt}
-          fill
-          sizes={
-            large
-              ? "(max-width: 1280px) 100vw, 1360px"
-              : "(max-width: 768px) 100vw, 680px"
-          }
-          className="object-cover"
-          style={{ objectPosition: level.asset.objectPosition }}
-        />
+        <div
+          className={`relative w-full overflow-hidden border border-[#4a473a] bg-black ${
+            large ? "aspect-[16/9]" : "aspect-[16/10]"
+          }`}
+        >
+          <Image
+            src={level.asset.src}
+            alt={level.asset.alt}
+            fill
+            sizes={
+              large
+                ? "(max-width: 1280px) 100vw, 1360px"
+                : "(max-width: 768px) 100vw, 680px"
+            }
+            className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+            style={{ objectPosition: level.asset.objectPosition }}
+          />
+          <span className="pointer-events-none absolute bottom-2.5 right-2.5 border border-[#f5e39d]/80 bg-[#0d1422]/90 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#f5e39d] opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+            [CLICK TO ENLARGE]
+          </span>
+        </div>
       </button>
 
-      <figcaption className="mt-2.5 space-y-2">
-        <p className="text-sm leading-relaxed text-[#25231c] sm:text-[15px]">
-          <strong className="font-mono uppercase text-[#14130f]">
+      <figcaption className="space-y-2 p-3.5">
+        <p className="text-sm leading-relaxed text-[#1d1c16] sm:text-[15px]">
+          <strong className="font-mono uppercase text-[#102542]">
             {level.name}:
           </strong>{" "}
           {level.summary}
         </p>
-        <p className="border-l-2 border-[#9a6b1d] bg-[#f4eedc] px-2.5 py-1.5 font-mono text-xs leading-relaxed text-[#5c4110]">
+        <p className="border-l-2 border-[#8a5b14] bg-[#e8dfbf] px-2.5 py-1.5 font-mono text-xs leading-relaxed text-[#4f370d]">
           <strong>FIELD NOTE:</strong> {level.observation}
         </p>
       </figcaption>

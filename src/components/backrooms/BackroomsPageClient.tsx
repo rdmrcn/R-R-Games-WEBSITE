@@ -230,7 +230,14 @@ export function BackroomsPageClient({
               <BackroomsFeaturesSection onSelectAsset={handleSelectAsset} />
               <BackroomsLevelsSection onSelectAsset={handleSelectAsset} />
               <BackroomsEntitiesSection onSelectAsset={handleSelectAsset} />
-              <BackroomsGallerySection onSelectAsset={handleSelectAsset} />
+              <BackroomsGallerySection
+                onSelectAsset={handleSelectAsset}
+                selectedAssetId={
+                  lightboxIndex !== null
+                    ? GALLERY_ASSETS[lightboxIndex]?.id ?? null
+                    : null
+                }
+              />
               <BackroomsDevelopmentSection />
               <BackroomsArchiveSection onSelectAsset={handleSelectAsset} />
               <BackroomsSteamSection steamStoreUrl={steamStoreUrl} />

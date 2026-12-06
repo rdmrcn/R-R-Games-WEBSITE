@@ -257,6 +257,36 @@ body {
   );
 }
 
+/* Darker-toned, clearly selectable retro photo cards with crisp hover/selected highlight */
+.retro-photo-card {
+  background-color: #c8bfa4;
+  color: #14130e;
+  border: 2px solid #353227;
+  box-shadow: 3px 3px 0 #1e1d17;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.retro-photo-card:hover,
+.retro-photo-card:focus-visible {
+  background-color: #d9cfa9;
+  border-color: #102542;
+  box-shadow: 0 0 0 2px #d4b85e, 5px 5px 0 #102542;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.retro-photo-card:active {
+  transform: translateY(1px);
+  box-shadow: 0 0 0 2px #d4b85e, 1px 1px 0 #102542;
+}
+
+.retro-photo-card-selected {
+  background-color: #dfd5b0;
+  border-color: #102542;
+  box-shadow: 0 0 0 2px #d4b85e, 4px 4px 0 #102542;
+}
+
 @keyframes retro-blink {
   0%, 49% {
     opacity: 1;

@@ -48,35 +48,40 @@ export function BackroomsEntitiesSection({
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
           {/* Evidence Photograph */}
           <div className="lg:col-span-7">
-            <figure className="retro-inset bg-[#e7e0cb] p-2">
-              <div className="mb-1.5 flex items-center justify-between border-b border-[#8e8772] pb-1 font-mono text-[10px] uppercase tracking-[0.1em]">
-                <span className="font-bold text-[#7b2914]">
-                  EVIDENCE PHOTO // {ENTITY_OBSERVATION.location.toUpperCase()}
+            <figure className="retro-photo-card group overflow-hidden">
+              <div className="flex items-center justify-between border-b-2 border-[#1e1d17] bg-[#2a1a16] px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-[0.1em] text-[#f4d8cb] transition-colors group-hover:bg-[#102542] group-hover:text-[#f5e39d]">
+                <span className="inline-flex items-center gap-2">
+                  <span className="inline-block h-2 w-2 bg-[#e07b67]" />
+                  <span>
+                    EVIDENCE PHOTO // {ENTITY_OBSERVATION.location.toUpperCase()}
+                  </span>
                 </span>
                 <button
                   type="button"
                   onClick={() => onSelectAsset(ENTITY_OBSERVATION.asset)}
-                  className="retro-link font-bold"
+                  className="text-[#f5e39d] underline underline-offset-2 hover:text-white"
                 >
-                  [INSPECT FULL PHOTO]
+                  [INSPECT FULL PHOTO &rarr;]
                 </button>
               </div>
 
               <button
                 type="button"
                 onClick={() => onSelectAsset(ENTITY_OBSERVATION.asset)}
-                className="relative block aspect-[16/10] w-full overflow-hidden border border-[#25231c] bg-black text-left"
+                className="block w-full bg-[#1b1c18] p-2 text-left"
               >
-                <Image
-                  src={ENTITY_OBSERVATION.asset.src}
-                  alt={ENTITY_OBSERVATION.asset.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 480px"
-                  className="object-cover object-[center_40%]"
-                />
+                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#4a473a] bg-black">
+                  <Image
+                    src={ENTITY_OBSERVATION.asset.src}
+                    alt={ENTITY_OBSERVATION.asset.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 720px"
+                    className="object-cover object-[center_40%] transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
               </button>
 
-              <figcaption className="mt-2 text-xs leading-relaxed text-[#2d2b24]">
+              <figcaption className="p-3.5 text-sm leading-relaxed text-[#1d1c16]">
                 {ENTITY_OBSERVATION.summary}
               </figcaption>
             </figure>

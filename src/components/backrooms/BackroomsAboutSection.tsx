@@ -21,37 +21,43 @@ export function BackroomsAboutSection({
       </div>
 
       <div className="bg-[#f2ecda] p-4 text-[#171612] sm:p-6">
-        {/* Lead Featured Capture inside Classic Archival Photo Frame */}
-        <figure className="retro-inset p-2 bg-[#e8e1cc]">
-          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#8e8772] pb-1 font-mono text-[10px] uppercase tracking-[0.12em]">
-            <span className="font-bold text-[#102542]">
-              FIG 01.A // IN-GAME CAPTURE: LEVEL SEWERS (1389&times;765 PNG)
+        {/* Lead Featured Capture inside Darker Selectable Archival Photo Frame */}
+        <figure className="retro-photo-card group overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#1e1d17] bg-[#262822] px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#e6dfc7] transition-colors group-hover:bg-[#102542] group-hover:text-[#f5e39d]">
+            <span className="inline-flex items-center gap-2">
+              <span className="inline-block h-2 w-2 bg-[#d4b85e]" />
+              <span>FIG 01.A // IN-GAME CAPTURE: LEVEL SEWERS (1389&times;765 PNG)</span>
             </span>
             <button
               type="button"
               onClick={() => onSelectAsset(BLIT_ASSETS.levelSewers)}
-              className="retro-link font-bold"
+              className="text-[#f5e39d] underline underline-offset-2 hover:text-white"
             >
-              [ENLARGE FULL IMAGE]
+              [ENLARGE FULL IMAGE &rarr;]
             </button>
           </div>
           <button
             type="button"
             onClick={() => onSelectAsset(BLIT_ASSETS.levelSewers)}
             aria-label="Inspect full screenshot of Level Sewers"
-            className="group relative block aspect-[16/9] w-full overflow-hidden border border-[#2a2820] bg-black text-left"
+            className="block w-full bg-[#1b1c18] p-2 text-left"
           >
-            <Image
-              src={BLIT_ASSETS.levelSewers.src}
-              alt={BLIT_ASSETS.levelSewers.alt}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 780px"
-              className="object-cover object-[center_42%]"
-            />
+            <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#4a473a] bg-black">
+              <Image
+                src={BLIT_ASSETS.levelSewers.src}
+                alt={BLIT_ASSETS.levelSewers.alt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 1280px"
+                className="object-cover object-[center_42%] transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+              />
+              <span className="pointer-events-none absolute bottom-2.5 right-2.5 border border-[#f5e39d]/80 bg-[#0d1422]/90 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#f5e39d] opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                [CLICK TO ENLARGE]
+              </span>
+            </div>
           </button>
-          <figcaption className="mt-1.5 font-mono text-[10px] leading-relaxed text-[#434036]">
-            CAPTION: {BLIT_ASSETS.levelSewers.caption}
+          <figcaption className="px-3.5 py-2.5 font-mono text-xs leading-relaxed text-[#25231c]">
+            <strong>CAPTION:</strong> {BLIT_ASSETS.levelSewers.caption}
           </figcaption>
         </figure>
 
@@ -127,35 +133,38 @@ export function BackroomsAboutSection({
             </div>
 
             <div className="lg:col-span-6">
-              <figure className="retro-inset bg-[#e8e1cc] p-2">
-                <div className="mb-1.5 flex items-center justify-between border-b border-[#8e8772] pb-1 font-mono text-[10px] uppercase tracking-[0.1em]">
-                  <span className="font-bold text-[#102542]">
-                    FIELD RECORD // LEVEL 1
+              <figure className="retro-photo-card group overflow-hidden">
+                <div className="flex items-center justify-between border-b-2 border-[#1e1d17] bg-[#262822] px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-[0.1em] text-[#e6dfc7] transition-colors group-hover:bg-[#102542] group-hover:text-[#f5e39d]">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="inline-block h-2 w-2 bg-[#d4b85e]" />
+                    <span>FIELD RECORD // LEVEL 1</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => onSelectAsset(BLIT_ASSETS.level1)}
-                    className="retro-link font-bold"
+                    className="text-[#f5e39d] underline underline-offset-2 hover:text-white"
                   >
-                    [ZOOM]
+                    [ZOOM &rarr;]
                   </button>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => onSelectAsset(BLIT_ASSETS.level1)}
-                  className="relative block aspect-[16/10] w-full overflow-hidden border border-[#2a2820] bg-black text-left"
+                  className="block w-full bg-[#1b1c18] p-2 text-left"
                 >
-                  <Image
-                    src={BLIT_ASSETS.level1.src}
-                    alt={BLIT_ASSETS.level1.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 400px"
-                    className="object-cover"
-                  />
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#4a473a] bg-black">
+                    <Image
+                      src={BLIT_ASSETS.level1.src}
+                      alt={BLIT_ASSETS.level1.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 600px"
+                      className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
                 </button>
 
-                <figcaption className="mt-1.5 font-mono text-[10px] leading-relaxed text-[#434036]">
+                <figcaption className="px-3.5 py-2.5 font-mono text-xs leading-relaxed text-[#25231c]">
                   <strong>OBSERVATION NOTE:</strong> {BLIT_ASSETS.level1.caption}
                 </figcaption>
               </figure>
