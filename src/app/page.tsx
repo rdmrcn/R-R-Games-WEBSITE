@@ -2,7 +2,6 @@ import React from "react";
 import { SITE_CONFIG } from "@/config/site";
 import { StudioHero } from "@/components/studio/StudioHero";
 import { FeaturedGameSection } from "@/components/studio/FeaturedGameSection";
-import { GamesPortfolioSection } from "@/components/studio/GamesPortfolioSection";
 import { AboutStudioSection } from "@/components/studio/AboutStudioSection";
 import { UpdatesSection } from "@/components/studio/UpdatesSection";
 import { ContactSection } from "@/components/studio/ContactSection";
@@ -15,7 +14,7 @@ export default function HomePage() {
     url: SITE_CONFIG.siteUrl,
     logo: `${SITE_CONFIG.siteUrl}/branding/rr-games-logo-transparent.png`,
     description:
-      "Independent game development and publishing studio creating immersive worlds and original gaming experiences.",
+      "Independent game development and software studio focused on multiplayer games, high-quality horror games, mobile games, and automation projects.",
   };
 
   return (
@@ -28,7 +27,6 @@ export default function HomePage() {
       />
       <StudioHero />
       <FeaturedGameSection />
-      <GamesPortfolioSection />
       <AboutStudioSection />
       <UpdatesSection />
       <ContactSection />

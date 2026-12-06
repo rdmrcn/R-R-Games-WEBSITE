@@ -63,7 +63,7 @@ export function BackroomsSubNav({
       {/* Classic Horizontal Bracket Directory Strip */}
       <nav
         aria-label="Backrooms: Lost In Time sections"
-        className="flex items-center gap-1 overflow-x-auto no-scrollbar bg-[#e5dec9] px-2.5 py-1.5 font-mono text-[10px] sm:text-[11px]"
+        className="flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-[#e5dec9] px-3 py-2 font-mono text-[11px] sm:text-xs"
       >
         {NAV_LINKS.map((item, idx) => {
           const isActive = activeSection === item.id;

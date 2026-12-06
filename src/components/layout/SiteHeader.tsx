@@ -144,13 +144,13 @@ export function SiteHeader() {
           </div>
 
           <Link
-            href="/#upcoming-releases"
+            href="/#featured-game"
             onClick={() =>
               trackEvent("nav_click", { target: "upcoming_releases" })
             }
             className="text-xs font-medium tracking-[0.06em] text-corp-muted transition-colors hover:text-corp-ink"
           >
-            Upcoming Releases
+            Upcoming Release
           </Link>
 
           <Link
@@ -244,11 +244,11 @@ export function SiteHeader() {
               ))}
             </div>
             <Link
-              href="/#upcoming-releases"
+              href="/#featured-game"
               onClick={() => setMobileOpen(false)}
               className="py-3 text-sm font-medium text-corp-muted hover:text-corp-ink"
             >
-              Upcoming Releases
+              Upcoming Release
             </Link>
             <Link
               href="/#news"

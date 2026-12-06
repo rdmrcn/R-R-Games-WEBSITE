@@ -80,8 +80,8 @@ export function BackroomsPageClient({
   };
 
   return (
-    <div id="top" className="retro-desktop-bg min-h-screen py-3 sm:py-6">
-      <div className="mx-auto max-w-[1100px] px-2 sm:px-4">
+    <div id="top" className="retro-desktop-bg min-h-screen py-3 sm:py-5 lg:py-6">
+      <div className="mx-auto w-full max-w-[1640px] px-2.5 sm:px-5 lg:px-8">
         {/* Outer Classic Late-90s / Early-2000s Boxed Browser Portal Frame */}
         <div className="retro-window">
           {/* Top Retro Browser Chrome + Directory Strip */}
@@ -91,7 +91,7 @@ export function BackroomsPageClient({
           <BackroomsHero onSelectAsset={handleSelectAsset} />
 
           {/* Classic 2-Column Old-Web Frameset (Left Directory + Right Document Feed) */}
-          <div className="grid grid-cols-1 gap-3.5 p-2.5 sm:p-3.5 lg:grid-cols-[232px_minmax(0,1fr)] lg:items-start">
+          <div className="grid grid-cols-1 gap-4 p-3 sm:p-4 lg:grid-cols-[270px_minmax(0,1fr)] xl:grid-cols-[290px_minmax(0,1fr)] lg:items-start lg:gap-5 lg:p-5">
             {/* LEFT SIDEBAR: Classic Retro Site Directory & Telemetry */}
             <aside
               aria-label="M.E.G. Archive Directory"
@@ -108,7 +108,7 @@ export function BackroomsPageClient({
                 </div>
                 <nav
                   aria-label="Backrooms archive directory"
-                  className="bg-[#efe9d6] p-2 font-mono text-[11px]"
+                  className="bg-[#efe9d6] p-2.5 font-mono text-xs"
                 >
                   <ul className="space-y-1">
                     {SIDEBAR_LINKS.map((item) => {
@@ -117,7 +117,7 @@ export function BackroomsPageClient({
                         <li key={item.id}>
                           <a
                             href={`#${item.id}`}
-                            className={`flex items-center gap-1.5 px-1.5 py-1 leading-tight transition-colors ${
+                            className={`flex items-center gap-2 px-2 py-1.5 leading-tight transition-colors ${
                               isActive
                                 ? "bg-[#18355c] font-bold text-[#f7e9a8]"
                                 : "text-[#103673] underline decoration-[#103673]/50 underline-offset-2 hover:bg-[#ded6be] hover:text-[#7c2511]"

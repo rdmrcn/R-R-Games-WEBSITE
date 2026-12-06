@@ -33,10 +33,10 @@ export const STUDIO_UPDATES: StudioUpdate[] = [
     id: "studio-multi-title-foundation",
     dateLabel: "STUDIO",
     category: "Studio",
-    title: "R&R Games Corporate Identity & Multi-Title Portfolio Architecture",
+    title: "R&R Games Studio Focus: Multiplayer, Horror, Mobile & Automation",
     summary:
-      "Our studio site is structured to support multiple independent releases under R&R Games, giving every title its own dedicated home and creative identity.",
-    href: "/#upcoming-releases",
-    ctaLabel: "View Upcoming Releases",
+      "R&R Games is expanding across multiplayer games, high-quality horror titles, mobile experiences, and software automation projects.",
+    href: "/#studio",
+    ctaLabel: "Explore Studio Focus",
   },
 ];

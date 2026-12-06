@@ -1,22 +1,38 @@
 import React from "react";
-import Image from "next/image";
-import { BRAND_ASSETS } from "@/data/branding";
+import { Cpu, Eye, Smartphone, Users } from "lucide-react";
 
-const PRINCIPLES = [
+const STUDIO_FOCUSES = [
   {
-    index: "01",
-    title: "Creative Identity First",
-    body: "Each project under R&R Games is art-directed around its own mood, mechanics, and world rather than forcing every game into one house genre.",
+    code: "01",
+    title: "Multiplayer Games",
+    subtitle: "Co-op & Networked Play",
+    description:
+      "Online cooperative and multiplayer experiences engineered around team coordination, shared tension, and replayable sessions with friends.",
+    icon: Users,
   },
   {
-    index: "02",
-    title: "Atmosphere & Gameplay Depth",
-    body: "We focus on lighting, spatial storytelling, sound design, and responsive systems that hold tension and reward attentive play.",
+    code: "02",
+    title: "High-Quality Horror Games",
+    subtitle: "Atmospheric Survival Horror",
+    description:
+      "Grounded psychological and survival horror driven by realistic lighting, spatial audio design, environmental puzzles, and unforgettable tension.",
+    icon: Eye,
   },
   {
-    index: "03",
-    title: "Independent Development & Publishing",
-    body: "R&R Games operates as a long-term independent studio focused on building and publishing original commercial releases directly for players.",
+    code: "03",
+    title: "Mobile Games",
+    subtitle: "Focused Cross-Device Titles",
+    description:
+      "Clean, responsive mobile games built for smooth frame rates, intuitive controls, and accessible gameplay sessions anywhere.",
+    icon: Smartphone,
+  },
+  {
+    code: "04",
+    title: "Automation Projects",
+    subtitle: "Software Tools & Systems",
+    description:
+      "Custom software workflows, interactive production tooling, and practical automation projects engineered for speed and reliability.",
+    icon: Cpu,
   },
 ];
 
@@ -24,89 +40,60 @@ export function AboutStudioSection() {
   return (
     <section
       id="studio"
-      className="border-b border-corp-border bg-corp-surface py-20 sm:py-28"
+      className="scroll-mt-20 border-b border-corp-border bg-corp-bg py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Left: Corporate 3D Identity Emblem + Geometric Studio Study */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="border border-corp-border bg-corp-bg">
-              <div className="flex items-center justify-between border-b border-corp-border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-corp-muted">
-                <span>CORPORATE IDENTITY</span>
-                <span className="text-corp-silver">R&amp;R GAMES</span>
-              </div>
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-corp-bg">
-                <Image
-                  src={BRAND_ASSETS.dimensional3dWebp}
-                  alt="R&R Games official 3D dimensional studio logo"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10">
+        {/* Clean Centered Section Header */}
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-corp-silver">
+            About R&amp;R Games
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-corp-ink sm:text-4xl">
+            What Our Studio Builds
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-corp-muted sm:text-[15px]">
+            R&amp;R Games is an independent game development and software studio
+            focused on delivering polished, atmospheric games and practical
+            digital engineering across four core areas.
+          </p>
+        </div>
 
-            <div className="border border-corp-border bg-corp-bg">
-              <div className="flex items-center justify-between border-b border-corp-border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-corp-muted">
-                <span>GEOMETRIC STUDY // 02</span>
-                <span>STUDIO MARK SYSTEM</span>
-              </div>
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#131720]">
-                <Image
-                  src={BRAND_ASSETS.corporateArtworkSvg}
-                  alt="R&R Games custom geometric architectural vector illustration"
-                  fill
-                  unoptimized
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
+        {/* Symmetric 4-Column Equal-Height Studio Focus Grid */}
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {STUDIO_FOCUSES.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.code}
+                className="flex flex-col justify-between border border-corp-border bg-corp-surface p-6 transition-colors hover:border-corp-silver/60 hover:bg-corp-navy/35"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center border border-corp-border bg-corp-bg text-corp-silver">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="font-mono text-[11px] tracking-[0.18em] text-corp-muted">
+                      {item.code}
+                    </span>
+                  </div>
 
-          {/* Right: Editorial Studio Manifesto & Ruled Principles */}
-          <div className="lg:col-span-7">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-corp-silver">
-              About the Studio
-            </p>
-            <h2 className="mt-2 max-w-2xl font-display text-3xl font-bold tracking-[-0.025em] text-corp-ink sm:text-4xl">
-              An independent studio built for original worlds and long-term
-              craft.
-            </h2>
-
-            <div className="mt-6 max-w-[62ch] space-y-4 text-sm leading-relaxed text-corp-muted sm:text-[15px]">
-              <p>
-                R&amp;R Games is an independent game development and publishing
-                studio. We create original games grounded in strong atmosphere,
-                thoughtful worldbuilding, and memorable gameplay.
-              </p>
-              <p>
-                Rather than tying our studio identity to a single franchise or
-                genre, we give every project its own distinct visual direction
-                and dedicated space—beginning with our upcoming cooperative
-                horror release,{" "}
-                <span className="text-corp-ink">Backrooms: Lost In Time</span>.
-              </p>
-            </div>
-
-            <div className="mt-10 divide-y divide-corp-border border-y border-corp-border">
-              {PRINCIPLES.map((item) => (
-                <div
-                  key={item.index}
-                  className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6"
-                >
-                  <span className="font-mono text-xs text-corp-silver sm:col-span-1">
-                    {item.index}
-                  </span>
-                  <h3 className="font-display text-sm font-semibold text-corp-ink sm:col-span-4">
+                  <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-corp-silver">
+                    {item.subtitle}
+                  </p>
+                  <h3 className="mt-1.5 font-display text-lg font-semibold text-corp-ink">
                     {item.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-corp-muted sm:col-span-7">
-                    {item.body}
+                  <p className="mt-3 text-sm leading-relaxed text-corp-muted">
+                    {item.description}
                   </p>
                 </div>
-              ))}
-            </div>
-          </div>
+
+                <div className="mt-6 border-t border-corp-border pt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-corp-muted">
+                  R&amp;R Games Core Focus
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

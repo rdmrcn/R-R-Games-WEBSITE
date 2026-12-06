@@ -34,14 +34,14 @@ export function BackroomsHero({ onSelectAsset }: BackroomsHeroProps) {
         <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <h1 className="sr-only">Backrooms: Lost In Time</h1>
-            <div className="relative mx-auto w-full max-w-[560px] border border-[#3a3629] bg-[#080807] p-2 lg:mx-0">
+            <div className="relative mx-auto w-full max-w-[700px] border border-[#3a3629] bg-[#080807] p-2 lg:mx-0">
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#080807]">
                 <Image
                   src={BRAND_ASSETS.blitLogoDimensionalWebp}
                   alt="Backrooms: Lost In Time official illustrated game logo"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 560px"
+                  sizes="(max-width: 1024px) 100vw, 700px"
                   className="object-contain"
                 />
               </div>

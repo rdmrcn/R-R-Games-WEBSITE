@@ -7,59 +7,53 @@ export function UpdatesSection() {
   return (
     <section
       id="news"
-      className="border-b border-corp-border bg-corp-bg py-20 sm:py-28"
+      className="scroll-mt-20 border-b border-corp-border bg-corp-surface py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-corp-silver">
-              News
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-corp-ink sm:text-4xl">
-              Studio Announcements
-            </h2>
-          </div>
-          <p className="md:col-span-6 md:max-w-md md:justify-self-end text-sm text-corp-muted">
-            Official studio updates, release announcements, and development
-            notes from R&amp;R Games.
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-corp-silver">
+            News &amp; Dispatches
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-corp-ink sm:text-4xl">
+            Studio Announcements
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-corp-muted">
+            Official updates, release milestones, and development announcements
+            from R&amp;R Games.
           </p>
         </div>
 
-        <div className="mt-12 divide-y divide-corp-border border-y border-corp-border">
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
           {STUDIO_UPDATES.map((item) => (
             <article
               key={item.id}
-              className="grid grid-cols-1 gap-4 py-7 transition-colors hover:bg-corp-surface/60 md:grid-cols-12 md:items-baseline md:gap-8"
+              className="flex flex-col justify-between border border-corp-border bg-corp-bg p-6 transition-colors hover:border-corp-silver/60"
             >
-              <div className="flex items-center gap-3 md:col-span-3 md:flex-col md:items-start md:gap-1">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-corp-silver">
-                  {item.dateLabel}
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-corp-muted">
-                  {item.category}
-                </span>
-              </div>
+              <div>
+                <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em]">
+                  <span className="text-corp-silver">{item.category}</span>
+                  <span className="text-corp-muted">{item.dateLabel}</span>
+                </div>
 
-              <div className="md:col-span-6">
-                <h3 className="font-display text-lg font-semibold tracking-[-0.015em] text-corp-ink sm:text-xl">
+                <h3 className="mt-3 font-display text-lg font-semibold tracking-[-0.015em] text-corp-ink">
                   {item.title}
                 </h3>
-                <p className="mt-2 max-w-[58ch] text-sm leading-relaxed text-corp-muted">
+                <p className="mt-2.5 text-sm leading-relaxed text-corp-muted">
                   {item.summary}
                 </p>
               </div>
 
-              <div className="md:col-span-3 md:text-right">
-                {item.href && item.ctaLabel && (
+              {item.href && item.ctaLabel && (
+                <div className="mt-6 border-t border-corp-border pt-4">
                   <Link
                     href={item.href}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-corp-ink underline decoration-corp-navy-accent underline-offset-4 transition-colors hover:text-corp-silver hover:decoration-corp-silver"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-corp-ink transition-colors hover:text-[#f3de8a]"
                   >
                     <span>{item.ctaLabel}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
-                )}
-              </div>
+                </div>
+              )}
             </article>
           ))}
         </div>

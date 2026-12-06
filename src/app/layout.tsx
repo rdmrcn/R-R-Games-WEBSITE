@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Cinzel, IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_CONFIG } from "@/config/site";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -23,6 +23,13 @@ const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-ibm-plex-mono",
+  display: "swap",
+});
+
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-cinzel",
   display: "swap",
 });
 
@@ -84,7 +91,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${inter.variable} ${ibmPlexMono.variable}`}
+      className={`${plusJakarta.variable} ${inter.variable} ${ibmPlexMono.variable} ${cinzel.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-corp-bg text-corp-ink antialiased selection:bg-corp-navy-accent selection:text-white">
         <SiteHeader />

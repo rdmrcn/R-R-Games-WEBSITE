@@ -15,13 +15,13 @@ const INQUIRY_LANES = [
     code: "02",
     title: "Press & Media",
     description:
-      "Media coverage requests, press assets, studio interviews, and showcase inquiries.",
+      "Media coverage requests, official press assets, studio interviews, and showcase inquiries.",
   },
   {
     code: "03",
-    title: "Business & Collaboration",
+    title: "Business & Automation",
     description:
-      "General studio correspondence, business development, and creative collaborations.",
+      "General studio correspondence, game collaborations, and custom automation project inquiries.",
   },
 ];
 
@@ -29,71 +29,68 @@ export function ContactSection() {
   const contactEmail = SITE_CONFIG.contactEmail;
 
   return (
-    <section id="contact" className="bg-corp-surface py-20 sm:py-28">
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left Studio Contact Info */}
-          <div className="lg:col-span-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-corp-silver">
-              Contact
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-corp-ink sm:text-4xl">
-              Business, Press &amp; Collaborations
-            </h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-corp-muted sm:text-[15px]">
-              Connect with R&amp;R Games for publishing inquiries, media
-              requests, and professional studio collaborations.
-            </p>
+    <section id="contact" className="scroll-mt-20 bg-corp-bg py-20 sm:py-24">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10">
+        {/* Clean Centered Header */}
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-corp-silver">
+            Contact R&amp;R Games
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-corp-ink sm:text-4xl">
+            Business, Press &amp; Collaborations
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-corp-muted sm:text-[15px]">
+            Connect with R&amp;R Games for publishing inquiries, media requests,
+            game development, and automation collaborations.
+          </p>
+        </div>
 
-            <div className="mt-8 border border-corp-border bg-corp-navy/35 p-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-corp-muted">
-                Official Studio Contact Email
+        {/* Symmetric 3-Column Inquiry Grid */}
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {INQUIRY_LANES.map((lane) => (
+            <div
+              key={lane.code}
+              className="border border-corp-border bg-corp-surface p-6"
+            >
+              <span className="font-mono text-[11px] tracking-[0.18em] text-corp-silver">
+                {lane.code}
+              </span>
+              <h3 className="mt-3 font-display text-base font-semibold text-corp-ink">
+                {lane.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-corp-muted">
+                {lane.description}
               </p>
-              {contactEmail ? (
-                <a
-                  href={`mailto:${contactEmail}`}
-                  onClick={() =>
-                    trackEvent("contact_click", { source: "contact_email" })
-                  }
-                  className="mt-2 inline-block font-mono text-base text-corp-ink underline decoration-corp-silver/70 underline-offset-4 hover:text-white"
-                >
-                  {contactEmail}
-                </a>
-              ) : (
-                <div className="mt-2 space-y-1.5">
-                  <p className="font-mono text-sm text-corp-ink">
-                    Official business contact email &mdash; coming soon
-                  </p>
-                  <p className="text-xs leading-relaxed text-corp-muted">
-                    Our dedicated corporate contact address will be published
-                    here once finalized.
-                  </p>
-                </div>
-              )}
             </div>
-          </div>
+          ))}
+        </div>
 
-          {/* Right Inquiry Directory */}
-          <div className="lg:col-span-7">
-            <div className="divide-y divide-corp-border border-y border-corp-border">
-              {INQUIRY_LANES.map((lane) => (
-                <div
-                  key={lane.code}
-                  className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:gap-6"
-                >
-                  <span className="font-mono text-xs text-corp-silver sm:col-span-1">
-                    {lane.code}
-                  </span>
-                  <h3 className="font-display text-base font-semibold text-corp-ink sm:col-span-4">
-                    {lane.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-corp-muted sm:col-span-7">
-                    {lane.description}
-                  </p>
-                </div>
-              ))}
-            </div>
+        {/* Clean Centered Studio Contact Strip */}
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 border border-corp-border bg-corp-surface px-6 py-5 text-center sm:flex-row sm:text-left">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-corp-muted">
+              Official Studio Contact Email
+            </p>
+            {contactEmail ? (
+              <a
+                href={`mailto:${contactEmail}`}
+                onClick={() =>
+                  trackEvent("contact_click", { source: "contact_email" })
+                }
+                className="mt-1 inline-block font-mono text-base text-corp-ink underline decoration-corp-silver/70 underline-offset-4 hover:text-white"
+              >
+                {contactEmail}
+              </a>
+            ) : (
+              <p className="mt-1 font-mono text-sm text-corp-ink">
+                Official business contact email &mdash; coming soon
+              </p>
+            )}
           </div>
+          <p className="max-w-md text-xs leading-relaxed text-corp-muted">
+            Our dedicated corporate contact address will be published here once
+            finalized.
+          </p>
         </div>
       </div>
     </section>

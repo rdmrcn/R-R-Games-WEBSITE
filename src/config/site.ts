@@ -16,7 +16,7 @@ export const SITE_CONFIG = {
     { label: "Home", href: "/#home" },
     { label: "Studio", href: "/studio" },
     { label: "Games", href: "/games" },
-    { label: "Upcoming Releases", href: "/#upcoming-releases" },
+    { label: "Upcoming Release", href: "/#featured-game" },
     { label: "News", href: "/#news" },
     { label: "Contact", href: "/#contact" },
   ],
