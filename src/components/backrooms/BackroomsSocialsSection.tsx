@@ -30,8 +30,8 @@ export function BackroomsSocialsSection({
   socials,
 }: BackroomsSocialsSectionProps) {
   return (
-    <section id="game-socials" className="scroll-mt-44 retro-window">
-      <div className="retro-titlebar flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+    <section id="game-socials" className="scroll-mt-48 retro-window">
+      <div className="retro-titlebar flex items-center justify-between px-3 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em]">
         <span>EXTERNAL_LINKS.HTM &mdash; OFFICIAL PROJECT CHANNELS</span>
         <span className="flex gap-0.5" aria-hidden="true">
           <span className="retro-win-btn">_</span>
@@ -39,10 +39,10 @@ export function BackroomsSocialsSection({
         </span>
       </div>
 
-      <div className="bg-[#f2ecda] p-3.5 text-[#171612] sm:p-5">
+      <div className="bg-[#f2ecda] p-4 text-[#171612] sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#8e8772] pb-2.5">
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#18355c]">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#18355c]">
               [EXTERNAL TRANSMISSIONS] // BACKROOMS: LOST IN TIME
             </p>
             <h2 className="mt-0.5 font-mono text-lg font-bold text-[#14130f] sm:text-xl">

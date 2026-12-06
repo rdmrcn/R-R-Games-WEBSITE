@@ -106,20 +106,20 @@ export function EarlyReleaseSection({
   }
 
   return (
-    <section id="early-access" className="scroll-mt-44 retro-window">
-      <div className="retro-titlebar flex items-center justify-between gap-2 px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+    <section id="early-access" className="scroll-mt-48 retro-window">
+      <div className="retro-titlebar flex items-center justify-between gap-2 px-3 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em]">
         <span>FORM MEG-07-R // SIGNUP.CGI &mdash; RESEARCH LIST ENROLLMENT</span>
         <span className="hidden text-[#f3de8a] sm:inline">
           BACKROOMS: LOST IN TIME
         </span>
       </div>
 
-      <div className="bg-[#f2ecda] p-3.5 text-[#171612] sm:p-5">
+      <div className="bg-[#f2ecda] p-4 text-[#171612] sm:p-6">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           {/* Left Dispatch Notice Column */}
           <div className="flex flex-col justify-between gap-4 lg:col-span-5">
             <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#18355c]">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#18355c]">
                 [DISPATCH REGISTRATION] // EARLY RELEASE
               </p>
               <h2 className="mt-1 font-mono text-xl font-bold leading-snug text-[#14130f] sm:text-2xl">
@@ -135,7 +135,7 @@ export function EarlyReleaseSection({
               </p>
 
               <div className="mt-3.5 border border-[#8a5b14] bg-[#fbf5df] p-3 text-xs leading-relaxed text-[#3a3425]">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#8a5b14]">
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#8a5b14]">
                   ELIGIBILITY NOTICE:
                 </p>
                 <p className="mt-1">
@@ -227,7 +227,7 @@ export function EarlyReleaseSection({
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#8a5b14]" />
                 <div>
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#8a5b14]">
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#8a5b14]">
                     Registration Opening Soon
                   </p>
                   <p className="mt-0.5 text-[11px] text-[#453e2d]">
@@ -256,7 +256,7 @@ export function EarlyReleaseSection({
               <div>
                 <label
                   htmlFor="waitlist-email"
-                  className="block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#14130f]"
+                  className="block font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#14130f]"
                 >
                   EMAIL ADDRESS:
                 </label>

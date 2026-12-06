@@ -20,14 +20,14 @@ export function BackroomsLevelsSection({
     <figure
       key={level.id}
       id={`sector-${level.id}`}
-      className="scroll-mt-44 retro-inset bg-[#e7e0cb] p-2"
+      className="scroll-mt-48 retro-inset bg-[#e7e0cb] p-2.5"
     >
-      <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#8e8772] pb-1 font-mono text-[10px] uppercase tracking-[0.1em]">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-[#8e8772] pb-1.5 font-mono text-xs uppercase tracking-[0.1em]">
         <span className="font-bold text-[#102542]">
           {level.recordCode} &mdash; {level.name}
         </span>
-        <div className="flex items-center gap-2.5">
-          <span className="bg-[#cfc7ae] px-1.5 py-0.5 text-[9px] font-semibold text-[#333027]">
+        <div className="flex items-center gap-3">
+          <span className="bg-[#cfc7ae] px-2 py-0.5 text-[11px] font-semibold text-[#333027]">
             {level.category}
           </span>
           <button
@@ -54,22 +54,22 @@ export function BackroomsLevelsSection({
           fill
           sizes={
             large
-              ? "(max-width: 1024px) 100vw, 780px"
-              : "(max-width: 768px) 100vw, 390px"
+              ? "(max-width: 1280px) 100vw, 1360px"
+              : "(max-width: 768px) 100vw, 680px"
           }
           className="object-cover"
           style={{ objectPosition: level.asset.objectPosition }}
         />
       </button>
 
-      <figcaption className="mt-2 space-y-1.5">
-        <p className="text-xs leading-relaxed text-[#25231c] sm:text-[13px]">
+      <figcaption className="mt-2.5 space-y-2">
+        <p className="text-sm leading-relaxed text-[#25231c] sm:text-[15px]">
           <strong className="font-mono uppercase text-[#14130f]">
             {level.name}:
           </strong>{" "}
           {level.summary}
         </p>
-        <p className="border-l-2 border-[#9a6b1d] bg-[#f4eedc] px-2 py-1 font-mono text-[10px] leading-relaxed text-[#5c4110]">
+        <p className="border-l-2 border-[#9a6b1d] bg-[#f4eedc] px-2.5 py-1.5 font-mono text-xs leading-relaxed text-[#5c4110]">
           <strong>FIELD NOTE:</strong> {level.observation}
         </p>
       </figcaption>
@@ -77,36 +77,42 @@ export function BackroomsLevelsSection({
   );
 
   return (
-    <section id="levels" className="scroll-mt-44 retro-window">
-      <div className="retro-titlebar-dark flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
-        <span>DATABASE // LEVELS.DB &mdash; CONFIRMED ENVIRONMENTS (5)</span>
-        <span className="flex gap-0.5" aria-hidden="true">
+    <section id="levels" className="scroll-mt-48 retro-window">
+      <div className="retro-titlebar-dark flex items-center justify-between px-3 py-2 font-mono text-xs font-bold uppercase tracking-[0.12em] sm:text-[13px]">
+        <span>DATABASE // LEAKED_LEVELS.DB &mdash; SOME OF OUR LEAKED LEVELS (PREVIEW)</span>
+        <span className="flex gap-1" aria-hidden="true">
           <span className="retro-win-btn">_</span>
           <span className="retro-win-btn">□</span>
         </span>
       </div>
 
-      <div className="bg-[#f2ecda] p-3.5 text-[#171612] sm:p-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#8e8772] pb-2.5">
+      <div className="bg-[#f2ecda] p-4 text-[#171612] sm:p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#8e8772] pb-3">
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a5b14]">
-              [SECTION 3.0] // LEVEL EXPLORATION
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#8a5b14]">
+              [SECTION 3.0] // DECLASSIFIED LEVEL PREVIEW &mdash; SELECTED SECTORS ONLY
             </p>
-            <h2 className="mt-0.5 font-mono text-xl font-bold text-[#14130f] sm:text-2xl">
-              Confirmed Backrooms Sectors
+            <h2 className="mt-1 font-mono text-2xl font-bold text-[#14130f] sm:text-[1.75rem]">
+              Some of Our Leaked Levels
             </h2>
+            <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-[#38352b]">
+              Below are only <strong>some of the leaked &amp; declassified levels</strong>{" "}
+              we are sharing ahead of release&mdash;not the full game. Many more
+              unannounced Backrooms sectors, hidden corridors, and surprises
+              remain classified for players to discover.
+            </p>
           </div>
-          <span className="font-mono text-[10px] uppercase text-[#544f42]">
-            CLICK ANY RECORD TO INSPECT
+          <span className="border border-[#8a5b14] bg-[#fbf5df] px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-[#7a5010]">
+            PARTIAL PREVIEW &middot; MORE CLASSIFIED
           </span>
         </div>
 
         {/* Classic Old-Web Horizontal Sector Index Links */}
-        <div className="mt-3 retro-inset bg-[#ebe4cf] px-3 py-2 font-mono text-[11px]">
-          <span className="mr-2 font-bold uppercase text-[#4d493c]">
-            JUMP TO RECORD:
+        <div className="mt-3.5 retro-inset bg-[#ebe4cf] px-3.5 py-2.5 font-mono text-xs">
+          <span className="mr-2.5 font-bold uppercase text-[#4d493c]">
+            JUMP TO LEAKED SECTOR:
           </span>
-          <span className="inline-flex flex-wrap gap-x-2.5 gap-y-1">
+          <span className="inline-flex flex-wrap gap-x-3 gap-y-1.5">
             {[leadLevel, ...remainingLevels].map((level) => (
               <a
                 key={level.id}
@@ -119,9 +125,9 @@ export function BackroomsLevelsSection({
           </span>
         </div>
 
-        <div className="mt-4">{renderPlate(leadLevel, true)}</div>
+        <div className="mt-5">{renderPlate(leadLevel, true)}</div>
 
-        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
           {remainingLevels.map((level) => renderPlate(level, false))}
         </div>
       </div>

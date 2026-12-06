@@ -11,8 +11,8 @@ export function BackroomsAboutSection({
   onSelectAsset,
 }: BackroomsAboutSectionProps) {
   return (
-    <section id="about-game" className="scroll-mt-44 retro-window">
-      <div className="retro-titlebar flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+    <section id="about-game" className="scroll-mt-48 retro-window">
+      <div className="retro-titlebar flex items-center justify-between px-3 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em]">
         <span>DOCUMENT 01 // OVERVIEW.HTM &mdash; ABOUT THE GAME &amp; STORY</span>
         <span className="flex gap-0.5" aria-hidden="true">
           <span className="retro-win-btn">_</span>
@@ -20,7 +20,7 @@ export function BackroomsAboutSection({
         </span>
       </div>
 
-      <div className="bg-[#f2ecda] p-3.5 text-[#171612] sm:p-5">
+      <div className="bg-[#f2ecda] p-4 text-[#171612] sm:p-6">
         {/* Lead Featured Capture inside Classic Archival Photo Frame */}
         <figure className="retro-inset p-2 bg-[#e8e1cc]">
           <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#8e8772] pb-1 font-mono text-[10px] uppercase tracking-[0.12em]">
@@ -59,7 +59,7 @@ export function BackroomsAboutSection({
 
         {/* Classic Old-Web Overview Heading & Dual-Column Brief */}
         <div>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#18355c]">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#18355c]">
             [SECTION 1.1] // ABOUT THE GAME
           </p>
           <h2 className="mt-1 font-mono text-xl font-bold tracking-[-0.02em] text-[#14130f] sm:text-2xl">
@@ -87,8 +87,8 @@ export function BackroomsAboutSection({
         <hr className="retro-hr my-5" />
 
         {/* Section 1.2: Expedition Story + Level 1 Field Photo */}
-        <div id="story" className="scroll-mt-44">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a5b14]">
+        <div id="story" className="scroll-mt-48">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#8a5b14]">
             [SECTION 1.2] // M.E.G. EXPEDITION BRIEFING
           </p>
           <h3 className="mt-1 font-mono text-lg font-bold text-[#14130f] sm:text-xl">

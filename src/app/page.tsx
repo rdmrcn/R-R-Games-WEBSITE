@@ -1,8 +1,9 @@
 import React from "react";
 import { SITE_CONFIG } from "@/config/site";
 import { StudioHero } from "@/components/studio/StudioHero";
+import { StudioVisionSection } from "@/components/studio/StudioVisionSection";
+import { PlatformsFocusSection } from "@/components/studio/PlatformsFocusSection";
 import { FeaturedGameSection } from "@/components/studio/FeaturedGameSection";
-import { AboutStudioSection } from "@/components/studio/AboutStudioSection";
 import { UpdatesSection } from "@/components/studio/UpdatesSection";
 import { ContactSection } from "@/components/studio/ContactSection";
 
@@ -14,7 +15,7 @@ export default function HomePage() {
     url: SITE_CONFIG.siteUrl,
     logo: `${SITE_CONFIG.siteUrl}/branding/rr-games-logo-transparent.png`,
     description:
-      "Independent game development and software studio focused on multiplayer games, high-quality horror games, mobile games, and automation projects.",
+      "Independent game development and software studio mainly focused on Steam PC multiplayer and high-quality horror games, alongside mobile games, apps, and automation projects.",
   };
 
   return (
@@ -25,10 +26,17 @@ export default function HomePage() {
           __html: JSON.stringify(organizationJsonLd),
         }}
       />
+      {/* Layer 1/6: Studio Introduction */}
       <StudioHero />
+      {/* Layer 2/6: Studio Vision, Manifesto & 3D Black R&R Cube */}
+      <StudioVisionSection />
+      {/* Layer 3/6: Steam PC Primary Focus, Mobile (Google Play & iOS) & 4 Studio Pillars */}
+      <PlatformsFocusSection />
+      {/* Layer 4/6: Now in Active Development — Backrooms: Lost In Time */}
       <FeaturedGameSection />
-      <AboutStudioSection />
+      {/* Layer 5/6: Studio Announcements */}
       <UpdatesSection />
+      {/* Layer 6/6: Contact & Collaborations */}
       <ContactSection />
     </>
   );

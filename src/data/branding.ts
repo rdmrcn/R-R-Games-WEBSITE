@@ -14,6 +14,7 @@ export const BRAND_ASSETS = {
   // R&R Games Corporate Editorial Artwork
   corporateArtworkSvg: "/branding/rr-studio-editorial-art.svg",
   corporateArtworkWebp: "/branding/rr-studio-sculpture.webp",
+  blackCube3dWebp: "/branding/rr-black-cube-3d.webp",
 
   // Backrooms: Lost In Time Illustrated Game Logo Suite
   blitLogoPrimarySvg: "/branding/blit/blit-logo-primary.svg",

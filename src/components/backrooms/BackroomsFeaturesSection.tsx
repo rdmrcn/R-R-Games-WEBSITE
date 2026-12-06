@@ -12,8 +12,8 @@ export function BackroomsFeaturesSection({
   onSelectAsset,
 }: BackroomsFeaturesSectionProps) {
   return (
-    <section id="features" className="scroll-mt-44 retro-window">
-      <div className="retro-titlebar flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+    <section id="features" className="scroll-mt-48 retro-window">
+      <div className="retro-titlebar flex items-center justify-between px-3 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em]">
         <span>DOCUMENT 02 // SPECS.HTM &mdash; GAMEPLAY FEATURES</span>
         <span className="flex gap-0.5" aria-hidden="true">
           <span className="retro-win-btn">_</span>
@@ -21,10 +21,10 @@ export function BackroomsFeaturesSection({
         </span>
       </div>
 
-      <div className="bg-[#f2ecda] p-3.5 text-[#171612] sm:p-5">
+      <div className="bg-[#f2ecda] p-4 text-[#171612] sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#8e8772] pb-2.5">
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#18355c]">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#18355c]">
               [SECTION 2.0] // CORE SYSTEMS
             </p>
             <h2 className="mt-0.5 font-mono text-xl font-bold text-[#14130f] sm:text-2xl">
@@ -53,7 +53,7 @@ export function BackroomsFeaturesSection({
                   </th>
                 </tr>
               </thead>
-              <tbody className="text-xs leading-relaxed sm:text-[13px]">
+              <tbody className="text-sm leading-relaxed sm:text-[15px]">
                 {GAMEPLAY_FEATURES.map((feature, index) => (
                   <tr
                     key={feature.code}
@@ -77,7 +77,7 @@ export function BackroomsFeaturesSection({
           {/* Dedicated Separate Compact Co-op "Have Fun With Friends" Click-to-Zoom Photo */}
           <aside className="lg:col-span-4">
             <div className="retro-window">
-              <div className="retro-titlebar-amber flex items-center justify-between px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.1em]">
+              <div className="retro-titlebar-amber flex items-center justify-between px-2 py-1 font-mono text-xs font-bold uppercase tracking-[0.1em]">
                 <span>COOP_SNAPSHOT.PNG</span>
                 <span>CLICK TO ZOOM</span>
               </div>
@@ -111,7 +111,7 @@ export function BackroomsFeaturesSection({
                   <button
                     type="button"
                     onClick={() => onSelectAsset(BLIT_ASSETS.coopFriends)}
-                    className="retro-btn mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.1em]"
+                    className="retro-btn mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.1em]"
                   >
                     <ZoomIn className="h-3 w-3" />
                     <span>Inspect Full Image</span>

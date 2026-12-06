@@ -26,7 +26,7 @@ export function BackroomsSubNav({
   return (
     <div className="sticky top-16 z-40 border-b-2 border-[#595444] bg-[#d6d0bc] text-[#151410]">
       {/* Classic Window Title Bar */}
-      <div className="retro-titlebar flex items-center justify-between gap-2 px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] sm:text-[11px]">
+      <div className="retro-titlebar flex items-center justify-between gap-2 px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-[0.14em] sm:text-[13px]">
         <div className="flex items-center gap-2 truncate">
           <span className="inline-block h-2.5 w-2.5 border border-[#f5e5a4] bg-[#d4b85e]" />
           <span className="truncate">
@@ -41,21 +41,21 @@ export function BackroomsSubNav({
       </div>
 
       {/* Classic Browser Address / Location Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#7a7461] bg-[#cfc8b3] px-2.5 py-1.5 font-mono text-[10px]">
-        <div className="flex items-center gap-2 min-w-0 flex-1">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#7a7461] bg-[#cfc8b3] px-3.5 py-2 font-mono text-xs">
+        <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <Link
             href="/"
-            className="retro-btn shrink-0 px-2 py-0.5 font-bold uppercase tracking-[0.08em]"
+            className="retro-btn shrink-0 px-3 py-1 font-bold uppercase tracking-[0.08em]"
           >
             &larr; R&amp;R Games
           </Link>
           <span className="hidden text-[#4c483b] sm:inline">LOCATION:</span>
-          <div className="retro-inset min-w-0 flex-1 truncate px-2 py-0.5 text-[#1b1a14]">
+          <div className="retro-inset min-w-0 flex-1 truncate px-3 py-1 text-[#1b1a14]">
             http://meg-archive.internal/games/backrooms-lost-in-time/index.htm
           </div>
         </div>
-        <span className="hidden shrink-0 items-center gap-1.5 border border-[#4f4b3d] bg-[#161a15] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#b4d69c] md:inline-flex">
-          <span className="retro-blink inline-block h-1.5 w-1.5 bg-[#8fe06c]" />
+        <span className="hidden shrink-0 items-center gap-2 border border-[#4f4b3d] bg-[#161a15] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#b4d69c] md:inline-flex">
+          <span className="retro-blink inline-block h-2 w-2 bg-[#8fe06c]" />
           SIGNAL ACTIVE
         </span>
       </div>
@@ -63,7 +63,7 @@ export function BackroomsSubNav({
       {/* Classic Horizontal Bracket Directory Strip */}
       <nav
         aria-label="Backrooms: Lost In Time sections"
-        className="flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-[#e5dec9] px-3 py-2 font-mono text-[11px] sm:text-xs"
+        className="flex items-center gap-2 overflow-x-auto no-scrollbar bg-[#e5dec9] px-3.5 py-2.5 font-mono text-xs sm:text-[13px]"
       >
         {NAV_LINKS.map((item, idx) => {
           const isActive = activeSection === item.id;
@@ -76,7 +76,7 @@ export function BackroomsSubNav({
               )}
               <a
                 href={item.href}
-                className={`shrink-0 px-1.5 py-0.5 uppercase tracking-[0.08em] transition-colors ${
+                className={`shrink-0 px-2 py-1 uppercase tracking-[0.08em] transition-colors ${
                   isActive
                     ? "bg-[#18355c] font-bold text-[#f7e9a8]"
                     : "text-[#103673] underline decoration-[#103673]/50 underline-offset-2 hover:bg-[#d4ccaf] hover:text-[#7c2511]"

@@ -7,7 +7,7 @@ export function UpdatesSection() {
   return (
     <section
       id="news"
-      className="scroll-mt-20 border-b border-corp-border bg-corp-surface py-20 sm:py-24"
+      className="scroll-mt-20 border-b border-corp-border bg-corp-bg py-20 sm:py-24"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-2xl text-center">
@@ -27,7 +27,7 @@ export function UpdatesSection() {
           {STUDIO_UPDATES.map((item) => (
             <article
               key={item.id}
-              className="flex flex-col justify-between border border-corp-border bg-corp-bg p-6 transition-colors hover:border-corp-silver/60"
+              className="flex flex-col justify-between border border-corp-border bg-corp-surface p-6 transition-colors hover:border-corp-silver/60"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em]">

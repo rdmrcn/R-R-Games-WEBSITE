@@ -26,8 +26,8 @@ export function BackroomsArchiveSection({
   };
 
   return (
-    <section id="archive" className="scroll-mt-44 retro-window">
-      <div className="retro-titlebar flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+    <section id="archive" className="scroll-mt-48 retro-window">
+      <div className="retro-titlebar flex items-center justify-between px-3 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em]">
         <span>TERMINAL_07.EXE &mdash; M.E.G. RESEARCH &amp; SURVIVAL ARCHIVE</span>
         <span className="flex gap-0.5" aria-hidden="true">
           <span className="retro-win-btn">_</span>
@@ -36,7 +36,7 @@ export function BackroomsArchiveSection({
         </span>
       </div>
 
-      <div className="bg-[#e8e2ce] p-3.5 text-[#171612] sm:p-5">
+      <div className="bg-[#e8e2ce] p-4 text-[#171612] sm:p-6">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
           {/* Authentic In-Game CRT Monitor Capture */}
           <div className="lg:col-span-5">
@@ -90,7 +90,7 @@ export function BackroomsArchiveSection({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveIndex(index)}
-                    className={`px-2 py-2 text-left font-mono text-[10px] font-bold uppercase leading-tight ${
+                    className={`px-2 py-2 text-left font-mono text-xs font-bold uppercase leading-tight ${
                       active ? "retro-btn-primary" : "retro-btn text-[#2e2b23]"
                     }`}
                   >

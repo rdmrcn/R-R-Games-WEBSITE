@@ -15,8 +15,8 @@ export function BackroomsSteamSection({
   const resolvedUrl = steamStoreUrl?.trim() || null;
 
   return (
-    <section id="steam-wishlist" className="scroll-mt-44 retro-window">
-      <div className="retro-titlebar flex items-center justify-between gap-2 px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+    <section id="steam-wishlist" className="scroll-mt-48 retro-window">
+      <div className="retro-titlebar flex items-center justify-between gap-2 px-3 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em]">
         <span className="inline-flex items-center gap-2">
           <SteamLogo className="h-3.5 w-3.5 text-[#f7f4e8]" />
           <span>STEAM_RELEASE.HTM &mdash; PC DISTRIBUTION</span>
@@ -26,7 +26,7 @@ export function BackroomsSteamSection({
         </span>
       </div>
 
-      <div className="bg-[#e9e3ce] p-3.5 text-[#171612] sm:p-5">
+      <div className="bg-[#e9e3ce] p-4 text-[#171612] sm:p-6">
         <div className="retro-inset grid grid-cols-1 gap-4 bg-[#f5f0e1] p-4 lg:grid-cols-12 lg:items-center">
           <div className="flex flex-col gap-3.5 sm:flex-row sm:items-start lg:col-span-7">
             {resolvedUrl ? (
@@ -54,7 +54,7 @@ export function BackroomsSteamSection({
             )}
 
             <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a5b14]">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#8a5b14]">
                 WISHLIST FOR THE UPCOMING RELEASE
               </p>
               <h2 className="mt-1 font-mono text-lg font-bold text-[#14130f] sm:text-xl">

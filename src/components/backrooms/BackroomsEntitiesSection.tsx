@@ -17,8 +17,8 @@ export function BackroomsEntitiesSection({
   const [activeTab, setActiveTab] = useState<ReportTab>("advisory");
 
   return (
-    <section id="entities" className="scroll-mt-44 retro-window">
-      <div className="retro-titlebar-amber flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+    <section id="entities" className="scroll-mt-48 retro-window">
+      <div className="retro-titlebar-amber flex items-center justify-between px-3 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em]">
         <span>
           INCIDENT REPORT // {ENTITY_OBSERVATION.fileId} &mdash; ENTITIES
         </span>
@@ -30,17 +30,17 @@ export function BackroomsEntitiesSection({
       {/* Caution Hazard Strip */}
       <div className="retro-hazard-bar h-2 w-full border-b border-[#252116]" />
 
-      <div className="bg-[#f2ecda] p-3.5 text-[#171612] sm:p-5">
+      <div className="bg-[#f2ecda] p-4 text-[#171612] sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#8e8772] pb-2.5">
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8f2d14]">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#8f2d14]">
               [SECTION 4.0] // THREAT OBSERVATION
             </p>
             <h2 className="mt-0.5 font-mono text-xl font-bold text-[#14130f] sm:text-2xl">
               Entities &amp; Unknown Threats
             </h2>
           </div>
-          <span className="border border-[#7b2914] bg-[#f7e3db] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#7b2914]">
+          <span className="border border-[#7b2914] bg-[#f7e3db] px-2 py-0.5 font-mono text-xs font-bold uppercase text-[#7b2914]">
             {ENTITY_OBSERVATION.status}
           </span>
         </div>
@@ -111,7 +111,7 @@ export function BackroomsEntitiesSection({
               </h3>
 
               {/* Classic Beveled Folder Tabs */}
-              <div className="mt-3 flex gap-1 font-mono text-[10px] font-bold uppercase tracking-[0.08em]">
+              <div className="mt-3 flex gap-1 font-mono text-xs font-bold uppercase tracking-[0.08em]">
                 <button
                   type="button"
                   onClick={() => setActiveTab("advisory")}

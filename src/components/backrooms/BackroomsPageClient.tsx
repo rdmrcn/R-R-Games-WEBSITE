@@ -30,7 +30,7 @@ interface BackroomsPageClientProps {
 const SIDEBAR_LINKS = [
   { id: "about-game", file: "OVERVIEW.HTM", label: "Overview & Story" },
   { id: "features", file: "SPECS.HTM", label: "Gameplay Features" },
-  { id: "levels", file: "LEVELS.DB", label: "Confirmed Levels (5)" },
+  { id: "levels", file: "LEAKED.DB", label: "Leaked Levels (Preview)" },
   { id: "entities", file: "THREAT_01.HTM", label: "Entities & Threats" },
   { id: "gallery", file: "PHOTOS.HTM", label: "Field Captures (7)" },
   { id: "development", file: "DEVLOG.TXT", label: "Project Status" },
@@ -81,7 +81,7 @@ export function BackroomsPageClient({
 
   return (
     <div id="top" className="retro-desktop-bg min-h-screen py-3 sm:py-5 lg:py-6">
-      <div className="mx-auto w-full max-w-[1640px] px-2.5 sm:px-5 lg:px-8">
+      <div className="mx-auto w-[97%] max-w-[1980px] px-1.5 sm:px-3 lg:px-4">
         {/* Outer Classic Late-90s / Early-2000s Boxed Browser Portal Frame */}
         <div className="retro-window">
           {/* Top Retro Browser Chrome + Directory Strip */}
@@ -91,33 +91,33 @@ export function BackroomsPageClient({
           <BackroomsHero onSelectAsset={handleSelectAsset} />
 
           {/* Classic 2-Column Old-Web Frameset (Left Directory + Right Document Feed) */}
-          <div className="grid grid-cols-1 gap-4 p-3 sm:p-4 lg:grid-cols-[270px_minmax(0,1fr)] xl:grid-cols-[290px_minmax(0,1fr)] lg:items-start lg:gap-5 lg:p-5">
+          <div className="grid grid-cols-1 gap-5 p-3.5 sm:p-5 lg:grid-cols-[305px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:p-6">
             {/* LEFT SIDEBAR: Classic Retro Site Directory & Telemetry */}
             <aside
               aria-label="M.E.G. Archive Directory"
-              className="space-y-3 lg:sticky lg:top-[172px]"
+              className="space-y-4 lg:sticky lg:top-[196px]"
             >
               {/* Window 1: Main Directory Index */}
               <div className="retro-window">
-                <div className="retro-titlebar flex items-center justify-between px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em]">
+                <div className="retro-titlebar flex items-center justify-between px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.12em]">
                   <span>DIRECTORY.IDX</span>
-                  <span className="flex gap-0.5" aria-hidden="true">
+                  <span className="flex gap-1" aria-hidden="true">
                     <span className="retro-win-btn">_</span>
                     <span className="retro-win-btn">×</span>
                   </span>
                 </div>
                 <nav
                   aria-label="Backrooms archive directory"
-                  className="bg-[#efe9d6] p-2.5 font-mono text-xs"
+                  className="bg-[#efe9d6] p-3 font-mono text-[13px]"
                 >
-                  <ul className="space-y-1">
+                  <ul className="space-y-1.5">
                     {SIDEBAR_LINKS.map((item) => {
                       const isActive = activeSection === item.id;
                       return (
                         <li key={item.id}>
                           <a
                             href={`#${item.id}`}
-                            className={`flex items-center gap-2 px-2 py-1.5 leading-tight transition-colors ${
+                            className={`flex items-center gap-2 px-2.5 py-2 leading-tight transition-colors ${
                               isActive
                                 ? "bg-[#18355c] font-bold text-[#f7e9a8]"
                                 : "text-[#103673] underline decoration-[#103673]/50 underline-offset-2 hover:bg-[#ded6be] hover:text-[#7c2511]"
@@ -137,41 +137,41 @@ export function BackroomsPageClient({
 
               {/* Window 2: CRT Terminal Status Readout */}
               <div className="retro-window">
-                <div className="retro-titlebar-dark flex items-center justify-between px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em]">
+                <div className="retro-titlebar-dark flex items-center justify-between px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.12em]">
                   <span>SYSTEM_INFO.TXT</span>
                   <span className="retro-blink text-[#d9c378]">●</span>
                 </div>
-                <div className="retro-inset-dark retro-crt-scanlines m-1.5 p-2.5 font-mono text-[10px] leading-relaxed text-[#d9d5bc]">
-                  <p className="text-[#e6c96c]">M.E.G. ARCHIVE NODE #07</p>
+                <div className="retro-inset-dark retro-crt-scanlines m-2 p-3 font-mono text-xs leading-relaxed text-[#d9d5bc]">
+                  <p className="font-bold text-[#e6c96c]">M.E.G. ARCHIVE NODE #07</p>
                   <p className="mt-1.5 text-[#a9c89f]">STATUS: ONLINE</p>
                   <p>TITLE: BLIT (PC)</p>
                   <p>STUDIO: R&amp;R GAMES</p>
                   <p>MODE: SOLO / CO-OP</p>
                   <p>STORE: STEAM (SOON)</p>
-                  <p className="mt-1.5 border-t border-[#2d342a] pt-1.5 text-[#b6b097]">
-                    FILES LOGGED: 07 IMG / 01 AVI
+                  <p className="mt-2 border-t border-[#2d342a] pt-2 text-[#b6b097]">
+                    DECLASSIFIED: 05 SECTORS (MORE HIDDEN)
                   </p>
                 </div>
               </div>
 
               {/* Window 3: Sector Quick-Jump Files */}
               <div className="retro-window hidden lg:block">
-                <div className="retro-titlebar-amber flex items-center justify-between px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em]">
-                  <span>SECTOR_FILES.DAT</span>
+                <div className="retro-titlebar-amber flex items-center justify-between px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.12em]">
+                  <span>LEAKED_SECTORS.DAT</span>
                   <span className="retro-win-btn" aria-hidden="true">
                     ≡
                   </span>
                 </div>
-                <div className="bg-[#efe9d6] p-2 font-mono text-[10px]">
+                <div className="bg-[#efe9d6] p-3 font-mono text-xs">
                   <ul className="divide-y divide-[#c6bea6]">
                     {LEVEL_ARCHIVE.map((lvl) => (
-                      <li key={lvl.id} className="py-1">
+                      <li key={lvl.id} className="py-1.5">
                         <a
                           href={`#sector-${lvl.id}`}
-                          className="flex items-center justify-between gap-1 text-[#103673] underline underline-offset-2 hover:text-[#7c2511]"
+                          className="flex items-center justify-between gap-2 text-[#103673] underline underline-offset-2 hover:text-[#7c2511]"
                         >
                           <span className="truncate">{lvl.name}</span>
-                          <span className="shrink-0 text-[#5c5749] no-underline">
+                          <span className="shrink-0 text-[11px] text-[#5c5749] no-underline">
                             [{lvl.recordCode.replace("REC // ", "")}]
                           </span>
                         </a>
@@ -182,23 +182,23 @@ export function BackroomsPageClient({
               </div>
 
               {/* Window 4: Quick Action Buttons */}
-              <div className="retro-window p-2">
-                <div className="flex flex-col gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.1em]">
+              <div className="retro-window p-3">
+                <div className="flex flex-col gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.1em]">
                   <a
                     href="#early-access"
-                    className="retro-btn-primary block px-2.5 py-2 text-center"
+                    className="retro-btn-primary block px-3.5 py-2.5 text-center"
                   >
                     &gt; Join Research List
                   </a>
                   <a
                     href="#teaser"
-                    className="retro-btn-yellow block px-2.5 py-2 text-center"
+                    className="retro-btn-yellow block px-3.5 py-2.5 text-center"
                   >
                     &gt; Watch Tape-07 (00:22)
                   </a>
                   <Link
                     href="/"
-                    className="retro-btn block px-2.5 py-1.5 text-center"
+                    className="retro-btn block px-3.5 py-2 text-center"
                   >
                     &larr; R&amp;R Games Home
                   </Link>
@@ -206,26 +206,26 @@ export function BackroomsPageClient({
               </div>
 
               {/* Classic 88x31 Late-90s Web Micro-Badges */}
-              <div className="retro-inset hidden p-2 text-center font-mono text-[9px] uppercase tracking-[0.1em] lg:block">
-                <div className="grid grid-cols-2 gap-1.5">
-                  <div className="border border-[#1f2937] bg-[#102542] px-1 py-1 font-bold text-[#f3e3a2]">
+              <div className="retro-inset hidden p-2.5 text-center font-mono text-[10px] uppercase tracking-[0.1em] lg:block">
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="border border-[#1f2937] bg-[#102542] px-1.5 py-1.5 font-bold text-[#f3e3a2]">
                     M.E.G. ARCHIVE
                   </div>
-                  <div className="border border-[#5a4515] bg-[#d4b85e] px-1 py-1 font-bold text-[#151410]">
+                  <div className="border border-[#5a4515] bg-[#d4b85e] px-1.5 py-1.5 font-bold text-[#151410]">
                     BLIT // PC
                   </div>
-                  <div className="border border-[#3f3d33] bg-[#242621] px-1 py-1 text-[#dcd7c2]">
+                  <div className="border border-[#3f3d33] bg-[#242621] px-1.5 py-1.5 text-[#dcd7c2]">
                     R&amp;R GAMES
                   </div>
-                  <div className="border border-[#5c5848] bg-[#e3dcc4] px-1 py-1 text-[#2b2922]">
-                    1024&times;768 OK
+                  <div className="border border-[#5c5848] bg-[#e3dcc4] px-1.5 py-1.5 text-[#2b2922]">
+                    WIDE ARCHIVE
                   </div>
                 </div>
               </div>
             </aside>
 
             {/* RIGHT MAIN DOCUMENT COLUMN: Classic Archival HTML Documents */}
-            <div className="min-w-0 space-y-4">
+            <div className="min-w-0 space-y-5">
               <BackroomsAboutSection onSelectAsset={handleSelectAsset} />
               <BackroomsFeaturesSection onSelectAsset={handleSelectAsset} />
               <BackroomsLevelsSection onSelectAsset={handleSelectAsset} />

@@ -68,13 +68,13 @@ export function StudioHero() {
             </Link>
 
             <Link
-              href="/#studio"
+              href="/#vision"
               onClick={() =>
                 trackEvent("nav_click", { target: "hero_studio_focus" })
               }
               className="inline-flex items-center gap-2 border border-corp-border bg-corp-surface px-6 py-3.5 font-mono text-xs uppercase tracking-[0.15em] text-corp-ink transition-colors hover:border-corp-silver hover:bg-corp-navy"
             >
-              <span>Studio Focus</span>
+              <span>Explore Our Studio</span>
               <ArrowDown className="h-3.5 w-3.5" />
             </Link>
           </div>

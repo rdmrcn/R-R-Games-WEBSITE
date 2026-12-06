@@ -55,7 +55,7 @@ export function BackroomsTeaserSection() {
   return (
     <section id="teaser" className="scroll-mt-44 retro-window">
       {/* Classic Retro Media Player Window Chrome */}
-      <div className="retro-titlebar-dark flex items-center justify-between gap-2 px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+      <div className="retro-titlebar-dark flex items-center justify-between gap-2 px-3 py-2 font-mono text-xs font-bold uppercase tracking-[0.12em] sm:text-[13px]">
         <span className="truncate">
           MEDIA_PLAYER.EXE &mdash; TAPE // LAB-07 GATE MALFUNCTION (00:22)
         </span>
@@ -128,7 +128,7 @@ export function BackroomsTeaserSection() {
                 aria-label="Play 22-second Backrooms: Lost In Time teaser with sound"
                 className="group absolute inset-0 flex items-center justify-center bg-black/35 transition-colors hover:bg-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e6c96c]"
               >
-                <span className="retro-btn-yellow flex items-center gap-2.5 px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em]">
+                <span className="retro-btn-yellow flex items-center gap-3 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.14em] sm:text-sm">
                   <Play className="h-4 w-4 fill-current" />
                   <span>Play Teaser With Sound (00:22)</span>
                 </span>
@@ -138,21 +138,21 @@ export function BackroomsTeaserSection() {
         </div>
 
         {/* Classic Tactile 3D Deck Transport Controls */}
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.1em]">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.1em]">
             <button
               type="button"
               onClick={handleTogglePlay}
-              className="retro-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5"
+              className="retro-btn-primary inline-flex items-center gap-2 px-4 py-2"
             >
               {isPlaying ? (
                 <>
-                  <Pause className="h-3.5 w-3.5" />
+                  <Pause className="h-4 w-4" />
                   <span>Pause</span>
                 </>
               ) : (
                 <>
-                  <Play className="h-3.5 w-3.5" />
+                  <Play className="h-4 w-4" />
                   <span>Play</span>
                 </>
               )}
@@ -161,34 +161,34 @@ export function BackroomsTeaserSection() {
             <button
               type="button"
               onClick={handleReplay}
-              className="retro-btn inline-flex items-center gap-1.5 px-3 py-1.5"
+              className="retro-btn inline-flex items-center gap-2 px-4 py-2"
               aria-label="Replay teaser video"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-4 w-4" />
               <span>Replay</span>
             </button>
 
             <button
               type="button"
               onClick={handleToggleMute}
-              className="retro-btn inline-flex items-center gap-1.5 px-3 py-1.5"
+              className="retro-btn inline-flex items-center gap-2 px-4 py-2"
               aria-label={isMuted ? "Unmute teaser audio" : "Mute teaser audio"}
             >
               {isMuted ? (
                 <>
-                  <VolumeX className="h-3.5 w-3.5 text-[#8f2d14]" />
+                  <VolumeX className="h-4 w-4 text-[#8f2d14]" />
                   <span>Muted</span>
                 </>
               ) : (
                 <>
-                  <Volume2 className="h-3.5 w-3.5 text-[#18355c]" />
+                  <Volume2 className="h-4 w-4 text-[#18355c]" />
                   <span>Sound On</span>
                 </>
               )}
             </button>
           </div>
 
-          <div className="retro-inset px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#3f3c31]">
+          <div className="retro-inset px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#3f3c31]">
             CONCEPT TEASER INTRO &middot; BLIT // R&amp;R GAMES
           </div>
         </div>

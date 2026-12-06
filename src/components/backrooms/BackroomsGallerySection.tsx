@@ -28,8 +28,8 @@ export function BackroomsGallerySection({
       : GALLERY_ASSETS.filter((item) => item.category === filter);
 
   return (
-    <section id="gallery" className="scroll-mt-44 retro-window">
-      <div className="retro-titlebar flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+    <section id="gallery" className="scroll-mt-48 retro-window">
+      <div className="retro-titlebar flex items-center justify-between px-3 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em]">
         <span>INDEX OF /PHOTOS/ &mdash; FIELD CAPTURES ({visibleAssets.length} FILES)</span>
         <span className="flex gap-0.5" aria-hidden="true">
           <span className="retro-win-btn">_</span>
@@ -37,10 +37,10 @@ export function BackroomsGallerySection({
         </span>
       </div>
 
-      <div className="bg-[#f2ecda] p-3.5 text-[#171612] sm:p-5">
+      <div className="bg-[#f2ecda] p-4 text-[#171612] sm:p-6">
         <div className="flex flex-col justify-between gap-3 border-b border-[#8e8772] pb-3 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#18355c]">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#18355c]">
               [SECTION 5.0] // EVIDENCE CONTACT SHEET
             </p>
             <h2 className="mt-0.5 font-mono text-xl font-bold text-[#14130f] sm:text-2xl">
@@ -51,7 +51,7 @@ export function BackroomsGallerySection({
           <div
             role="tablist"
             aria-label="Filter gallery captures"
-            className="flex flex-wrap gap-1.5 font-mono text-[10px] font-bold uppercase"
+            className="flex flex-wrap gap-1.5 font-mono text-xs font-bold uppercase"
           >
             {CATEGORIES.map((category) => {
               const active = filter === category;
