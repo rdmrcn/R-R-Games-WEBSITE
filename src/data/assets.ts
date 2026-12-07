@@ -184,6 +184,17 @@ export const BLIT_ASSETS = {
     alt: "Backrooms: Lost In Time first-person co-op gameplay screenshot showing two hazmat teammates searching a dark concrete room with flashlights.",
     objectPosition: "center 35%",
   },
+  coopShot8Garage: {
+    id: "coop-shot-08",
+    src: "/images/blit/coop/coop-08-garage.jpg",
+    width: 1024,
+    height: 768,
+    title: "Co-op Shot 08",
+    category: "Co-op" as const,
+    caption: "Co-op in-game capture navigating a dark underground parking garage.",
+    alt: "Backrooms: Lost In Time first-person co-op gameplay screenshot showing two yellow hazmat teammates exploring a pitch-dark underground parking structure.",
+    objectPosition: "center 35%",
+  },
 } satisfies Record<string, GameAsset>;
 
 export const GALLERY_ASSETS: GameAsset[] = [
@@ -202,4 +213,5 @@ export const GALLERY_ASSETS: GameAsset[] = [
   BLIT_ASSETS.coopShot5Chase,
   BLIT_ASSETS.coopShot6Suburb,
   BLIT_ASSETS.coopShot7Bunker,
+  BLIT_ASSETS.coopShot8Garage,
 ];

@@ -2,16 +2,11 @@
 
 import React from "react";
 import Image from "next/image";
-import { BLIT_ASSETS, type GameAsset } from "@/data/assets";
 import { BRAND_ASSETS } from "@/data/branding";
 import { BLIT_STORY } from "@/data/backrooms";
 import { RRGamesLogo } from "@/components/brand/RRGamesLogo";
 
-interface BackroomsHeroProps {
-  onSelectAsset: (asset: GameAsset) => void;
-}
-
-export function BackroomsHero({ onSelectAsset }: BackroomsHeroProps) {
+export function BackroomsHero() {
   return (
     <header className="border-b-2 border-[#595444] bg-[#c9c2ab] p-2.5 sm:p-3.5">
       {/* Retro Caution Hazard Top Trim */}
@@ -121,13 +116,12 @@ export function BackroomsHero({ onSelectAsset }: BackroomsHeroProps) {
             LEVEL CAPTURES DECLASSIFIED &mdash; MORE UNANNOUNCED SECTORS REMAIN
             CLASSIFIED.
           </span>
-          <button
-            type="button"
-            onClick={() => onSelectAsset(BLIT_ASSETS.levelSewers)}
+          <a
+            href="#levels"
             className="text-[#8fb7e8] underline underline-offset-2 hover:text-[#f5e39a]"
           >
-            [VIEW LEAD CAPTURE: LEVEL SEWERS 1389&times;765]
-          </button>
+            [JUMP TO LEAKED LEVELS &darr;]
+          </a>
         </div>
       </div>
     </header>

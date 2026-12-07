@@ -21,45 +21,216 @@ export function BackroomsAboutSection({
       </div>
 
       <div className="bg-[#f2ecda] p-4 text-[#171612] sm:p-6">
-        {/* Lead Featured Capture inside Darker Selectable Archival Photo Frame */}
-        <figure className="retro-photo-card group overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#1e1d17] bg-[#262822] px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#e6dfc7] transition-colors group-hover:bg-[#102542] group-hover:text-[#f5e39d]">
-            <span className="inline-flex items-center gap-2">
-              <span className="inline-block h-2 w-2 bg-[#d4b85e]" />
-              <span>FIG 01.A // IN-GAME CAPTURE: LEVEL SEWERS (1389&times;765 PNG)</span>
+        {/* Authentic M.E.G. Classified Expedition Schematic & Briefing Plate (No Duplicate Level Photo) */}
+        <div className="retro-inset-dark retro-crt-scanlines overflow-hidden bg-[#0c110d] p-4 text-[#e5e0ca] sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2e382e] pb-2.5 font-mono text-xs uppercase tracking-[0.14em]">
+            <span className="font-bold text-[#e6c96c]">
+              EXPEDITION BRIEFING // FILE MEG-EXP-07 &mdash; THRESHOLD BREACH
             </span>
-            <button
-              type="button"
-              onClick={() => onSelectAsset(BLIT_ASSETS.levelSewers)}
-              className="text-[#f5e39d] underline underline-offset-2 hover:text-white"
-            >
-              [ENLARGE FULL IMAGE &rarr;]
-            </button>
+            <span className="border border-[#a84432] bg-[#2a120d] px-2 py-0.5 text-[11px] font-bold text-[#f29988]">
+              [DECLASSIFIED SUMMARY]
+            </span>
           </div>
-          <button
-            type="button"
-            onClick={() => onSelectAsset(BLIT_ASSETS.levelSewers)}
-            aria-label="Inspect full screenshot of Level Sewers"
-            className="block w-full bg-[#1b1c18] p-2 text-left"
-          >
-            <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#4a473a] bg-black">
-              <Image
-                src={BLIT_ASSETS.levelSewers.src}
-                alt={BLIT_ASSETS.levelSewers.alt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 1280px"
-                className="object-cover object-[center_42%] transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-              />
-              <span className="pointer-events-none absolute bottom-2.5 right-2.5 border border-[#f5e39d]/80 bg-[#0d1422]/90 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#f5e39d] opacity-0 transition-opacity duration-150 group-hover:opacity-100">
-                [CLICK TO ENLARGE]
-              </span>
+
+          <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
+            {/* Left: Crisp Operational Directives */}
+            <div className="space-y-3 font-mono lg:col-span-7">
+              <p className="text-xs uppercase tracking-[0.16em] text-[#98c796]">
+                &gt; MAJOR EXPLORER GROUP // INTERNAL RESEARCH DOSSIER
+              </p>
+              <p className="font-sans text-sm leading-relaxed text-[#ece6d2] sm:text-[15px]">
+                During a routine containment threshold experiment at{" "}
+                <strong className="text-[#f5e39d]">Laboratory Gate 07</strong>,
+                an unexpected mechanical failure sealed the return passage
+                behind the assigned M.E.G. science team. Stranded inside an
+                unmapped labyrinth of shifting rooms, researchers must work
+                together to document anomalies, conserve scarce gear, and find a
+                route back.
+              </p>
+
+              <div className="grid grid-cols-2 gap-2.5 pt-1 text-[11px] uppercase sm:grid-cols-3">
+                <div className="border border-[#2e382e] bg-[#111712] px-3 py-2">
+                  <p className="text-[#889485]">GATE STATUS</p>
+                  <p className="mt-0.5 font-bold text-[#f08b78]">
+                    SEALED / ERROR
+                  </p>
+                </div>
+                <div className="border border-[#2e382e] bg-[#111712] px-3 py-2">
+                  <p className="text-[#889485]">SQUAD MODE</p>
+                  <p className="mt-0.5 font-bold text-[#f5e39d]">
+                    SOLO &amp; CO-OP
+                  </p>
+                </div>
+                <div className="col-span-2 border border-[#2e382e] bg-[#111712] px-3 py-2 sm:col-span-1">
+                  <p className="text-[#889485]">RETURN ROUTE</p>
+                  <p className="mt-0.5 font-bold text-[#98c796]">UNCONFIRMED</p>
+                </div>
+              </div>
             </div>
-          </button>
-          <figcaption className="px-3.5 py-2.5 font-mono text-xs leading-relaxed text-[#25231c]">
-            <strong>CAPTION:</strong> {BLIT_ASSETS.levelSewers.caption}
-          </figcaption>
-        </figure>
+
+            {/* Right: Original Retro CRT Floorplan / Threshold Schematic SVG */}
+            <div className="lg:col-span-5">
+              <div className="border border-[#2f3d30] bg-[#070b08] p-3">
+                <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-[#7ca37b]">
+                  <span>FIG 01.A // GATE-07 SCHEMATIC</span>
+                  <span>DIAGRAM</span>
+                </div>
+                <svg
+                  viewBox="0 0 420 190"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  role="img"
+                  aria-label="Retro M.E.G. floorplan diagram showing Laboratory 07, sealed containment gate malfunction, and unknown Backrooms corridors beyond"
+                  className="h-auto w-full"
+                >
+                  {/* Subtle Technical Grid */}
+                  <defs>
+                    <pattern
+                      id="meg-grid"
+                      width="20"
+                      height="20"
+                      patternUnits="userSpaceOnUse"
+                    >
+                      <path
+                        d="M 20 0 L 0 0 0 20"
+                        stroke="#19301c"
+                        strokeWidth="0.8"
+                      />
+                    </pattern>
+                  </defs>
+                  <rect width="420" height="190" fill="url(#meg-grid)" />
+
+                  {/* Lab 07 Chamber (Left) */}
+                  <rect
+                    x="18"
+                    y="44"
+                    width="102"
+                    height="102"
+                    stroke="#6ba86e"
+                    strokeWidth="2"
+                    fill="#0d1b0f"
+                  />
+                  <text
+                    x="69"
+                    y="88"
+                    textAnchor="middle"
+                    fill="#9fd6a1"
+                    fontSize="11"
+                    fontFamily="monospace"
+                    fontWeight="700"
+                  >
+                    LAB-07
+                  </text>
+                  <text
+                    x="69"
+                    y="105"
+                    textAnchor="middle"
+                    fill="#688f6a"
+                    fontSize="8.5"
+                    fontFamily="monospace"
+                  >
+                    ENTRY ZONE
+                  </text>
+
+                  {/* Containment Gate (Center Sealed Lock) */}
+                  <rect
+                    x="120"
+                    y="66"
+                    width="34"
+                    height="58"
+                    fill="#2b140e"
+                    stroke="#e07b67"
+                    strokeWidth="2"
+                  />
+                  <line
+                    x1="137"
+                    y1="66"
+                    x2="137"
+                    y2="124"
+                    stroke="#e07b67"
+                    strokeWidth="2"
+                    strokeDasharray="4 3"
+                  />
+                  <text
+                    x="137"
+                    y="40"
+                    textAnchor="middle"
+                    fill="#f08b78"
+                    fontSize="9"
+                    fontFamily="monospace"
+                    fontWeight="700"
+                  >
+                    GATE LOCKED
+                  </text>
+                  <line
+                    x1="137"
+                    y1="46"
+                    x2="137"
+                    y2="64"
+                    stroke="#e07b67"
+                    strokeWidth="1.2"
+                  />
+
+                  {/* Unknown Backrooms Corridors (Right) */}
+                  <rect
+                    x="154"
+                    y="24"
+                    width="248"
+                    height="142"
+                    stroke="#d9c378"
+                    strokeWidth="2"
+                    strokeDasharray="6 4"
+                    fill="#14130a"
+                  />
+                  {/* Internal Corridor Partitions */}
+                  <path
+                    d="M 208 24 V 110 M 208 138 V 166 M 266 56 V 166 M 328 24 V 96 M 266 96 H 366"
+                    stroke="#8a7a42"
+                    strokeWidth="1.6"
+                  />
+                  {/* Dotted Researcher Path */}
+                  <path
+                    d="M 92 95 H 184 V 126 H 236 V 68 H 296"
+                    stroke="#f5e39d"
+                    strokeWidth="1.8"
+                    strokeDasharray="3 4"
+                  />
+                  <circle cx="298" cy="68" r="4" fill="#f5e39d" />
+                  <circle
+                    cx="298"
+                    cy="68"
+                    r="9"
+                    stroke="#f5e39d"
+                    strokeOpacity="0.45"
+                    strokeWidth="1.2"
+                  />
+
+                  <text
+                    x="352"
+                    y="148"
+                    textAnchor="middle"
+                    fill="#f5e39d"
+                    fontSize="11"
+                    fontFamily="monospace"
+                    fontWeight="700"
+                  >
+                    SECTORS ??
+                  </text>
+                  <text
+                    x="278"
+                    y="182"
+                    textAnchor="middle"
+                    fill="#8c8360"
+                    fontSize="8.5"
+                    fontFamily="monospace"
+                  >
+                    UNMAPPED EXPANSION // SIGNAL DEGRADING
+                  </text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <hr className="retro-hr my-4" />
 

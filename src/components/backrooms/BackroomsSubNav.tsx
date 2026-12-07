@@ -9,7 +9,7 @@ const NAV_LINKS = [
   { id: "features", label: "GAMEPLAY", href: "#features" },
   { id: "levels", label: "LEVELS", href: "#levels" },
   { id: "entities", label: "ENTITIES", href: "#entities" },
-  { id: "gallery", label: "PHOTOS", href: "#gallery" },
+  { id: "more-fun-intel", label: "FUN INTEL", href: "#more-fun-intel" },
   { id: "archive", label: "TERM-07", href: "#archive" },
   { id: "steam-wishlist", label: "STEAM", href: "#steam-wishlist" },
   { id: "early-access", label: "RESEARCH LIST", href: "#early-access" },

@@ -32,8 +32,7 @@ const SIDEBAR_LINKS = [
   { id: "features", file: "SPECS.HTM", label: "Gameplay Features" },
   { id: "levels", file: "LEAKED.DB", label: "Leaked Levels (Preview)" },
   { id: "entities", file: "THREAT_01.HTM", label: "Entities & Threats" },
-  { id: "gallery", file: "LEVEL_DATA/", label: "Level Data Folders" },
-  { id: "more-fun-intel", file: "FUN_INTEL/", label: "More Fun Intel (9)" },
+  { id: "more-fun-intel", file: "FUN_INTEL/", label: "More Fun Intel (10)" },
   { id: "development", file: "DEVLOG.TXT", label: "Project Status" },
   { id: "archive", file: "TERM_07.EXE", label: "M.E.G. Terminal 07" },
   { id: "steam-wishlist", file: "STEAM.HTM", label: "Steam PC Release" },
@@ -89,7 +88,7 @@ export function BackroomsPageClient({
           <BackroomsSubNav activeSection={activeSection} />
 
           {/* Retro Masthead Banner + Featured Game Identity */}
-          <BackroomsHero onSelectAsset={handleSelectAsset} />
+          <BackroomsHero />
 
           {/* Classic 2-Column Old-Web Frameset (Left Directory + Right Document Feed) */}
           <div className="grid grid-cols-1 gap-5 p-3.5 sm:p-5 lg:grid-cols-[305px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:p-6">
