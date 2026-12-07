@@ -33,7 +33,7 @@ const SIDEBAR_LINKS = [
   { id: "levels", file: "LEAKED.DB", label: "Leaked Levels (Preview)" },
   { id: "entities", file: "THREAT_01.HTM", label: "Entities & Threats" },
   { id: "gallery", file: "LEVEL_DATA/", label: "Level Data Folders" },
-  { id: "more-fun-intel", file: "FUN_INTEL/", label: "More Fun Intel (2)" },
+  { id: "more-fun-intel", file: "FUN_INTEL/", label: "More Fun Intel (9)" },
   { id: "development", file: "DEVLOG.TXT", label: "Project Status" },
   { id: "archive", file: "TERM_07.EXE", label: "M.E.G. Terminal 07" },
   { id: "steam-wishlist", file: "STEAM.HTM", label: "Steam PC Release" },

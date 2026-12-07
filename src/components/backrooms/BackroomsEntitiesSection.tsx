@@ -70,13 +70,13 @@ export function BackroomsEntitiesSection({
                 onClick={() => onSelectAsset(ENTITY_OBSERVATION.asset)}
                 className="block w-full bg-[#1b1c18] p-2 text-left"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#4a473a] bg-black">
+                <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#4a473a] bg-black">
                   <Image
                     src={ENTITY_OBSERVATION.asset.src}
                     alt={ENTITY_OBSERVATION.asset.alt}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 720px"
-                    className="object-cover object-[center_40%] transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                    sizes="(max-width: 1024px) 100vw, 840px"
+                    className="object-contain transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                   />
                 </div>
               </button>

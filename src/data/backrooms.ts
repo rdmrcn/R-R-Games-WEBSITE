@@ -139,20 +139,20 @@ export const LEVEL_ARCHIVE: LevelEntry[] = [
 ];
 
 export const ENTITY_OBSERVATION = {
-  fileId: "MEG-OBS // THREAT-01",
-  location: "Misery Hotel",
-  status: "Active Threat — Unidentified",
-  headline: "Hostile Presence Confirmed in Corridor",
+  fileId: "MEG-OBS // TERMINAL-24",
+  location: "M.E.G. Archives — Terminal 24",
+  status: "Classified Records — Redacted",
+  headline: "Unknown Entities, Levels & Field Tools",
   summary:
-    "Field capture recovered from Misery Hotel confirms an unidentified humanoid entity moving rapidly down the central hallway toward personnel.",
+    "Recovered M.E.G. Archives Terminal 24 directory listing classified entries for Levels, Entities, and Gadgets & Tools—exact counts remain redacted while field investigations continue.",
   advisories: [
     "Entities may be nearby even when corridors appear silent or well-lit.",
     "Limited equipment leaves minimal room for error—conserve supplies and watch doorway angles.",
     "Stay in communication with fellow M.E.G. researchers; isolation dramatically lowers survival odds.",
   ],
   disclaimer:
-    "Full behavioral documentation remains incomplete while M.E.G. field investigations continue.",
-  asset: BLIT_ASSETS.miseryHotel,
+    "Full entity, level, and equipment records remain redacted inside M.E.G. Terminal 24 ahead of release.",
+  asset: BLIT_ASSETS.megTerminal24,
 };
 
 export const MEG_ARCHIVE_TABS: ArchiveTab[] = [
