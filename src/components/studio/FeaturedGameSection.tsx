@@ -10,6 +10,10 @@ import { SteamLogo } from "@/components/icons/BrandIcons";
 import { BackroomsInfinityTitle } from "./BackroomsInfinityTitle";
 import { trackEvent } from "@/lib/analytics/client";
 
+/**
+ * Full-bleed AAA studio flagship spotlight (Remedy / Bloober Team architecture).
+ * Gives Backrooms: Lost In Time a commanding edge-to-edge stage directly on the homepage.
+ */
 export function FeaturedGameSection() {
   const featured = STUDIO_GAMES.find((g) => g.featured) || STUDIO_GAMES[0];
   const yellowRooms = BLIT_ASSETS.level1;
@@ -17,108 +21,69 @@ export function FeaturedGameSection() {
   return (
     <section
       id="featured-game"
-      className="scroll-mt-20 border-b border-corp-border bg-corp-bg py-20 sm:py-24"
+      className="scroll-mt-16 relative overflow-hidden border-b border-white/[0.08] bg-[#08090b] text-white"
     >
-      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10">
-        {/* Clean Centered Section Header */}
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#e5cd77]">
-            Upcoming Featured Game &middot; Flagship Steam Project
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-corp-ink sm:text-4xl">
-            Now in Active Development
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-corp-muted sm:text-[15px]">
-            Our flagship cooperative horror title currently in production for PC
-            on Steam — with its own dedicated retro archive site, screenshots,
-            22-second teaser video, and early-release research list.
-          </p>
-        </div>
+      {/* Full-Bleed Edge-to-Edge Yellow Rooms Key Art */}
+      <div className="relative min-h-[640px] w-full sm:min-h-[700px] lg:min-h-[760px]">
+        <Image
+          src={yellowRooms.src}
+          alt={yellowRooms.alt}
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
 
-        {/* Single Unified Widescreen Yellow Rooms Showcase + Bold Geometric Infinity-Clock Title */}
-        <div className="mt-10 overflow-hidden border border-[#4a4330] bg-[#0e0f12] shadow-2xl shadow-black/50">
-          <Link
-            href={featured.href}
-            onClick={() =>
-              trackEvent("backrooms_card_click", {
-                source: "featured_yellow_rooms_card",
-                game: featured.slug,
-              })
-            }
-            className="group relative block aspect-[16/9] w-full overflow-hidden bg-black sm:aspect-[21/10]"
-          >
-            <Image
-              src={yellowRooms.src}
-              alt={yellowRooms.alt}
-              fill
-              sizes="(max-width: 1240px) 100vw, 1200px"
-              className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-            />
+        {/* Multi-stop cinematic depth vignette */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#08090b] via-[#08090b]/45 to-[#08090b]/75"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_48%,transparent_20%,rgba(8,9,11,0.72)_100%)]"
+        />
 
-            {/* Balanced Cinematic Gradient Keeping the Yellow Rooms Atmospheric & Crisp */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#090a0c] via-[#090a0c]/35 to-black/25"
-            />
-
-            {/* Top Status Strip with Steam Logo */}
-            <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 px-5 py-4 font-mono text-[10px] uppercase tracking-[0.18em] sm:px-8 sm:py-5">
-              <span className="inline-flex items-center gap-2 border border-[#e5cd77]/55 bg-[#0e0f12]/80 px-3 py-1.5 text-[#f3de8a] backdrop-blur-xs">
-                <SteamLogo className="h-3.5 w-3.5" />
-                <span>Upcoming Steam Release &middot; PC</span>
-              </span>
-              <span className="hidden items-center gap-1.5 border border-white/20 bg-[#0e0f12]/75 px-3 py-1.5 text-corp-ink transition-colors group-hover:border-[#f3de8a] group-hover:text-[#f3de8a] sm:inline-flex">
-                <span>Open Official Game Portal</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </span>
+        {/* Foreground Stage Content */}
+        <div className="relative mx-auto flex min-h-[640px] max-w-[1440px] flex-col justify-between px-4 py-12 sm:min-h-[700px] sm:px-6 sm:py-16 lg:min-h-[760px] lg:px-10">
+          {/* Top Metadata Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-2.5 border border-[#e5cd77]/50 bg-[#090a0c]/80 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f3de8a] backdrop-blur-md">
+              <SteamLogo className="h-4 w-4" />
+              <span>04 // Now in Active Development &middot; Steam PC</span>
             </div>
 
-            {/* Center-Bottom Bold White Geometric Title with Infinity-Clock "OO" */}
-            <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-5 pb-7 text-center sm:px-10 sm:pb-10">
-              <p className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.26em] text-[#e5cd77]/90 sm:text-[11px]">
-                R&amp;R Games Presents
-              </p>
+            <Link
+              href={featured.href}
+              onClick={() =>
+                trackEvent("backrooms_card_click", {
+                  source: "featured_top_link",
+                  game: featured.slug,
+                })
+              }
+              className="hidden items-center gap-1.5 border border-white/20 bg-[#090a0c]/70 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-white backdrop-blur-md transition-colors hover:border-[#f3de8a] hover:text-[#f3de8a] sm:inline-flex"
+            >
+              <span>Open Official Game Portal</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
 
-              <BackroomsInfinityTitle />
+          {/* Center Monumental Title Lockup + Primary CTA */}
+          <div className="mx-auto my-12 flex max-w-4xl flex-col items-center text-center">
+            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.3em] text-[#e5cd77]/90">
+              R&amp;R Games Presents
+            </p>
 
-              <p className="mt-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#e0d8c0] sm:text-xs">
-                Stay quiet. Stay together. Stay lost in time.
-              </p>
-            </div>
-          </Link>
+            <BackroomsInfinityTitle />
 
-          {/* Clean Symmetric 3-Column Details & Primary CTA Footer */}
-          <div className="grid grid-cols-1 divide-y divide-corp-border border-t border-[#3b3729] bg-[#14171f] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-            <div className="p-6 lg:col-span-5 lg:p-7">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-corp-silver">
-                Overview
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-corp-muted">
-                {featured.summary}
-              </p>
-            </div>
+            <p className="mt-5 font-mono text-xs uppercase tracking-[0.24em] text-[#ece4cb] sm:text-sm">
+              Stay quiet. Stay together. Stay lost in time.
+            </p>
 
-            <div className="grid grid-cols-2 gap-4 p-6 lg:col-span-3 lg:grid-cols-1 lg:gap-3 lg:p-7">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-corp-muted">
-                  Genre &amp; Mode
-                </p>
-                <p className="mt-1 text-sm font-medium text-corp-ink">
-                  {featured.genre} &middot; {featured.players}
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-corp-muted">
-                  Release Platform
-                </p>
-                <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#f3de8a]">
-                  <SteamLogo className="h-3.5 w-3.5" />
-                  <span>{featured.platform}</span>
-                </p>
-              </div>
-            </div>
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#d2d5dc] sm:text-base">
+              {featured.summary}
+            </p>
 
-            <div className="flex flex-col items-stretch justify-center gap-2.5 p-6 lg:col-span-4 lg:p-7">
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href={featured.href}
                 onClick={() =>
@@ -127,13 +92,46 @@ export function FeaturedGameSection() {
                     game: featured.slug,
                   })
                 }
-                className="group inline-flex items-center justify-center gap-2.5 bg-[#e5cd77] px-6 py-4 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111318] transition-colors hover:bg-[#f5e39d]"
+                className="group inline-flex items-center gap-3 bg-[#e5cd77] px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#0b0c0e] shadow-xl shadow-black/50 transition-all hover:bg-[#f6e6a6]"
               >
                 <span>Enter Backrooms: Lost In Time</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
-              <p className="text-center font-mono text-[10px] uppercase tracking-[0.14em] text-corp-muted">
-                Screenshots &middot; Teaser Video &middot; M.E.G. Research List
+
+              <Link
+                href="/news"
+                className="inline-flex items-center gap-2 border border-white/25 bg-[#090a0c]/75 px-6 py-4 font-mono text-xs uppercase tracking-[0.16em] text-white backdrop-blur-md transition-colors hover:border-[#f3de8a] hover:text-[#f3de8a]"
+              >
+                <span>Early Access: Feb &ndash; March</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Bottom Translucent Studio Spec Strip */}
+          <div className="grid grid-cols-1 divide-y divide-white/[0.1] border border-white/[0.12] bg-[#090b0f]/80 backdrop-blur-md sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="px-6 py-4 text-center sm:text-left">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-corp-muted">
+                Genre &amp; Mode
+              </p>
+              <p className="mt-1 text-sm font-semibold text-white">
+                {featured.genre} &middot; {featured.players}
+              </p>
+            </div>
+            <div className="px-6 py-4 text-center">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-corp-muted">
+                Primary Platform
+              </p>
+              <p className="mt-1 inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-[#f3de8a]">
+                <SteamLogo className="h-4 w-4" />
+                <span>{featured.platform}</span>
+              </p>
+            </div>
+            <div className="px-6 py-4 text-center sm:text-right">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-corp-muted">
+                Approximate Early Access
+              </p>
+              <p className="mt-1 text-sm font-semibold text-white">
+                Feb &ndash; March &middot; Research List Open
               </p>
             </div>
           </div>

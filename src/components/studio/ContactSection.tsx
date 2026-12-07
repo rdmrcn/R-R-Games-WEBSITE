@@ -35,46 +35,56 @@ export function ContactSection({
   const contactEmail = SITE_CONFIG.contactEmail;
 
   return (
-    <section id="contact" className="scroll-mt-20 bg-corp-bg py-20 sm:py-24">
-      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10">
-        {/* Clean Centered Header */}
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-corp-silver">
-            Contact R&amp;R Games
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-corp-ink sm:text-4xl">
-            Business, Press &amp; Collaborations
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-corp-muted sm:text-[15px]">
-            Connect with R&amp;R Games for publishing inquiries, media requests,
-            game development, and automation collaborations.
-          </p>
+    <section
+      id="contact"
+      className="scroll-mt-20 bg-[#0a0c11] py-24 sm:py-32"
+    >
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div className="flex flex-col justify-between gap-6 border-b border-white/[0.09] pb-10 lg:flex-row lg:items-end">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-corp-silver">
+              06 // Contact &amp; Community
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
+              Work With R&amp;R Games
+            </h2>
+          </div>
+
+          {showPageLink && (
+            <Link
+              href="/contact"
+              onClick={() =>
+                trackEvent("contact_click", { source: "home_contact_page_cta" })
+              }
+              className="group inline-flex items-center gap-2.5 border border-white/20 bg-white/[0.04] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:border-white hover:bg-white hover:text-[#090b0f]"
+            >
+              <span>Contact &amp; Social Links</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          )}
         </div>
 
-        {/* Symmetric 3-Column Inquiry Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {/* Clean Hairline-Separated 3-Column Inquiry Directory */}
+        <div className="grid grid-cols-1 divide-y divide-white/[0.08] border-b border-white/[0.08] md:grid-cols-3 md:divide-x md:divide-y-0">
           {INQUIRY_LANES.map((lane) => (
-            <div
-              key={lane.code}
-              className="border border-corp-border bg-corp-surface p-6"
-            >
-              <span className="font-mono text-[11px] tracking-[0.18em] text-corp-silver">
+            <div key={lane.code} className="py-8 md:px-8 md:first:pl-0 md:last:pr-0">
+              <span className="font-mono text-xs font-semibold tracking-[0.2em] text-corp-silver">
                 {lane.code}
               </span>
-              <h3 className="mt-3 font-display text-base font-semibold text-corp-ink">
+              <h3 className="mt-4 font-display text-lg font-semibold text-white">
                 {lane.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-corp-muted">
+              <p className="mt-2.5 text-sm leading-relaxed text-corp-muted">
                 {lane.description}
               </p>
             </div>
           ))}
         </div>
 
-        {/* Clean Centered Studio Contact Strip */}
-        <div className="mt-6 flex flex-col items-center justify-between gap-4 border border-corp-border bg-corp-surface px-6 py-5 text-center sm:flex-row sm:text-left">
+        {/* Minimal Executive Contact Bar */}
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border border-white/[0.09] bg-[#10131a] px-6 py-6 sm:flex-row sm:items-center sm:px-8">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-corp-muted">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-corp-muted">
               Official Studio Contact Email
             </p>
             {contactEmail ? (
@@ -83,34 +93,27 @@ export function ContactSection({
                 onClick={() =>
                   trackEvent("contact_click", { source: "contact_email" })
                 }
-                className="mt-1 inline-block font-mono text-base text-corp-ink underline decoration-corp-silver/70 underline-offset-4 hover:text-white"
+                className="mt-1.5 inline-block font-mono text-base text-white underline decoration-corp-silver/70 underline-offset-4 hover:text-[#f3de8a]"
               >
                 {contactEmail}
               </a>
             ) : (
-              <p className="mt-1 font-mono text-sm text-corp-ink">
+              <p className="mt-1.5 font-mono text-sm text-white">
                 Official business contact email &mdash; coming soon
               </p>
             )}
           </div>
-          <div className="flex flex-col items-center gap-3 sm:items-end">
-            <p className="max-w-md text-xs leading-relaxed text-corp-muted sm:text-right">
-              Our dedicated corporate contact address will be published here
-              once finalized.
-            </p>
-            {showPageLink && (
-              <Link
-                href="/contact"
-                onClick={() =>
-                  trackEvent("contact_click", { source: "home_contact_page_cta" })
-                }
-                className="inline-flex items-center gap-2 border border-corp-navy-accent bg-corp-navy px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-corp-silver hover:bg-corp-navy-accent"
-              >
-                <span>Open Contact &amp; Social Links Page</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            )}
-          </div>
+          <p className="max-w-md text-xs leading-relaxed text-corp-muted sm:text-right">
+            Our dedicated corporate contact address will be published here once
+            finalized. Follow our official social channels on the{" "}
+            <Link
+              href="/contact#social-links"
+              className="text-corp-silver underline underline-offset-2 hover:text-white"
+            >
+              Contact &amp; Social Links
+            </Link>{" "}
+            page.
+          </p>
         </div>
       </div>
     </section>
