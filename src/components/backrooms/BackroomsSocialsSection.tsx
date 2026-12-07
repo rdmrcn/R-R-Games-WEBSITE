@@ -31,31 +31,31 @@ export function BackroomsSocialsSection({
 }: BackroomsSocialsSectionProps) {
   return (
     <section id="game-socials" className="scroll-mt-48 retro-window">
-      <div className="retro-titlebar flex items-center justify-between px-3 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em]">
+      <div className="retro-titlebar flex items-center justify-between px-3.5 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.12em]">
         <span>EXTERNAL_LINKS.HTM &mdash; OFFICIAL PROJECT CHANNELS</span>
-        <span className="flex gap-0.5" aria-hidden="true">
+        <span className="flex gap-1" aria-hidden="true">
           <span className="retro-win-btn">_</span>
           <span className="retro-win-btn">□</span>
         </span>
       </div>
 
       <div className="bg-[#f2ecda] p-4 text-[#171612] sm:p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#8e8772] pb-2.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#8e8772] pb-3">
           <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#18355c]">
+            <p className="font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#18355c]">
               [EXTERNAL TRANSMISSIONS] // BACKROOMS: LOST IN TIME
             </p>
-            <h2 className="mt-0.5 font-mono text-lg font-bold text-[#14130f] sm:text-xl">
+            <h2 className="mt-1 font-mono text-xl font-bold text-[#14130f] sm:text-2xl">
               Follow the Project
             </h2>
           </div>
-          <span className="font-mono text-[10px] text-[#544f42]">
+          <span className="font-mono text-xs font-semibold text-[#544f42]">
             1 ACTIVE CHANNEL / 2 SCHEDULED
           </span>
         </div>
 
         {/* Classic Retro Link Directory Grid */}
-        <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {socials.map((channel) => {
             const Icon = getSocialIcon(channel.id);
 
@@ -71,20 +71,20 @@ export function BackroomsSocialsSection({
                       game: "backrooms-lost-in-time",
                     })
                   }
-                  className="retro-btn-yellow flex items-center justify-between gap-3 px-3.5 py-3"
+                  className="retro-btn-yellow flex items-center justify-between gap-3 px-4 py-3.5"
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <Icon className="h-4 w-4 shrink-0" />
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Icon className="h-5 w-5 shrink-0" />
                     <div className="min-w-0 font-mono leading-tight">
-                      <p className="text-xs font-bold uppercase">
+                      <p className="text-sm font-bold uppercase">
                         {channel.label}
                       </p>
-                      <p className="mt-0.5 truncate text-[10px]">
+                      <p className="mt-0.5 truncate text-xs">
                         {channel.handle || "Official"} &middot; ACTIVE
                       </p>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0" />
                 </a>
               );
             }
@@ -95,15 +95,15 @@ export function BackroomsSocialsSection({
                 role="button"
                 aria-disabled="true"
                 title={`${channel.label} — official channel coming soon`}
-                className="retro-inset flex cursor-not-allowed select-none items-center justify-between gap-3 bg-[#e6dfd0] px-3.5 py-3 text-[#6a6558]"
+                className="retro-inset flex cursor-not-allowed select-none items-center justify-between gap-3 bg-[#e6dfd0] px-4 py-3.5 text-[#6a6558]"
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <Icon className="h-4 w-4 shrink-0 opacity-60" />
+                <div className="flex items-center gap-3 min-w-0">
+                  <Icon className="h-5 w-5 shrink-0 opacity-60" />
                   <div className="min-w-0 font-mono leading-tight">
-                    <p className="text-xs font-bold uppercase">
+                    <p className="text-sm font-bold uppercase">
                       {channel.label}
                     </p>
-                    <p className="mt-0.5 text-[10px] uppercase">
+                    <p className="mt-0.5 text-xs uppercase">
                       OFFLINE &middot; COMING SOON
                     </p>
                   </div>

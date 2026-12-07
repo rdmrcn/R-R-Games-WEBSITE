@@ -12,7 +12,7 @@ export function BackroomsTeaserSection() {
   return (
     <section id="teaser" className="scroll-mt-48 retro-window">
       {/* Classic Retro Media Player Window Chrome */}
-      <div className="retro-titlebar-dark flex items-center justify-between gap-2 px-3 py-2 font-mono text-xs font-bold uppercase tracking-[0.12em] sm:text-[13px]">
+      <div className="retro-titlebar-dark flex items-center justify-between gap-2 px-3.5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.12em] sm:text-sm">
         <span className="truncate">
           MEDIA_PLAYER.EXE &mdash; TAPE // ARCHIVAL VIDEO SLOT [MEDIA NOT FOUND]
         </span>
@@ -25,16 +25,16 @@ export function BackroomsTeaserSection() {
 
       <div className="bg-[#d6d0bc] p-3.5 text-[#151410] sm:p-5">
         {/* Heading + Description Strip */}
-        <div className="retro-inset mb-3 flex flex-col justify-between gap-2 bg-[#f3ede0] p-3.5 sm:flex-row sm:items-center">
+        <div className="retro-inset mb-3.5 flex flex-col justify-between gap-3 bg-[#f3ede0] p-4 sm:flex-row sm:items-center">
           <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#8f2d14]">
+            <p className="font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#8f2d14]">
               VIDEO ARCHIVE SLOT // STATUS: MEDIA NOT FOUND
             </p>
-            <h2 className="mt-0.5 font-mono text-xl font-bold text-[#14130f] sm:text-2xl">
+            <h2 className="mt-1 font-mono text-2xl font-bold text-[#14130f] sm:text-[1.75rem]">
               Teaser Footage Pending Upload
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#38352b]">
+          <p className="max-w-md text-[15px] leading-relaxed text-[#38352b]">
             This archival tape deck is reserved for an upcoming{" "}
             <strong>Backrooms: Lost In Time</strong> video clip. New official
             footage will be mounted here once ready.
@@ -42,7 +42,7 @@ export function BackroomsTeaserSection() {
         </div>
 
         {/* Classic LCD Deck Readout Bar */}
-        <div className="retro-inset-dark mb-2.5 flex flex-wrap items-center justify-between gap-2 bg-[#0d120e] px-3.5 py-2 font-mono text-xs uppercase tracking-[0.14em]">
+        <div className="retro-inset-dark mb-2.5 flex flex-wrap items-center justify-between gap-2 bg-[#0d120e] px-3.5 py-2.5 font-mono text-[13px] uppercase tracking-[0.12em]">
           <span className="text-[#e6c96c]">
             TAPE // ARCHIVAL CLIP SLOT &mdash; BLIT
           </span>
@@ -63,12 +63,12 @@ export function BackroomsTeaserSection() {
               MEDIA NOT FOUND
             </p>
 
-            <p className="mt-3 max-w-lg text-xs leading-relaxed text-[#9e9b89] sm:text-sm">
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#b2af9d] sm:text-base">
               REQUESTED ARCHIVAL FOOTAGE IS CURRENTLY UNAVAILABLE ON TERMINAL 07.
               A NEW VIDEO CLIP WILL BE UPLOADED TO THIS SLOT SOON.
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-[11px] uppercase tracking-[0.16em] text-[#7e8579]">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs uppercase tracking-[0.14em] text-[#8d9488]">
               <span>CHANNEL: AUX-07</span>
               <span>&middot;</span>
               <span>TIMECODE: --:-- / --:--</span>
@@ -112,7 +112,7 @@ export function BackroomsTeaserSection() {
             </button>
           </div>
 
-          <div className="retro-inset px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#3f3c31]">
+          <div className="retro-inset px-3.5 py-2 font-mono text-xs uppercase tracking-[0.1em] text-[#3f3c31]">
             VIDEO SLOT RESERVED &middot; BLIT // R&amp;R GAMES
           </div>
         </div>

@@ -12,7 +12,7 @@ export function BackroomsAboutSection({
 }: BackroomsAboutSectionProps) {
   return (
     <section id="about-game" className="scroll-mt-48 retro-window">
-      <div className="retro-titlebar flex items-center justify-between px-3 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em]">
+      <div className="retro-titlebar flex items-center justify-between px-3.5 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.12em]">
         <span>DOCUMENT 01 // OVERVIEW.HTM &mdash; ABOUT THE GAME &amp; STORY</span>
         <span className="flex gap-0.5" aria-hidden="true">
           <span className="retro-win-btn">_</span>
@@ -23,22 +23,22 @@ export function BackroomsAboutSection({
       <div className="bg-[#f2ecda] p-4 text-[#171612] sm:p-6">
         {/* Authentic M.E.G. Classified Expedition Schematic & Briefing Plate (No Duplicate Level Photo) */}
         <div className="retro-inset-dark retro-crt-scanlines overflow-hidden bg-[#0c110d] p-4 text-[#e5e0ca] sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2e382e] pb-2.5 font-mono text-xs uppercase tracking-[0.14em]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2e382e] pb-2.5 font-mono text-xs sm:text-[13px] uppercase tracking-[0.12em]">
             <span className="font-bold text-[#e6c96c]">
               EXPEDITION BRIEFING // FILE MEG-EXP-07 &mdash; THRESHOLD BREACH
             </span>
-            <span className="border border-[#a84432] bg-[#2a120d] px-2 py-0.5 text-[11px] font-bold text-[#f29988]">
+            <span className="border border-[#a84432] bg-[#2a120d] px-2.5 py-0.5 text-xs font-bold text-[#f29988]">
               [DECLASSIFIED SUMMARY]
             </span>
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
             {/* Left: Crisp Operational Directives */}
-            <div className="space-y-3 font-mono lg:col-span-7">
-              <p className="text-xs uppercase tracking-[0.16em] text-[#98c796]">
+            <div className="space-y-3.5 font-mono lg:col-span-7">
+              <p className="text-xs sm:text-[13px] uppercase tracking-[0.14em] text-[#98c796]">
                 &gt; MAJOR EXPLORER GROUP // INTERNAL RESEARCH DOSSIER
               </p>
-              <p className="font-sans text-sm leading-relaxed text-[#ece6d2] sm:text-[15px]">
+              <p className="font-sans text-[15px] leading-relaxed text-[#ece6d2] sm:text-base">
                 During a routine containment threshold experiment at{" "}
                 <strong className="text-[#f5e39d]">Laboratory Gate 07</strong>,
                 an unexpected mechanical failure sealed the return passage
@@ -48,22 +48,24 @@ export function BackroomsAboutSection({
                 route back.
               </p>
 
-              <div className="grid grid-cols-2 gap-2.5 pt-1 text-[11px] uppercase sm:grid-cols-3">
-                <div className="border border-[#2e382e] bg-[#111712] px-3 py-2">
-                  <p className="text-[#889485]">GATE STATUS</p>
-                  <p className="mt-0.5 font-bold text-[#f08b78]">
+              <div className="grid grid-cols-2 gap-2.5 pt-1 text-xs uppercase sm:grid-cols-3">
+                <div className="border border-[#2e382e] bg-[#111712] px-3 py-2.5">
+                  <p className="text-[#96a393]">GATE STATUS</p>
+                  <p className="mt-0.5 text-[13px] font-bold text-[#f08b78]">
                     SEALED / ERROR
                   </p>
                 </div>
-                <div className="border border-[#2e382e] bg-[#111712] px-3 py-2">
-                  <p className="text-[#889485]">SQUAD MODE</p>
-                  <p className="mt-0.5 font-bold text-[#f5e39d]">
+                <div className="border border-[#2e382e] bg-[#111712] px-3 py-2.5">
+                  <p className="text-[#96a393]">SQUAD MODE</p>
+                  <p className="mt-0.5 text-[13px] font-bold text-[#f5e39d]">
                     SOLO &amp; CO-OP
                   </p>
                 </div>
-                <div className="col-span-2 border border-[#2e382e] bg-[#111712] px-3 py-2 sm:col-span-1">
-                  <p className="text-[#889485]">RETURN ROUTE</p>
-                  <p className="mt-0.5 font-bold text-[#98c796]">UNCONFIRMED</p>
+                <div className="col-span-2 border border-[#2e382e] bg-[#111712] px-3 py-2.5 sm:col-span-1">
+                  <p className="text-[#96a393]">RETURN ROUTE</p>
+                  <p className="mt-0.5 text-[13px] font-bold text-[#98c796]">
+                    UNCONFIRMED
+                  </p>
                 </div>
               </div>
             </div>
@@ -71,7 +73,7 @@ export function BackroomsAboutSection({
             {/* Right: Original Retro CRT Floorplan / Threshold Schematic SVG */}
             <div className="lg:col-span-5">
               <div className="border border-[#2f3d30] bg-[#070b08] p-3">
-                <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-[#7ca37b]">
+                <div className="mb-2 flex items-center justify-between font-mono text-xs uppercase tracking-[0.12em] text-[#7ca37b]">
                   <span>FIG 01.A // GATE-07 SCHEMATIC</span>
                   <span>DIAGRAM</span>
                 </div>
@@ -236,15 +238,15 @@ export function BackroomsAboutSection({
 
         {/* Classic Old-Web Overview Heading & Dual-Column Brief */}
         <div>
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#18355c]">
+          <p className="font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#18355c]">
             [SECTION 1.1] // ABOUT THE GAME
           </p>
-          <h2 className="mt-1 font-mono text-xl font-bold tracking-[-0.02em] text-[#14130f] sm:text-2xl">
+          <h2 className="mt-1 font-mono text-2xl font-bold tracking-[-0.02em] text-[#14130f] sm:text-[1.8rem]">
             Cooperative Backrooms Survival Horror
           </h2>
 
-          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="retro-inset p-3 text-sm leading-relaxed text-[#292720]">
+          <div className="mt-3.5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div className="retro-inset p-4 text-[15px] leading-relaxed text-[#292720] sm:text-base">
               <strong className="font-semibold text-[#11110d]">
                 Backrooms: Lost In Time
               </strong>{" "}
@@ -253,7 +255,7 @@ export function BackroomsAboutSection({
               level brings unfamiliar spaces, scarce supplies, and threats that
               force careful coordination.
             </div>
-            <div className="retro-inset p-3 text-sm leading-relaxed text-[#292720]">
+            <div className="retro-inset p-4 text-[15px] leading-relaxed text-[#292720] sm:text-base">
               Built around atmospheric tension, environmental puzzles, and
               shared survival, the experience emphasizes staying calm, reading
               your surroundings, and working together to uncover a route forward.
@@ -263,39 +265,39 @@ export function BackroomsAboutSection({
 
         <hr className="retro-hr my-5" />
 
-        {/* Section 1.2: Expedition Story + Level 1 Field Photo */}
+        {/* Section 1.2: Expedition Story + Level 0 Field Photo */}
         <div id="story" className="scroll-mt-48">
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#8a5b14]">
+          <p className="font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#8a5b14]">
             [SECTION 1.2] // M.E.G. EXPEDITION BRIEFING
           </p>
-          <h3 className="mt-1 font-mono text-lg font-bold text-[#14130f] sm:text-xl">
+          <h3 className="mt-1 font-mono text-xl font-bold text-[#14130f] sm:text-2xl">
             A Research Mission Turned Fight for Survival
           </h3>
 
-          <div className="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
-            <div className="space-y-3 text-sm leading-relaxed text-[#26241d] lg:col-span-6">
-              <p className="border-l-4 border-[#18355c] bg-[#e6dfc8] px-3 py-2 font-medium text-[#12110d]">
+          <div className="mt-3.5 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+            <div className="space-y-3.5 text-[15px] leading-relaxed text-[#26241d] sm:text-base lg:col-span-6">
+              <p className="border-l-4 border-[#18355c] bg-[#e6dfc8] px-3.5 py-2.5 font-medium text-[#12110d]">
                 {BLIT_STORY.lead}
               </p>
               {BLIT_STORY.paragraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
 
-              <table className="w-full border-collapse border border-[#6e6857] font-mono text-[11px]">
+              <table className="w-full border-collapse border border-[#6e6857] font-mono text-[13px]">
                 <tbody>
                   <tr className="border-b border-[#6e6857] bg-[#e5dec6]">
-                    <th className="w-2/5 border-r border-[#6e6857] px-2.5 py-1.5 text-left uppercase text-[#4a463a]">
+                    <th className="w-2/5 border-r border-[#6e6857] px-3 py-2 text-left uppercase text-[#4a463a]">
                       Assigned Role
                     </th>
-                    <td className="px-2.5 py-1.5 font-semibold text-[#151410]">
+                    <td className="px-3 py-2 font-semibold text-[#151410]">
                       M.E.G. Research Scientist
                     </td>
                   </tr>
                   <tr className="bg-[#f5f0e1]">
-                    <th className="border-r border-[#6e6857] px-2.5 py-1.5 text-left uppercase text-[#4a463a]">
+                    <th className="border-r border-[#6e6857] px-3 py-2 text-left uppercase text-[#4a463a]">
                       Primary Objective
                     </th>
-                    <td className="px-2.5 py-1.5 font-semibold text-[#103673]">
+                    <td className="px-3 py-2 font-semibold text-[#103673]">
                       Explore, Survive &amp; Find a Way Out
                     </td>
                   </tr>
@@ -305,10 +307,10 @@ export function BackroomsAboutSection({
 
             <div className="lg:col-span-6">
               <figure className="retro-photo-card group overflow-hidden">
-                <div className="flex items-center justify-between border-b-2 border-[#1e1d17] bg-[#262822] px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-[0.1em] text-[#e6dfc7] transition-colors group-hover:bg-[#102542] group-hover:text-[#f5e39d]">
+                <div className="flex items-center justify-between border-b-2 border-[#1e1d17] bg-[#262822] px-3.5 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.1em] text-[#e6dfc7] transition-colors group-hover:bg-[#102542] group-hover:text-[#f5e39d]">
                   <span className="inline-flex items-center gap-2">
                     <span className="inline-block h-2 w-2 bg-[#d4b85e]" />
-                    <span>FIELD RECORD // LEVEL 1</span>
+                    <span>FIELD RECORD // LEVEL 0</span>
                   </span>
                   <button
                     type="button"
@@ -335,7 +337,7 @@ export function BackroomsAboutSection({
                   </div>
                 </button>
 
-                <figcaption className="px-3.5 py-2.5 font-mono text-xs leading-relaxed text-[#25231c]">
+                <figcaption className="px-4 py-3 font-mono text-[13px] leading-relaxed text-[#25231c]">
                   <strong>OBSERVATION NOTE:</strong> {BLIT_ASSETS.level1.caption}
                 </figcaption>
               </figure>

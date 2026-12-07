@@ -19,6 +19,7 @@ import { BackroomsSteamSection } from "./BackroomsSteamSection";
 import { EarlyReleaseSection } from "./EarlyReleaseSection";
 import { BackroomsSocialsSection } from "./BackroomsSocialsSection";
 import { BackroomsTeaserSection } from "./BackroomsTeaserSection";
+import { BackroomsConceptArtsSection } from "./BackroomsConceptArtsSection";
 import { ImageLightbox } from "./ImageLightbox";
 
 interface BackroomsPageClientProps {
@@ -32,13 +33,14 @@ const SIDEBAR_LINKS = [
   { id: "features", file: "SPECS.HTM", label: "Gameplay Features" },
   { id: "levels", file: "LEAKED.DB", label: "Leaked Levels (Preview)" },
   { id: "entities", file: "THREAT_01.HTM", label: "Entities & Threats" },
-  { id: "more-fun-intel", file: "FUN_INTEL/", label: "More Fun Intel (10)" },
+  { id: "more-fun-intel", file: "FUN_INTEL/", label: "More Fun Intel (9)" },
   { id: "development", file: "DEVLOG.TXT", label: "Project Status" },
   { id: "archive", file: "TERM_07.EXE", label: "M.E.G. Terminal 07" },
   { id: "steam-wishlist", file: "STEAM.HTM", label: "Steam PC Release" },
-  { id: "early-access", file: "SIGNUP.CGI", label: "Research List" },
+  { id: "early-access", file: "NOTIFY.CGI", label: "Early Access Notify" },
   { id: "game-socials", file: "LINKS.HTM", label: "Official Channels" },
   { id: "teaser", file: "TAPE_07.AVI", label: "Video Slot (Pending)" },
+  { id: "concept-arts", file: "CONCEPT_ART/", label: "Concept Arts (8)" },
 ];
 
 export function BackroomsPageClient({
@@ -99,7 +101,7 @@ export function BackroomsPageClient({
             >
               {/* Window 1: Main Directory Index */}
               <div className="retro-window">
-                <div className="retro-titlebar flex items-center justify-between px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.12em]">
+                <div className="retro-titlebar flex items-center justify-between px-3 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em]">
                   <span>DIRECTORY.IDX</span>
                   <span className="flex gap-1" aria-hidden="true">
                     <span className="retro-win-btn">_</span>
@@ -108,7 +110,7 @@ export function BackroomsPageClient({
                 </div>
                 <nav
                   aria-label="Backrooms archive directory"
-                  className="bg-[#efe9d6] p-3 font-mono text-[13px]"
+                  className="bg-[#efe9d6] p-3 font-mono text-sm"
                 >
                   <ul className="space-y-1.5">
                     {SIDEBAR_LINKS.map((item) => {
@@ -137,11 +139,11 @@ export function BackroomsPageClient({
 
               {/* Window 2: CRT Terminal Status Readout */}
               <div className="retro-window">
-                <div className="retro-titlebar-dark flex items-center justify-between px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.12em]">
+                <div className="retro-titlebar-dark flex items-center justify-between px-3 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em]">
                   <span>SYSTEM_INFO.TXT</span>
                   <span className="retro-blink text-[#d9c378]">●</span>
                 </div>
-                <div className="retro-inset-dark retro-crt-scanlines m-2 p-3 font-mono text-xs leading-relaxed text-[#d9d5bc]">
+                <div className="retro-inset-dark retro-crt-scanlines m-2 p-3.5 font-mono text-[13px] leading-relaxed text-[#d9d5bc]">
                   <p className="font-bold text-[#e6c96c]">M.E.G. ARCHIVE NODE #07</p>
                   <p className="mt-1.5 text-[#a9c89f]">STATUS: ONLINE</p>
                   <p>TITLE: BLIT (PC)</p>
@@ -156,22 +158,22 @@ export function BackroomsPageClient({
 
               {/* Window 3: Sector Quick-Jump Files */}
               <div className="retro-window hidden lg:block">
-                <div className="retro-titlebar-amber flex items-center justify-between px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.12em]">
+                <div className="retro-titlebar-amber flex items-center justify-between px-3 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em]">
                   <span>LEAKED_SECTORS.DAT</span>
                   <span className="retro-win-btn" aria-hidden="true">
                     ≡
                   </span>
                 </div>
-                <div className="bg-[#efe9d6] p-3 font-mono text-xs">
+                <div className="bg-[#efe9d6] p-3 font-mono text-[13px]">
                   <ul className="divide-y divide-[#c6bea6]">
                     {LEVEL_ARCHIVE.map((lvl) => (
-                      <li key={lvl.id} className="py-1.5">
+                      <li key={lvl.id} className="py-2">
                         <a
                           href={`#sector-${lvl.id}`}
                           className="flex items-center justify-between gap-2 text-[#103673] underline underline-offset-2 hover:text-[#7c2511]"
                         >
-                          <span className="truncate">{lvl.name}</span>
-                          <span className="shrink-0 text-[11px] text-[#5c5749] no-underline">
+                          <span className="truncate font-medium">{lvl.name}</span>
+                          <span className="shrink-0 text-xs text-[#5c5749] no-underline">
                             [{lvl.recordCode.replace("REC // ", "")}]
                           </span>
                         </a>
@@ -183,18 +185,18 @@ export function BackroomsPageClient({
 
               {/* Window 4: Quick Action Buttons */}
               <div className="retro-window p-3">
-                <div className="flex flex-col gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.1em]">
+                <div className="flex flex-col gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.08em]">
                   <a
                     href="#early-access"
                     className="retro-btn-primary block px-3.5 py-2.5 text-center"
                   >
-                    &gt; Join Research List
+                    &gt; Early Access Notify
                   </a>
                   <a
-                    href="#teaser"
+                    href="#concept-arts"
                     className="retro-btn-yellow block px-3.5 py-2.5 text-center"
                   >
-                    &gt; Video Archive Slot
+                    &gt; Concept Arts (8)
                   </a>
                   <Link
                     href="/"
@@ -206,7 +208,7 @@ export function BackroomsPageClient({
               </div>
 
               {/* Classic 88x31 Late-90s Web Micro-Badges */}
-              <div className="retro-inset hidden p-2.5 text-center font-mono text-[10px] uppercase tracking-[0.1em] lg:block">
+              <div className="retro-inset hidden p-2.5 text-center font-mono text-xs uppercase tracking-[0.08em] lg:block">
                 <div className="grid grid-cols-2 gap-2">
                   <div className="border border-[#1f2937] bg-[#102542] px-1.5 py-1.5 font-bold text-[#f3e3a2]">
                     M.E.G. ARCHIVE
@@ -239,7 +241,7 @@ export function BackroomsPageClient({
                 }
               />
               <BackroomsDevelopmentSection />
-              <BackroomsArchiveSection onSelectAsset={handleSelectAsset} />
+              <BackroomsArchiveSection />
               <BackroomsSteamSection steamStoreUrl={steamStoreUrl} />
               <EarlyReleaseSection
                 isDatabaseConfigured={isDatabaseConfigured}
@@ -247,11 +249,19 @@ export function BackroomsPageClient({
               />
               <BackroomsSocialsSection socials={socials} />
               <BackroomsTeaserSection />
+              <BackroomsConceptArtsSection
+                onSelectAsset={handleSelectAsset}
+                selectedAssetId={
+                  lightboxIndex !== null
+                    ? GALLERY_ASSETS[lightboxIndex]?.id ?? null
+                    : null
+                }
+              />
             </div>
           </div>
 
           {/* Classic Bottom Browser Status Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#f4f0e1] bg-[#cec7b1] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#2c2921]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#f4f0e1] bg-[#cec7b1] px-3.5 py-2.5 font-mono text-xs uppercase tracking-[0.1em] text-[#2c2921]">
             <div className="flex flex-wrap items-center gap-2">
               <span className="retro-inset px-2 py-0.5 text-[#151410]">
                 EOF // INDEX.HTM

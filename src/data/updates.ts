@@ -36,7 +36,7 @@ export const STUDIO_NEWS_POSTS: StudioNewsPost[] = [
     body: [
       "We are actively developing Backrooms: Lost In Time for PC on Steam—a cooperative multiplayer and single-player survival horror experience where you and your friends step into the Backrooms as stranded M.E.G. research scientists.",
       "Our current focus is polishing core level atmosphere, cooperative survival mechanics, environmental puzzles, and entity encounters across multiple distinct Backrooms sectors ahead of our Early Access window.",
-      "Players who want to be notified the moment our official Steam page and Early Access launch open can join the M.E.G. Research List on the dedicated Backrooms: Lost In Time page.",
+      "Players who want to be notified the moment our official Steam page and Early Access launch open can register for Early Access Notify on the dedicated Backrooms: Lost In Time page.",
     ],
     highlights: [
       "Approximate Release: Feb – March for Early Access",

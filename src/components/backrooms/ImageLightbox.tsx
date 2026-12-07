@@ -60,9 +60,9 @@ export function ImageLightbox({
         className="retro-window relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="retro-titlebar flex items-center justify-between gap-2 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="border border-[#f3de8a]/50 bg-[#1a2c47] px-1.5 py-0.5 text-[9px] text-[#f3de8a]">
+        <div className="retro-titlebar flex items-center justify-between gap-2 px-3.5 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.1em]">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="border border-[#f3de8a]/50 bg-[#1a2c47] px-2 py-0.5 text-xs text-[#f3de8a]">
               {asset.category}
             </span>
             <p className="truncate">
@@ -70,9 +70,9 @@ export function ImageLightbox({
               {asset.height})
             </p>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             {hasMultiple && (
-              <span className="text-[10px] text-[#d6e4f7]">
+              <span className="text-xs text-[#d6e4f7]">
                 [{activeIndex + 1}/{assets.length}]
               </span>
             )}
@@ -80,9 +80,9 @@ export function ImageLightbox({
               type="button"
               onClick={onClose}
               aria-label="Close image viewer"
-              className="retro-btn inline-flex h-6 w-6 items-center justify-center p-0"
+              className="retro-btn inline-flex h-7 w-7 items-center justify-center p-0"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -123,12 +123,15 @@ export function ImageLightbox({
           )}
         </div>
 
-        <div className="flex flex-col justify-between gap-2 border-t border-[#6e6857] bg-[#e6dfc9] px-3.5 py-2.5 text-[#171612] sm:flex-row sm:items-center">
-          <p className="text-xs leading-relaxed text-[#25231c]">
+        <div className="flex flex-col justify-between gap-2 border-t border-[#6e6857] bg-[#e6dfc9] px-4 py-3 text-[#171612] sm:flex-row sm:items-center">
+          <p className="text-sm leading-relaxed text-[#25231c]">
             {asset.caption}
           </p>
-          <span className="shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#544f42]">
-            IN-GAME CAPTURE &middot; ESC TO CLOSE
+          <span className="shrink-0 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#544f42]">
+            {asset.category === "Concept Art"
+              ? "OFFICIAL CONCEPT ART"
+              : "IN-GAME CAPTURE"}{" "}
+            &middot; ESC TO CLOSE
           </span>
         </div>
       </div>

@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Backrooms: Lost In Time — Official Game Website",
   description:
-    "Play as a scientist with the M.E.G. research team trapped inside the Backrooms. Explore Level 1, Level Sewers, Misery Hotel, Level Heaven, and Level The End, survive unknown entities, and join the M.E.G. Research List.",
+    "Play as a scientist with the M.E.G. research team trapped inside the Backrooms. Explore Level 0, Level 34, Misery Hotel, Level 370, and Level The End, survive unknown entities, and register for Early Access Notify.",
   alternates: {
     canonical: "/games/backrooms-lost-in-time",
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "Backrooms: Lost In Time | R&R Games",
     description:
-      "Stay quiet. Stay together. Stay lost in time. Explore distinct Backrooms levels with your M.E.G. research team and join the early-release research list.",
+      "Stay quiet. Stay together. Stay lost in time. Explore distinct Backrooms levels with your M.E.G. research team and register for an Early Access chance.",
     url: "/games/backrooms-lost-in-time",
     images: [
       {
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Backrooms: Lost In Time | R&R Games",
     description:
-      "Cooperative Backrooms survival horror by R&R Games. Upcoming Steam release — join the M.E.G. Research List.",
+      "Cooperative Backrooms survival horror by R&R Games. Upcoming Steam release — register for Early Access Notify.",
     images: ["/branding/blit/blit-logo-dimensional.png"],
   },
 };

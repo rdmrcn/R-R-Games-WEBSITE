@@ -112,7 +112,7 @@ export async function POST(request: NextRequest) {
       {
         status: "unsubscribed",
         message:
-          "If that record was present on our research list, it has been unsubscribed from future early-release notifications.",
+          "If that record was present on our Early Access Notify list, it has been unsubscribed from future early-release notifications.",
       },
       { status: 200 }
     );

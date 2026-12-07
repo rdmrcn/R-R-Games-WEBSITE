@@ -15,12 +15,12 @@ export function BackroomsHero() {
       {/* Main Dark CRT Masthead Frame */}
       <div className="retro-inset-dark retro-crt-scanlines mt-2 p-4 sm:p-6">
         {/* Top Attribution Line */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#343228] pb-3 font-mono text-[10px] uppercase tracking-[0.16em]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#343228] pb-3 font-mono text-xs uppercase tracking-[0.14em]">
           <div className="inline-flex items-center gap-2.5">
             <RRGamesLogo variant="compact" />
-            <span className="text-[#9e9881]">// PRESENTS</span>
+            <span className="text-[#b5af96]">// PRESENTS</span>
           </div>
-          <span className="border border-[#695a2c] bg-[#211d11] px-2 py-0.5 text-[#e6c96c]">
+          <span className="border border-[#695a2c] bg-[#211d11] px-2.5 py-1 text-[#e6c96c]">
             CLASSIFICATION: PUBLIC ARCHIVE &middot; TERMINAL 07
           </span>
         </div>
@@ -44,11 +44,11 @@ export function BackroomsHero() {
           </div>
 
           <div className="lg:col-span-5 space-y-5 font-mono">
-            <div className="border border-[#5c4f28] bg-[#19170f] px-3.5 py-2.5 text-xs uppercase tracking-[0.14em] text-[#ecd278] sm:text-[13px]">
+            <div className="border border-[#5c4f28] bg-[#19170f] px-3.5 py-2.5 text-[13px] uppercase tracking-[0.12em] text-[#ecd278] sm:text-sm">
               &raquo; {BLIT_STORY.tagline}
             </div>
 
-            <p className="font-sans text-[15px] leading-relaxed text-[#e5e0cb] sm:text-base">
+            <p className="font-sans text-base leading-relaxed text-[#ece7d5] sm:text-[17px]">
               Step into the Backrooms as an M.E.G. research scientist stranded
               far from safety. Explore unfamiliar levels, investigate anomalies,
               manage scarce supplies, and cooperate with friends to survive
@@ -59,48 +59,48 @@ export function BackroomsHero() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#early-access"
-                className="retro-btn-yellow px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] sm:text-[13px]"
+                className="retro-btn-yellow px-5 py-2.5 text-[13px] font-bold uppercase tracking-[0.1em] sm:text-sm"
               >
-                [ JOIN RESEARCH LIST ]
+                [ EARLY ACCESS NOTIFY ]
               </a>
               <a
-                href="#teaser"
-                className="retro-btn-primary px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] sm:text-[13px]"
+                href="#concept-arts"
+                className="retro-btn-primary px-5 py-2.5 text-[13px] font-bold uppercase tracking-[0.1em] sm:text-sm"
               >
-                [ &#9654; TAPE-07 VIDEO ]
+                [ CONCEPT ARTS ]
               </a>
               <a
                 href="#steam-wishlist"
-                className="retro-btn px-4 py-2.5 text-xs font-bold uppercase tracking-[0.12em] sm:text-[13px]"
+                className="retro-btn px-4 py-2.5 text-[13px] font-bold uppercase tracking-[0.1em] sm:text-sm"
               >
                 [ STEAM INFO ]
               </a>
             </div>
 
             {/* Classic 2x2 HTML Metadata Table */}
-            <table className="w-full border-collapse border border-[#3d3a2f] text-xs uppercase tracking-[0.1em]">
+            <table className="w-full border-collapse border border-[#3d3a2f] text-[13px] uppercase tracking-[0.08em]">
               <tbody>
                 <tr className="border-b border-[#3d3a2f]">
-                  <th className="w-1/2 border-r border-[#3d3a2f] bg-[#151814] px-3 py-2 text-left font-normal text-[#9e9881]">
+                  <th className="w-1/2 border-r border-[#3d3a2f] bg-[#151814] px-3 py-2.5 text-left font-normal text-[#b5af96]">
                     DEVELOPER / PUBLISHER
                   </th>
-                  <td className="bg-[#0e110e] px-3 py-2 font-semibold text-[#f3eee0]">
+                  <td className="bg-[#0e110e] px-3 py-2.5 font-semibold text-[#f3eee0]">
                     R&amp;R GAMES
                   </td>
                 </tr>
                 <tr className="border-b border-[#3d3a2f]">
-                  <th className="border-r border-[#3d3a2f] bg-[#151814] px-3 py-2 text-left font-normal text-[#9e9881]">
+                  <th className="border-r border-[#3d3a2f] bg-[#151814] px-3 py-2.5 text-left font-normal text-[#b5af96]">
                     PLAY MODE
                   </th>
-                  <td className="bg-[#0e110e] px-3 py-2 font-semibold text-[#f3eee0]">
+                  <td className="bg-[#0e110e] px-3 py-2.5 font-semibold text-[#f3eee0]">
                     SOLO &amp; CO-OP
                   </td>
                 </tr>
                 <tr>
-                  <th className="border-r border-[#3d3a2f] bg-[#151814] px-3 py-2 text-left font-normal text-[#9e9881]">
+                  <th className="border-r border-[#3d3a2f] bg-[#151814] px-3 py-2.5 text-left font-normal text-[#b5af96]">
                     PLATFORM / STATUS
                   </th>
-                  <td className="bg-[#0e110e] px-3 py-2 font-semibold text-[#e6c96c]">
+                  <td className="bg-[#0e110e] px-3 py-2.5 font-semibold text-[#e6c96c]">
                     STEAM (PC) &middot; UPCOMING
                   </td>
                 </tr>
@@ -110,7 +110,7 @@ export function BackroomsHero() {
         </div>
 
         {/* Classic Old-Web Scrolling Notice Strip */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border border-[#3a382c] bg-[#141712] px-3.5 py-2 font-mono text-xs uppercase tracking-[0.1em] text-[#c7c1aa]">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border border-[#3a382c] bg-[#141712] px-3.5 py-2.5 font-mono text-[13px] uppercase tracking-[0.08em] text-[#d4ceba]">
           <span>
             <strong className="text-[#e6c96c]">NOTICE:</strong> SELECTED LEAKED
             LEVEL CAPTURES DECLASSIFIED &mdash; MORE UNANNOUNCED SECTORS REMAIN

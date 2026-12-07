@@ -156,7 +156,7 @@ export async function POST(request: NextRequest) {
           {
             status: "reactivated",
             message:
-              "Welcome back. Your email has been re-added to the Backrooms: Lost In Time research list.",
+              "Welcome back. Your email has been re-added to the Backrooms: Lost In Time Early Access Notify list.",
           },
           { status: 200 }
         );
@@ -166,7 +166,7 @@ export async function POST(request: NextRequest) {
         {
           code: "DUPLICATE_EMAIL",
           error:
-            "This email address is already registered on the Backrooms: Lost In Time research list.",
+            "This email address is already registered on the Backrooms: Lost In Time Early Access Notify list.",
         },
         { status: 409 }
       );
@@ -190,7 +190,7 @@ export async function POST(request: NextRequest) {
           {
             code: "DUPLICATE_EMAIL",
             error:
-              "This email address is already registered on the Backrooms: Lost In Time research list.",
+              "This email address is already registered on the Backrooms: Lost In Time Early Access Notify list.",
           },
           { status: 409 }
         );
@@ -210,7 +210,7 @@ export async function POST(request: NextRequest) {
       {
         status: "registered",
         message:
-          "You're on the M.E.G. Research List. You'll receive early-release notifications, major announcements, and a chance for early access.",
+          "You're registered for Early Access Notify. You'll receive early-release notifications, major announcements, and a chance for early access.",
       },
       { status: 201 }
     );

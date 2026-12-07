@@ -131,7 +131,7 @@ export function FeaturedGameSection() {
                 Approximate Early Access
               </p>
               <p className="mt-1 text-sm font-semibold text-white">
-                Feb &ndash; March &middot; Research List Open
+                Feb &ndash; March &middot; Early Access Notify Open
               </p>
             </div>
           </div>

@@ -40,7 +40,7 @@ export default function PrivacyPolicyPage() {
             <strong className="font-medium text-corp-ink">
               Backrooms: Lost In Time
             </strong>{" "}
-            M.E.G. Research List, we store only the email address you submit,
+            Early Access Notify list, we store only the email address you submit,
             the registration timestamp, your explicit consent record, and a
             hashed rate-limiting identifier used to block spam.
           </p>

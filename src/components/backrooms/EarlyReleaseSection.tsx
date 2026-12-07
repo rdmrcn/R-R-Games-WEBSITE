@@ -57,7 +57,7 @@ export function EarlyReleaseSection({
     if (!consent) {
       setStatus("error");
       setFeedback(
-        "Please check the consent box to join the early-release notification list."
+        "Please check the consent box to register for Early Access Notify."
       );
       return;
     }
@@ -92,7 +92,7 @@ export function EarlyReleaseSection({
       setStatus("success");
       setFeedback(
         data.message ||
-          "You're on the research list for Backrooms: Lost In Time."
+          "You're registered for Backrooms: Lost In Time Early Access Notify and an early-access chance."
       );
       setEmail("");
       setConsent(false);
@@ -107,38 +107,40 @@ export function EarlyReleaseSection({
 
   return (
     <section id="early-access" className="scroll-mt-48 retro-window">
-      <div className="retro-titlebar flex items-center justify-between gap-2 px-3 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em]">
-        <span>FORM MEG-07-R // SIGNUP.CGI &mdash; RESEARCH LIST ENROLLMENT</span>
+      <div className="retro-titlebar flex items-center justify-between gap-2 px-3.5 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.12em]">
+        <span>
+          FORM MEG-07-R // EARLY_ACCESS_NOTIFY.CGI &mdash; EARLY ACCESS REGISTRY
+        </span>
         <span className="hidden text-[#f3de8a] sm:inline">
           BACKROOMS: LOST IN TIME
         </span>
       </div>
 
       <div className="bg-[#f2ecda] p-4 text-[#171612] sm:p-6">
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Left Dispatch Notice Column */}
-          <div className="flex flex-col justify-between gap-4 lg:col-span-5">
+          <div className="flex flex-col justify-between gap-5 lg:col-span-5">
             <div>
-              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#18355c]">
-                [DISPATCH REGISTRATION] // EARLY RELEASE
+              <p className="font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#18355c]">
+                [EARLY ACCESS NOTIFY] // REGISTRY OPEN
               </p>
-              <h2 className="mt-1 font-mono text-xl font-bold leading-snug text-[#14130f] sm:text-2xl">
-                JOIN THE M.E.G. RESEARCH LIST
+              <h2 className="mt-1.5 font-mono text-2xl font-bold leading-snug text-[#14130f] sm:text-[1.8rem]">
+                REGISTER FOR EARLY ACCESS CHANCE
               </h2>
-              <p className="mt-2.5 text-xs leading-relaxed text-[#2b2922] sm:text-[13px]">
-                Register your email to receive{" "}
+              <p className="mt-3 text-[15px] leading-relaxed text-[#2b2922] sm:text-base">
+                Register your email for{" "}
                 <strong className="font-semibold text-[#11110d]">
                   Backrooms: Lost In Time
                 </strong>{" "}
-                early-release notifications, development updates and a chance to
-                gain early access.
+                Early Access Notify&mdash;receive release notifications,
+                development updates, and a chance to gain early access.
               </p>
 
-              <div className="mt-3.5 border border-[#8a5b14] bg-[#fbf5df] p-3 text-xs leading-relaxed text-[#3a3425]">
-                <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#8a5b14]">
-                  ELIGIBILITY NOTICE:
+              <div className="mt-4 border-2 border-[#8a5b14] bg-[#fbf5df] p-3.5 text-sm leading-relaxed text-[#3a3425] sm:text-[15px]">
+                <p className="font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#8a5b14]">
+                  EARLY ACCESS NOTIFY &middot; ELIGIBILITY NOTICE:
                 </p>
-                <p className="mt-1">
+                <p className="mt-1.5">
                   Signing up provides a{" "}
                   <strong className="text-[#14130f]">
                     chance to receive an early-access opportunity
@@ -149,14 +151,14 @@ export function EarlyReleaseSection({
               </div>
             </div>
 
-            <p className="border-t border-[#8e8772] pt-2.5 font-mono text-[10px] leading-relaxed text-[#544f42]">
-              TRANSMISSION LOG: Stay informed about development progress,
-              release announcements and potential early-access opportunities.
+            <p className="border-t border-[#8e8772] pt-3 font-mono text-xs leading-relaxed text-[#4f4a3d]">
+              EARLY ACCESS NOTIFY LOG: Stay informed about development progress,
+              Steam release alerts, and potential early-access invitations.
             </p>
           </div>
 
-          {/* Right Retro Enrollment Form Desk */}
-          <div className="retro-inset bg-[#e9e2ce] p-3.5 sm:p-4 lg:col-span-7">
+          {/* Right Retro Registration Form Desk */}
+          <div className="retro-inset bg-[#e9e2ce] p-4 sm:p-5 lg:col-span-7">
             {/* Side-by-Side Official Steam Logo & Email Icon Strip */}
             <div className="mb-4 grid grid-cols-1 border border-[#6e6857] bg-[#f7f3e5] sm:grid-cols-2">
               {resolvedSteamUrl ? (
@@ -169,52 +171,52 @@ export function EarlyReleaseSection({
                       source: "early_access_strip",
                     })
                   }
-                  className="group flex items-center justify-between gap-2.5 border-b border-[#6e6857] px-3 py-2.5 transition-colors hover:bg-[#18355c] hover:text-[#f7f4e8] sm:border-b-0 sm:border-r"
+                  className="group flex items-center justify-between gap-3 border-b border-[#6e6857] px-3.5 py-3 transition-colors hover:bg-[#18355c] hover:text-[#f7f4e8] sm:border-b-0 sm:border-r"
                 >
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="retro-btn flex h-8 w-8 shrink-0 items-center justify-center">
-                      <SteamLogo className="h-4 w-4 text-[#14130f]" />
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="retro-btn flex h-9 w-9 shrink-0 items-center justify-center">
+                      <SteamLogo className="h-5 w-5 text-[#14130f]" />
                     </span>
                     <div className="min-w-0 leading-tight font-mono">
-                      <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#18355c] group-hover:text-[#f3de8a]">
+                      <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#18355c] group-hover:text-[#f3de8a]">
                         Steam Release
                       </p>
-                      <p className="mt-0.5 truncate text-[11px] font-bold">
+                      <p className="mt-0.5 truncate text-[13px] font-bold">
                         Wishlist on Steam
                       </p>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0" />
                 </a>
               ) : (
                 <div
-                  className="flex items-center gap-2.5 border-b border-[#6e6857] px-3 py-2.5 sm:border-b-0 sm:border-r"
+                  className="flex items-center gap-3 border-b border-[#6e6857] px-3.5 py-3 sm:border-b-0 sm:border-r"
                   aria-label="Planned for Steam — will be released soon"
                 >
-                  <span className="retro-inset flex h-8 w-8 shrink-0 items-center justify-center bg-white text-[#14130f]">
-                    <SteamLogo className="h-4 w-4" />
+                  <span className="retro-inset flex h-9 w-9 shrink-0 items-center justify-center bg-white text-[#14130f]">
+                    <SteamLogo className="h-5 w-5" />
                   </span>
                   <div className="min-w-0 leading-tight font-mono">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#18355c]">
+                    <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#18355c]">
                       Upcoming Steam Release
                     </p>
-                    <p className="mt-0.5 truncate text-[11px] text-[#3f3b31]">
+                    <p className="mt-0.5 truncate text-[13px] text-[#3f3b31]">
                       Will Be Released Soon
                     </p>
                   </div>
                 </div>
               )}
 
-              <div className="flex items-center gap-2.5 px-3 py-2.5">
-                <span className="retro-inset flex h-8 w-8 shrink-0 items-center justify-center bg-white text-[#14130f]">
-                  <Mail className="h-4 w-4 stroke-[1.8]" aria-hidden="true" />
+              <div className="flex items-center gap-3 px-3.5 py-3">
+                <span className="retro-inset flex h-9 w-9 shrink-0 items-center justify-center bg-white text-[#14130f]">
+                  <Mail className="h-5 w-5 stroke-[1.8]" aria-hidden="true" />
                 </span>
                 <div className="min-w-0 leading-tight font-mono">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#8a5b14]">
-                    Email Dispatch
+                  <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#8a5b14]">
+                    Early Access Notify
                   </p>
-                  <p className="mt-0.5 truncate text-[11px] font-semibold text-[#14130f]">
-                    Early Release &amp; Updates
+                  <p className="mt-0.5 truncate text-[13px] font-semibold text-[#14130f]">
+                    Early Access &amp; Updates
                   </p>
                 </div>
               </div>
@@ -223,15 +225,15 @@ export function EarlyReleaseSection({
             {!isDatabaseConfigured && (
               <div
                 role="status"
-                className="mb-4 flex items-start gap-2.5 border border-[#8a5b14] bg-[#fbf5df] p-3 text-xs leading-relaxed text-[#262218]"
+                className="mb-4 flex items-start gap-2.5 border border-[#8a5b14] bg-[#fbf5df] p-3.5 text-sm leading-relaxed text-[#262218]"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#8a5b14]" />
                 <div>
-                  <p className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#8a5b14]">
+                  <p className="font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.1em] text-[#8a5b14]">
                     Registration Opening Soon
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#453e2d]">
-                    The early-release mailing database is currently being
+                  <p className="mt-1 text-[13px] text-[#453e2d] sm:text-sm">
+                    The early-access notification database is currently being
                     connected. Submissions are not being stored yet&mdash;please
                     check back shortly once live registration opens.
                   </p>
@@ -239,7 +241,7 @@ export function EarlyReleaseSection({
               </div>
             )}
 
-            <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="waitlist-company">Company</label>
                 <input
@@ -256,14 +258,14 @@ export function EarlyReleaseSection({
               <div>
                 <label
                   htmlFor="waitlist-email"
-                  className="block font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#14130f]"
+                  className="block font-mono text-[13px] font-bold uppercase tracking-[0.12em] text-[#14130f]"
                 >
                   EMAIL ADDRESS:
                 </label>
                 <div className="relative mt-1.5">
                   <Mail
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5c5749]"
+                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5c5749]"
                   />
                   <input
                     id="waitlist-email"
@@ -276,7 +278,7 @@ export function EarlyReleaseSection({
                     onFocus={handleEmailFocus}
                     onChange={(e) => setEmail(e.target.value)}
                     disabled={status === "loading"}
-                    className="retro-inset w-full bg-white py-2.5 pl-9 pr-3 font-mono text-xs text-[#14130f] placeholder:text-[#787260] focus:outline-2 focus:outline-[#18355c] disabled:opacity-60"
+                    className="retro-inset w-full bg-white py-3 pl-10 pr-3.5 font-mono text-sm text-[#14130f] placeholder:text-[#787260] focus:outline-2 focus:outline-[#18355c] disabled:opacity-60"
                   />
                 </div>
               </div>
@@ -289,18 +291,18 @@ export function EarlyReleaseSection({
                   checked={consent}
                   onChange={(e) => setConsent(e.target.checked)}
                   disabled={status === "loading"}
-                  className="mt-0.5 h-4 w-4 accent-[#18355c]"
+                  className="mt-1 h-4 w-4 accent-[#18355c]"
                 />
                 <label
                   htmlFor="waitlist-consent"
-                  className="text-xs leading-relaxed text-[#2d2b24]"
+                  className="text-sm leading-relaxed text-[#2d2b24]"
                 >
                   I consent to R&amp;R Games storing my email address to send{" "}
                   <strong className="font-semibold text-[#14130f]">
                     Backrooms: Lost In Time
                   </strong>{" "}
-                  early-release notifications, development updates, and
-                  potential early-access invitations in accordance with the{" "}
+                  early-access notifications, development updates, and potential
+                  early-access invitations in accordance with the{" "}
                   <Link href="/privacy" className="retro-link font-semibold">
                     Privacy Policy
                   </Link>
@@ -311,7 +313,7 @@ export function EarlyReleaseSection({
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="retro-btn-primary inline-flex w-full items-center justify-center gap-2 px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] disabled:cursor-not-allowed disabled:opacity-65"
+                className="retro-btn-primary inline-flex w-full items-center justify-center gap-2 px-5 py-3.5 font-mono text-sm font-bold uppercase tracking-[0.12em] disabled:cursor-not-allowed disabled:opacity-65"
               >
                 {status === "loading" ? (
                   <>
@@ -319,14 +321,14 @@ export function EarlyReleaseSection({
                     <span>RECORDING ENTRY...</span>
                   </>
                 ) : (
-                  <span>[ JOIN THE RESEARCH LIST ]</span>
+                  <span>[ REGISTER FOR EARLY ACCESS CHANCE ]</span>
                 )}
               </button>
 
               {status === "success" && feedback && (
                 <div
                   role="status"
-                  className="flex items-start gap-2 border border-[#18355c] bg-[#e1ebf8] p-2.5 font-mono text-[11px] leading-relaxed text-[#102542]"
+                  className="flex items-start gap-2 border border-[#18355c] bg-[#e1ebf8] p-3 font-mono text-[13px] leading-relaxed text-[#102542]"
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#18355c]" />
                   <span>{feedback}</span>
@@ -336,23 +338,23 @@ export function EarlyReleaseSection({
               {status === "error" && feedback && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 border border-[#8f2d14] bg-[#fbe5df] p-2.5 font-mono text-[11px] leading-relaxed text-[#6e1f0c]"
+                  className="flex items-start gap-2 border border-[#8f2d14] bg-[#fbe5df] p-3 font-mono text-[13px] leading-relaxed text-[#6e1f0c]"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#8f2d14]" />
                   <span>{feedback}</span>
                 </div>
               )}
 
-              <div className="space-y-1.5 border-t border-[#8e8772] pt-3">
-                <p className="text-[11px] leading-relaxed text-[#4f4b3e]">
+              <div className="space-y-2 border-t border-[#8e8772] pt-3">
+                <p className="text-[13px] leading-relaxed text-[#4f4b3e]">
                   Privacy &amp; consent notice: Your email is stored privately
                   for Backrooms: Lost In Time updates and release alerts only,
                   never sold or shared with third parties, and you can opt out
                   at any time.
                 </p>
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#4f4b3e]">
-                  <span>STEAM PC RELEASE &middot; M.E.G. DISPATCH</span>
-                  <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#4f4b3e]">
+                  <span>STEAM PC RELEASE &middot; EARLY ACCESS NOTIFY</span>
+                  <div className="flex items-center gap-3.5">
                     <Link href="/privacy" className="retro-link">
                       Privacy Policy
                     </Link>

@@ -4,7 +4,7 @@ export interface GameAsset {
   width: number;
   height: number;
   title: string;
-  category: "Levels" | "Co-op" | "M.E.G. Terminal" | "Entities";
+  category: "Levels" | "Co-op" | "Entities" | "Concept Art";
   caption: string;
   alt: string;
   objectPosition?: string;
@@ -12,27 +12,27 @@ export interface GameAsset {
 
 export const BLIT_ASSETS = {
   level1: {
-    id: "level-1",
+    id: "level-0",
     src: "/images/blit/level-1.png",
     width: 1630,
     height: 981,
-    title: "Level 1",
+    title: "Level 0",
     category: "Levels" as const,
     caption:
       "Mono-yellow corridors, fluorescent ceiling grids, and repeating pillars stretching into stillness.",
-    alt: "Backrooms: Lost In Time in-game screenshot of Level 1 featuring yellowed wallpapered walls, ceiling fluorescent panels, and damp carpet.",
+    alt: "Backrooms: Lost In Time in-game screenshot of Level 0 featuring yellowed wallpapered walls, ceiling fluorescent panels, and damp carpet.",
     objectPosition: "center center",
   },
   levelSewers: {
-    id: "level-sewers",
+    id: "level-34",
     src: "/images/blit/level-sewers.png",
     width: 1389,
     height: 765,
-    title: "Level Sewers",
+    title: "Level 34",
     category: "Levels" as const,
     caption:
       "First-person traversal through flooded brick drainage tunnels lit only by a handheld flashlight and distant sconces.",
-    alt: "Backrooms: Lost In Time first-person gameplay screenshot in Level Sewers showing a researcher's gloved hand holding a yellow flashlight in a dark brick tunnel.",
+    alt: "Backrooms: Lost In Time first-person gameplay screenshot in Level 34 showing a researcher's gloved hand holding a yellow flashlight in a dark brick tunnel.",
     objectPosition: "center 42%",
   },
   miseryHotel: {
@@ -48,15 +48,15 @@ export const BLIT_ASSETS = {
     objectPosition: "center 40%",
   },
   levelHeaven: {
-    id: "level-heaven",
+    id: "level-370",
     src: "/images/blit/level-heaven.png",
     width: 947,
     height: 541,
-    title: "Level Heaven",
+    title: "Level 370",
     category: "Levels" as const,
     caption:
       "Endless stone arches overlooking bright turquoise water channels, recorded through handheld tape optics.",
-    alt: "Backrooms: Lost In Time screenshot of Level Heaven showing stone aqueduct arches over a long turquoise tiled pool under a bright blue sky with a VHS REC overlay.",
+    alt: "Backrooms: Lost In Time screenshot of Level 370 showing stone aqueduct arches over a long turquoise tiled pool under a bright blue sky with a VHS REC overlay.",
     objectPosition: "center center",
   },
   levelTheEnd: {
@@ -82,18 +82,6 @@ export const BLIT_ASSETS = {
       "Surviving alongside fellow researchers brings tense cooperation—and chaotic moments when things go wrong.",
     alt: "Backrooms: Lost In Time co-op screenshot featuring an M.E.G. researcher in a yellow hazmat suit standing with a flashlight in a decorated party room beside a fallen teammate's scattered hazmat gear.",
     objectPosition: "center 35%",
-  },
-  megTerminal: {
-    id: "meg-terminal-07",
-    src: "/images/blit/meg-terminal-07.png",
-    width: 1002,
-    height: 870,
-    title: "M.E.G. Archives — Terminal 07",
-    category: "M.E.G. Terminal" as const,
-    caption:
-      "Recovered M.E.G. archival display: 'Stay quiet. Stay together. Stay lost in time.'",
-    alt: "In-game M.E.G. Archives Terminal 07 retro CRT monitor displaying blue-screen text reading Somewhere past the last door, there might be a way home. Stay quiet. Stay together. Stay lost in time.",
-    objectPosition: "center center",
   },
   megTerminal24: {
     id: "meg-terminal-24",
@@ -195,7 +183,114 @@ export const BLIT_ASSETS = {
     alt: "Backrooms: Lost In Time first-person co-op gameplay screenshot showing two yellow hazmat teammates exploring a pitch-dark underground parking structure.",
     objectPosition: "center 35%",
   },
+  conceptKeyArt: {
+    id: "concept-01-key-art",
+    src: "/images/blit/concept/concept-01-key-art.jpg",
+    width: 1376,
+    height: 768,
+    title: "Key Art — Lost In Time Threshold",
+    category: "Concept Art" as const,
+    caption:
+      "Official key art illustration pairing an M.E.G. hazmat researcher with the Backrooms: Lost In Time clockwork anomaly.",
+    alt: "Official concept art illustration for Backrooms: Lost In Time featuring a yellow hazmat researcher shining a flashlight down an endless damp corridor toward a golden clockwork rift.",
+    objectPosition: "center center",
+  },
+  conceptHazmatSquad: {
+    id: "concept-02-hazmat-squad",
+    src: "/images/blit/concept/concept-02-hazmat-squad.jpg",
+    width: 1376,
+    height: 768,
+    title: "M.E.G. Co-op Expedition Squad",
+    category: "Concept Art" as const,
+    caption:
+      "Character & co-op field study of three yellow-hazmat researchers sweeping an unmapped liminal corridor together.",
+    alt: "Concept art painting of three M.E.G. explorers in weathered yellow hazmat suits and gas masks coordinating with flashlights inside a foggy Backrooms hallway.",
+    objectPosition: "center center",
+  },
+  conceptLevel0: {
+    id: "concept-03-level-0",
+    src: "/images/blit/concept/concept-03-level-0.jpg",
+    width: 1376,
+    height: 768,
+    title: "Level 0 — Endless Yellow Rooms",
+    category: "Concept Art" as const,
+    caption:
+      "Atmosphere study of Level 0: stained wallpaper, flickering fluorescent grids, damp carpet, and a lone researcher in the distance.",
+    alt: "Environment concept art of Level 0 depicting infinite damp mono-yellow walls, repeating pillars, buzzing fluorescent ceiling panels, and a distant hazmat silhouette.",
+    objectPosition: "center center",
+  },
+  conceptLevel34: {
+    id: "concept-04-level-34",
+    src: "/images/blit/concept/concept-04-level-34.jpg",
+    width: 1376,
+    height: 768,
+    title: "Level 34 — Flooded Brick Sewers",
+    category: "Concept Art" as const,
+    caption:
+      "Lighting & architecture concept of Level 34: vaulted brick tunnels, dark water reflections, warm wall sconces, and rusted iron railings.",
+    alt: "Environment concept art of Level 34 showing an arched red-brick underground sewer tunnel with amber wall lamps, dark water, and a hazmat explorer walking along an iron railing.",
+    objectPosition: "center center",
+  },
+  conceptLevel370: {
+    id: "concept-05-level-370",
+    src: "/images/blit/concept/concept-05-level-370.jpg",
+    width: 1376,
+    height: 768,
+    title: "Level 370 — Sunlit Pool Sanctuary",
+    category: "Concept Art" as const,
+    caption:
+      "Liminal architectural concept of Level 370: monumental white-tiled arches, crystal turquoise water caustics, and hushed skylight beams.",
+    alt: "Environment concept art of Level 370 depicting a grand white-tiled classical poolroom sanctuary bathed in skylight rays with a small distant hazmat explorer at the water's edge.",
+    objectPosition: "center center",
+  },
+  conceptMiseryHotel: {
+    id: "concept-06-misery-hotel",
+    src: "/images/blit/concept/concept-06-misery-hotel.jpg",
+    width: 1376,
+    height: 768,
+    title: "Misery Hotel — Corridor Apparition",
+    category: "Concept Art" as const,
+    caption:
+      "Mood & threat concept for Misery Hotel: crimson patterned carpet, brass wall sconces, dark timber doors, and a still silhouette ahead.",
+    alt: "Horror concept art of Misery Hotel framed through a dark wooden doorway looking down a crimson-carpeted antique hotel hallway toward a gaunt shadowy figure.",
+    objectPosition: "center center",
+  },
+  conceptLevelTheEnd: {
+    id: "concept-07-level-the-end",
+    src: "/images/blit/concept/concept-07-level-the-end.jpg",
+    width: 1376,
+    height: 768,
+    title: "Level The End — Silent Archive Library",
+    category: "Concept Art" as const,
+    caption:
+      "Concept illustration of Level The End: infinite empty bookshelves across navy carpet converging on a glowing CRT archive desk.",
+    alt: "Environment concept art of Level The End showing an endless dark-wood library shrouded in haze with a yellow hazmat researcher approaching a glowing green CRT terminal desk.",
+    objectPosition: "center center",
+  },
+  conceptEntityChase: {
+    id: "concept-08-entity-chase",
+    src: "/images/blit/concept/concept-08-entity-chase.jpg",
+    width: 1376,
+    height: 768,
+    title: "Deep Sector — Hostile Entity Encounter",
+    category: "Concept Art" as const,
+    caption:
+      "High-tension co-op chase concept: two M.E.G. researchers fleeing a towering biomechanical Backrooms threat down a red-lit sub-tunnel.",
+    alt: "Action horror concept art showing two yellow hazmat researchers sprinting down a crimson-lit concrete underground tunnel pursued by a towering spider-like entity in the fog.",
+    objectPosition: "center center",
+  },
 } satisfies Record<string, GameAsset>;
+
+export const CONCEPT_ART_ASSETS: GameAsset[] = [
+  BLIT_ASSETS.conceptKeyArt,
+  BLIT_ASSETS.conceptHazmatSquad,
+  BLIT_ASSETS.conceptLevel0,
+  BLIT_ASSETS.conceptLevel34,
+  BLIT_ASSETS.conceptLevel370,
+  BLIT_ASSETS.conceptMiseryHotel,
+  BLIT_ASSETS.conceptLevelTheEnd,
+  BLIT_ASSETS.conceptEntityChase,
+];
 
 export const GALLERY_ASSETS: GameAsset[] = [
   BLIT_ASSETS.levelSewers,
@@ -204,7 +299,6 @@ export const GALLERY_ASSETS: GameAsset[] = [
   BLIT_ASSETS.levelHeaven,
   BLIT_ASSETS.levelTheEnd,
   BLIT_ASSETS.coopFriends,
-  BLIT_ASSETS.megTerminal,
   BLIT_ASSETS.megTerminal24,
   BLIT_ASSETS.coopShot1Library,
   BLIT_ASSETS.coopShot2Elevator,
@@ -214,4 +308,5 @@ export const GALLERY_ASSETS: GameAsset[] = [
   BLIT_ASSETS.coopShot6Suburb,
   BLIT_ASSETS.coopShot7Bunker,
   BLIT_ASSETS.coopShot8Garage,
+  ...CONCEPT_ART_ASSETS,
 ];

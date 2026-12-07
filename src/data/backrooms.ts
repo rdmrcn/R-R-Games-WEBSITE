@@ -86,9 +86,9 @@ export const GAMEPLAY_FEATURES: GameplayFeature[] = [
 
 export const LEVEL_ARCHIVE: LevelEntry[] = [
   {
-    id: "level-1",
-    recordCode: "REC // LVL-01",
-    name: "Level 1",
+    id: "level-0",
+    recordCode: "REC // LVL-00",
+    name: "Level 0",
     category: "Primary Corridor",
     summary:
       "Endless partitions of muted yellow wallpaper, low buzzing fluorescent fixtures, and damp carpeted rooms where orientation quickly unravels.",
@@ -97,9 +97,9 @@ export const LEVEL_ARCHIVE: LevelEntry[] = [
     featured: true,
   },
   {
-    id: "level-sewers",
-    recordCode: "REC // LVL-SWR",
-    name: "Level Sewers",
+    id: "level-34",
+    recordCode: "REC // LVL-34",
+    name: "Level 34",
     category: "Subterranean Sector",
     summary:
       "Arched brick drainage corridors split by dark water channels, exposed overhead piping, and heavy industrial valves.",
@@ -117,9 +117,9 @@ export const LEVEL_ARCHIVE: LevelEntry[] = [
     asset: BLIT_ASSETS.miseryHotel,
   },
   {
-    id: "level-heaven",
-    recordCode: "REC // LVL-HVN",
-    name: "Level Heaven",
+    id: "level-370",
+    recordCode: "REC // LVL-370",
+    name: "Level 370",
     category: "Anomalous Exterior",
     summary:
       "Monumental stone archways and railings stretching across clear turquoise water beneath an unnatural open sky.",
@@ -201,7 +201,7 @@ export const MEG_ARCHIVE_TABS: ArchiveTab[] = [
       {
         tag: "LOGGED LEVELS",
         title: "Documented Environments",
-        body: "Visual records confirm multiple distinct levels encountered during exploration: Level 1, Level Sewers, Misery Hotel, Level Heaven, and Level The End.",
+        body: "Visual records confirm multiple distinct levels encountered during exploration: Level 0, Level 34, Misery Hotel, Level 370, and Level The End.",
       },
       {
         tag: "HAZARDS",

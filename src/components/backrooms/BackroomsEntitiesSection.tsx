@@ -18,11 +18,11 @@ export function BackroomsEntitiesSection({
 
   return (
     <section id="entities" className="scroll-mt-48 retro-window">
-      <div className="retro-titlebar-amber flex items-center justify-between px-3 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em]">
+      <div className="retro-titlebar-amber flex items-center justify-between px-3.5 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.12em]">
         <span>
           INCIDENT REPORT // {ENTITY_OBSERVATION.fileId} &mdash; ENTITIES
         </span>
-        <span className="bg-[#1b1407] px-1.5 py-0.5 text-[9px] text-[#f4d36c]">
+        <span className="bg-[#1b1407] px-2.5 py-0.5 text-xs text-[#f4d36c]">
           STATUS: ACTIVE THREAT
         </span>
       </div>
@@ -31,16 +31,16 @@ export function BackroomsEntitiesSection({
       <div className="retro-hazard-bar h-2 w-full border-b border-[#252116]" />
 
       <div className="bg-[#f2ecda] p-4 text-[#171612] sm:p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#8e8772] pb-2.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#8e8772] pb-3">
           <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#8f2d14]">
+            <p className="font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#8f2d14]">
               [SECTION 4.0] // THREAT OBSERVATION
             </p>
-            <h2 className="mt-0.5 font-mono text-xl font-bold text-[#14130f] sm:text-2xl">
+            <h2 className="mt-1 font-mono text-2xl font-bold text-[#14130f] sm:text-[1.8rem]">
               Entities &amp; Unknown Threats
             </h2>
           </div>
-          <span className="border border-[#7b2914] bg-[#f7e3db] px-2 py-0.5 font-mono text-xs font-bold uppercase text-[#7b2914]">
+          <span className="border border-[#7b2914] bg-[#f7e3db] px-2.5 py-1 font-mono text-xs font-bold uppercase text-[#7b2914]">
             {ENTITY_OBSERVATION.status}
           </span>
         </div>
@@ -81,7 +81,7 @@ export function BackroomsEntitiesSection({
                 </div>
               </button>
 
-              <figcaption className="p-3.5 text-sm leading-relaxed text-[#1d1c16]">
+              <figcaption className="p-4 text-[15px] leading-relaxed text-[#1d1c16] sm:text-base">
                 {ENTITY_OBSERVATION.summary}
               </figcaption>
             </figure>
@@ -90,37 +90,37 @@ export function BackroomsEntitiesSection({
           {/* Right Dossier File with Classic Folder Tabs */}
           <div className="flex flex-col justify-between gap-4 lg:col-span-5">
             <div>
-              <table className="w-full border-collapse border border-[#6e6857] font-mono text-[11px]">
+              <table className="w-full border-collapse border border-[#6e6857] font-mono text-[13px]">
                 <tbody>
                   <tr className="border-b border-[#6e6857] bg-[#e5dec6]">
-                    <th className="border-r border-[#6e6857] px-2 py-1.5 text-left uppercase text-[#4a463a]">
+                    <th className="border-r border-[#6e6857] px-3 py-2 text-left uppercase text-[#4a463a]">
                       Sector
                     </th>
-                    <td className="px-2 py-1.5 font-bold text-[#151410]">
+                    <td className="px-3 py-2 font-bold text-[#151410]">
                       {ENTITY_OBSERVATION.location}
                     </td>
                   </tr>
                   <tr className="bg-[#f6f2e4]">
-                    <th className="border-r border-[#6e6857] px-2 py-1.5 text-left uppercase text-[#4a463a]">
+                    <th className="border-r border-[#6e6857] px-3 py-2 text-left uppercase text-[#4a463a]">
                       Class
                     </th>
-                    <td className="px-2 py-1.5 font-bold text-[#8a5b14]">
+                    <td className="px-3 py-2 font-bold text-[#8a5b14]">
                       Unidentified Hostile
                     </td>
                   </tr>
                 </tbody>
               </table>
 
-              <h3 className="mt-3 font-mono text-base font-bold text-[#14130f]">
+              <h3 className="mt-4 font-mono text-lg font-bold text-[#14130f]">
                 {ENTITY_OBSERVATION.headline}
               </h3>
 
               {/* Classic Beveled Folder Tabs */}
-              <div className="mt-3 flex gap-1 font-mono text-xs font-bold uppercase tracking-[0.08em]">
+              <div className="mt-3 flex gap-1.5 font-mono text-[13px] font-bold uppercase tracking-[0.08em]">
                 <button
                   type="button"
                   onClick={() => setActiveTab("advisory")}
-                  className={`px-3 py-1.5 ${
+                  className={`px-3.5 py-2 ${
                     activeTab === "advisory"
                       ? "retro-btn-primary"
                       : "retro-btn text-[#333027]"
@@ -131,7 +131,7 @@ export function BackroomsEntitiesSection({
                 <button
                   type="button"
                   onClick={() => setActiveTab("protocol")}
-                  className={`px-3 py-1.5 ${
+                  className={`px-3.5 py-2 ${
                     activeTab === "protocol"
                       ? "retro-btn-primary"
                       : "retro-btn text-[#333027]"
@@ -141,11 +141,11 @@ export function BackroomsEntitiesSection({
                 </button>
               </div>
 
-              <div className="retro-inset mt-2 p-3 text-xs leading-relaxed text-[#25231c]">
+              <div className="retro-inset mt-2.5 p-4 text-sm leading-relaxed text-[#25231c] sm:text-[15px]">
                 {activeTab === "advisory" ? (
-                  <ul className="space-y-2.5">
+                  <ul className="space-y-3">
                     {ENTITY_OBSERVATION.advisories.map((note, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
+                      <li key={idx} className="flex items-start gap-2.5">
                         <span className="font-mono font-bold text-[#8a5b14]">
                           [0{idx + 1}]
                         </span>
@@ -154,7 +154,7 @@ export function BackroomsEntitiesSection({
                     ))}
                   </ul>
                 ) : (
-                  <div className="space-y-2.5">
+                  <div className="space-y-3">
                     <p>
                       When moving through unfamiliar corridors, keep teammates
                       within earshot and establish a clear fallback route before
@@ -170,7 +170,7 @@ export function BackroomsEntitiesSection({
               </div>
             </div>
 
-            <div className="border border-[#6e6857] bg-[#e5dec6] px-2.5 py-2 font-mono text-[10px] leading-relaxed text-[#18355c]">
+            <div className="border border-[#6e6857] bg-[#e5dec6] px-3 py-2.5 font-mono text-xs leading-relaxed text-[#18355c]">
               <strong>ARCHIVE RECORD:</strong> {ENTITY_OBSERVATION.disclaimer}
             </div>
           </div>

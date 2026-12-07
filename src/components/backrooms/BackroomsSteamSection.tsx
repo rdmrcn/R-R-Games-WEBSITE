@@ -16,12 +16,12 @@ export function BackroomsSteamSection({
 
   return (
     <section id="steam-wishlist" className="scroll-mt-48 retro-window">
-      <div className="retro-titlebar flex items-center justify-between gap-2 px-3 py-2 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em]">
+      <div className="retro-titlebar flex items-center justify-between gap-2 px-3.5 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.12em]">
         <span className="inline-flex items-center gap-2">
-          <SteamLogo className="h-3.5 w-3.5 text-[#f7f4e8]" />
+          <SteamLogo className="h-4 w-4 text-[#f7f4e8]" />
           <span>STEAM_RELEASE.HTM &mdash; PC DISTRIBUTION</span>
         </span>
-        <span className="bg-[#1b1407] px-1.5 py-0.5 text-[9px] text-[#f3de8a]">
+        <span className="bg-[#1b1407] px-2.5 py-0.5 text-xs text-[#f3de8a]">
           WILL BE RELEASED SOON
         </span>
       </div>
@@ -54,19 +54,19 @@ export function BackroomsSteamSection({
             )}
 
             <div>
-              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#8a5b14]">
+              <p className="font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#8a5b14]">
                 WISHLIST FOR THE UPCOMING RELEASE
               </p>
-              <h2 className="mt-1 font-mono text-lg font-bold text-[#14130f] sm:text-xl">
+              <h2 className="mt-1 font-mono text-xl font-bold text-[#14130f] sm:text-2xl">
                 Backrooms: Lost In Time on Steam
               </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#2d2b24] sm:text-[13px]">
+              <p className="mt-2 text-[15px] leading-relaxed text-[#2d2b24] sm:text-base">
                 <strong className="font-mono uppercase text-[#14130f]">
                   WILL BE RELEASED SOON.
                 </strong>{" "}
                 {resolvedUrl
                   ? "Visit the official Steam store page to wishlist Backrooms: Lost In Time and receive Steam launch alerts."
-                  : "The official Backrooms: Lost In Time Steam store page is being prepared. Join the M.E.G. Research List below to be notified the moment Wishlisting opens."}
+                  : "The official Backrooms: Lost In Time Steam store page is being prepared. Register for Early Access Notify below to be alerted the moment Wishlisting opens."}
               </p>
             </div>
           </div>
@@ -82,25 +82,25 @@ export function BackroomsSteamSection({
                     source: "steam_section_button",
                   })
                 }
-                className="retro-btn-primary inline-flex w-full items-center justify-center gap-2 px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] sm:w-auto"
+                className="retro-btn-primary inline-flex w-full items-center justify-center gap-2 px-5 py-3.5 font-mono text-sm font-bold uppercase tracking-[0.1em] sm:w-auto"
               >
                 <SteamLogo className="h-4 w-4" />
                 <span>Wishlist on Steam</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-4 w-4" />
               </a>
             ) : (
-              <div className="w-full space-y-1.5 lg:max-w-[270px]">
+              <div className="w-full space-y-2 lg:max-w-[300px]">
                 <button
                   type="button"
                   disabled
                   aria-disabled="true"
-                  className="retro-btn inline-flex w-full cursor-not-allowed items-center justify-center gap-2 px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#5e594c] opacity-80"
+                  className="retro-btn inline-flex w-full cursor-not-allowed items-center justify-center gap-2 px-4 py-3 font-mono text-[13px] font-bold uppercase tracking-[0.1em] text-[#5e594c] opacity-80"
                 >
                   <SteamLogo className="h-4 w-4 opacity-70" />
                   <span>Wishlist on Steam</span>
-                  <Clock className="h-3.5 w-3.5 text-[#8a5b14]" />
+                  <Clock className="h-4 w-4 text-[#8a5b14]" />
                 </button>
-                <p className="text-center font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#7a5010] lg:text-right">
+                <p className="text-center font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#7a5010] lg:text-right">
                   STORE PAGE OPENING SOON &middot; WILL BE RELEASED SOON
                 </p>
               </div>
