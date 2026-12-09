@@ -64,10 +64,10 @@ export function BackroomsHero() {
                 [ EARLY ACCESS NOTIFY ]
               </a>
               <a
-                href="#concept-arts"
+                href="#teaser"
                 className="retro-btn-primary px-5 py-2.5 text-[13px] font-bold uppercase tracking-[0.1em] sm:text-sm"
               >
-                [ CONCEPT ARTS ]
+                [ &#9654; TAPE-07 VIDEO ]
               </a>
               <a
                 href="#steam-wishlist"

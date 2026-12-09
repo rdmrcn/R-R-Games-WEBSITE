@@ -10,7 +10,7 @@ import { AlertTriangle, Play, RotateCcw, VolumeX } from "lucide-react";
  */
 export function BackroomsTeaserSection() {
   return (
-    <section id="teaser" className="scroll-mt-48 retro-window">
+    <section id="teaser" className="scroll-mt-56 retro-window">
       {/* Classic Retro Media Player Window Chrome */}
       <div className="retro-titlebar-dark flex items-center justify-between gap-2 px-3.5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.12em] sm:text-sm">
         <span className="truncate">

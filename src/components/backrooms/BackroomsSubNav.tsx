@@ -14,7 +14,6 @@ const NAV_LINKS = [
   { id: "steam-wishlist", label: "STEAM", href: "#steam-wishlist" },
   { id: "early-access", label: "EARLY ACCESS", href: "#early-access" },
   { id: "teaser", label: "TAPE-07", href: "#teaser" },
-  { id: "concept-arts", label: "CONCEPT ARTS", href: "#concept-arts" },
 ];
 
 interface BackroomsSubNavProps {

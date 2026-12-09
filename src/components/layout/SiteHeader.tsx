@@ -64,7 +64,11 @@ export function SiteHeader() {
           <Link
             href="/#home"
             onClick={() => trackEvent("nav_click", { target: "home" })}
-            className="text-xs font-medium tracking-[0.06em] text-corp-muted transition-colors hover:text-corp-ink"
+            className={`text-[13px] font-medium tracking-[0.04em] transition-colors ${
+              pathname === "/"
+                ? "text-white"
+                : "text-corp-muted hover:text-corp-ink"
+            }`}
           >
             Home
           </Link>
@@ -72,7 +76,11 @@ export function SiteHeader() {
           <Link
             href="/studio"
             onClick={() => trackEvent("nav_click", { target: "studio" })}
-            className="text-xs font-medium tracking-[0.06em] text-corp-muted transition-colors hover:text-corp-ink"
+            className={`text-[13px] font-medium tracking-[0.04em] transition-colors ${
+              pathname === "/studio"
+                ? "text-white underline decoration-corp-silver underline-offset-8"
+                : "text-corp-muted hover:text-corp-ink"
+            }`}
           >
             Studio
           </Link>
@@ -84,7 +92,11 @@ export function SiteHeader() {
               aria-expanded={gamesMenuOpen}
               aria-haspopup="menu"
               onClick={() => setGamesMenuOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1 text-xs font-medium tracking-[0.06em] text-corp-muted transition-colors hover:text-corp-ink focus-visible:outline-none focus-visible:text-corp-ink"
+              className={`inline-flex items-center gap-1 text-[13px] font-medium tracking-[0.04em] transition-colors focus-visible:outline-none focus-visible:text-corp-ink ${
+                pathname?.startsWith("/games")
+                  ? "text-white underline decoration-corp-silver underline-offset-8"
+                  : "text-corp-muted hover:text-corp-ink"
+              }`}
             >
               <span>Games</span>
               <ChevronDown
@@ -148,7 +160,7 @@ export function SiteHeader() {
             onClick={() =>
               trackEvent("nav_click", { target: "upcoming_releases" })
             }
-            className="text-xs font-medium tracking-[0.06em] text-corp-muted transition-colors hover:text-corp-ink"
+            className="text-[13px] font-medium tracking-[0.04em] text-corp-muted transition-colors hover:text-corp-ink"
           >
             Upcoming Release
           </Link>
@@ -156,7 +168,11 @@ export function SiteHeader() {
           <Link
             href="/news"
             onClick={() => trackEvent("nav_click", { target: "news" })}
-            className="text-xs font-medium tracking-[0.06em] text-corp-muted transition-colors hover:text-corp-ink"
+            className={`text-[13px] font-medium tracking-[0.04em] transition-colors ${
+              pathname === "/news"
+                ? "text-white underline decoration-corp-silver underline-offset-8"
+                : "text-corp-muted hover:text-corp-ink"
+            }`}
           >
             News
           </Link>
@@ -164,7 +180,11 @@ export function SiteHeader() {
           <Link
             href="/contact"
             onClick={() => trackEvent("contact_click", { source: "header_nav" })}
-            className="text-xs font-medium tracking-[0.06em] text-corp-muted transition-colors hover:text-corp-ink"
+            className={`text-[13px] font-medium tracking-[0.04em] transition-colors ${
+              pathname === "/contact"
+                ? "text-white underline decoration-corp-silver underline-offset-8"
+                : "text-corp-muted hover:text-corp-ink"
+            }`}
           >
             Contact
           </Link>

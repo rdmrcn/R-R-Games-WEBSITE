@@ -4,7 +4,7 @@ export interface GameAsset {
   width: number;
   height: number;
   title: string;
-  category: "Levels" | "Co-op" | "Entities" | "Concept Art";
+  category: "Levels" | "Co-op" | "Entities";
   caption: string;
   alt: string;
   objectPosition?: string;
@@ -183,114 +183,7 @@ export const BLIT_ASSETS = {
     alt: "Backrooms: Lost In Time first-person co-op gameplay screenshot showing two yellow hazmat teammates exploring a pitch-dark underground parking structure.",
     objectPosition: "center 35%",
   },
-  conceptKeyArt: {
-    id: "concept-01-key-art",
-    src: "/images/blit/concept/concept-01-key-art.jpg",
-    width: 1376,
-    height: 768,
-    title: "Key Art — Lost In Time Threshold",
-    category: "Concept Art" as const,
-    caption:
-      "Official key art illustration pairing an M.E.G. hazmat researcher with the Backrooms: Lost In Time clockwork anomaly.",
-    alt: "Official concept art illustration for Backrooms: Lost In Time featuring a yellow hazmat researcher shining a flashlight down an endless damp corridor toward a golden clockwork rift.",
-    objectPosition: "center center",
-  },
-  conceptHazmatSquad: {
-    id: "concept-02-hazmat-squad",
-    src: "/images/blit/concept/concept-02-hazmat-squad.jpg",
-    width: 1376,
-    height: 768,
-    title: "M.E.G. Co-op Expedition Squad",
-    category: "Concept Art" as const,
-    caption:
-      "Character & co-op field study of three yellow-hazmat researchers sweeping an unmapped liminal corridor together.",
-    alt: "Concept art painting of three M.E.G. explorers in weathered yellow hazmat suits and gas masks coordinating with flashlights inside a foggy Backrooms hallway.",
-    objectPosition: "center center",
-  },
-  conceptLevel0: {
-    id: "concept-03-level-0",
-    src: "/images/blit/concept/concept-03-level-0.jpg",
-    width: 1376,
-    height: 768,
-    title: "Level 0 — Endless Yellow Rooms",
-    category: "Concept Art" as const,
-    caption:
-      "Atmosphere study of Level 0: stained wallpaper, flickering fluorescent grids, damp carpet, and a lone researcher in the distance.",
-    alt: "Environment concept art of Level 0 depicting infinite damp mono-yellow walls, repeating pillars, buzzing fluorescent ceiling panels, and a distant hazmat silhouette.",
-    objectPosition: "center center",
-  },
-  conceptLevel34: {
-    id: "concept-04-level-34",
-    src: "/images/blit/concept/concept-04-level-34.jpg",
-    width: 1376,
-    height: 768,
-    title: "Level 34 — Flooded Brick Sewers",
-    category: "Concept Art" as const,
-    caption:
-      "Lighting & architecture concept of Level 34: vaulted brick tunnels, dark water reflections, warm wall sconces, and rusted iron railings.",
-    alt: "Environment concept art of Level 34 showing an arched red-brick underground sewer tunnel with amber wall lamps, dark water, and a hazmat explorer walking along an iron railing.",
-    objectPosition: "center center",
-  },
-  conceptLevel370: {
-    id: "concept-05-level-370",
-    src: "/images/blit/concept/concept-05-level-370.jpg",
-    width: 1376,
-    height: 768,
-    title: "Level 370 — Sunlit Pool Sanctuary",
-    category: "Concept Art" as const,
-    caption:
-      "Liminal architectural concept of Level 370: monumental white-tiled arches, crystal turquoise water caustics, and hushed skylight beams.",
-    alt: "Environment concept art of Level 370 depicting a grand white-tiled classical poolroom sanctuary bathed in skylight rays with a small distant hazmat explorer at the water's edge.",
-    objectPosition: "center center",
-  },
-  conceptMiseryHotel: {
-    id: "concept-06-misery-hotel",
-    src: "/images/blit/concept/concept-06-misery-hotel.jpg",
-    width: 1376,
-    height: 768,
-    title: "Misery Hotel — Corridor Apparition",
-    category: "Concept Art" as const,
-    caption:
-      "Mood & threat concept for Misery Hotel: crimson patterned carpet, brass wall sconces, dark timber doors, and a still silhouette ahead.",
-    alt: "Horror concept art of Misery Hotel framed through a dark wooden doorway looking down a crimson-carpeted antique hotel hallway toward a gaunt shadowy figure.",
-    objectPosition: "center center",
-  },
-  conceptLevelTheEnd: {
-    id: "concept-07-level-the-end",
-    src: "/images/blit/concept/concept-07-level-the-end.jpg",
-    width: 1376,
-    height: 768,
-    title: "Level The End — Silent Archive Library",
-    category: "Concept Art" as const,
-    caption:
-      "Concept illustration of Level The End: infinite empty bookshelves across navy carpet converging on a glowing CRT archive desk.",
-    alt: "Environment concept art of Level The End showing an endless dark-wood library shrouded in haze with a yellow hazmat researcher approaching a glowing green CRT terminal desk.",
-    objectPosition: "center center",
-  },
-  conceptEntityChase: {
-    id: "concept-08-entity-chase",
-    src: "/images/blit/concept/concept-08-entity-chase.jpg",
-    width: 1376,
-    height: 768,
-    title: "Deep Sector — Hostile Entity Encounter",
-    category: "Concept Art" as const,
-    caption:
-      "High-tension co-op chase concept: two M.E.G. researchers fleeing a towering biomechanical Backrooms threat down a red-lit sub-tunnel.",
-    alt: "Action horror concept art showing two yellow hazmat researchers sprinting down a crimson-lit concrete underground tunnel pursued by a towering spider-like entity in the fog.",
-    objectPosition: "center center",
-  },
 } satisfies Record<string, GameAsset>;
-
-export const CONCEPT_ART_ASSETS: GameAsset[] = [
-  BLIT_ASSETS.conceptKeyArt,
-  BLIT_ASSETS.conceptHazmatSquad,
-  BLIT_ASSETS.conceptLevel0,
-  BLIT_ASSETS.conceptLevel34,
-  BLIT_ASSETS.conceptLevel370,
-  BLIT_ASSETS.conceptMiseryHotel,
-  BLIT_ASSETS.conceptLevelTheEnd,
-  BLIT_ASSETS.conceptEntityChase,
-];
 
 export const GALLERY_ASSETS: GameAsset[] = [
   BLIT_ASSETS.levelSewers,
@@ -308,5 +201,4 @@ export const GALLERY_ASSETS: GameAsset[] = [
   BLIT_ASSETS.coopShot6Suburb,
   BLIT_ASSETS.coopShot7Bunker,
   BLIT_ASSETS.coopShot8Garage,
-  ...CONCEPT_ART_ASSETS,
 ];

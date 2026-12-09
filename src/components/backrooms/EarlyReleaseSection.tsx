@@ -106,7 +106,7 @@ export function EarlyReleaseSection({
   }
 
   return (
-    <section id="early-access" className="scroll-mt-48 retro-window">
+    <section id="early-access" className="scroll-mt-56 retro-window">
       <div className="retro-titlebar flex items-center justify-between gap-2 px-3.5 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.12em]">
         <span>
           FORM MEG-07-R // EARLY_ACCESS_NOTIFY.CGI &mdash; EARLY ACCESS REGISTRY

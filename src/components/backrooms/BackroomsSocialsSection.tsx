@@ -29,8 +29,11 @@ function getSocialEvent(id: GameSocialChannel["id"]): AnalyticsEventName {
 export function BackroomsSocialsSection({
   socials,
 }: BackroomsSocialsSectionProps) {
+  const activeCount = socials.filter((c) => c.active && c.url).length;
+  const scheduledCount = socials.length - activeCount;
+
   return (
-    <section id="game-socials" className="scroll-mt-48 retro-window">
+    <section id="game-socials" className="scroll-mt-56 retro-window">
       <div className="retro-titlebar flex items-center justify-between px-3.5 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.12em]">
         <span>EXTERNAL_LINKS.HTM &mdash; OFFICIAL PROJECT CHANNELS</span>
         <span className="flex gap-1" aria-hidden="true">
@@ -50,7 +53,8 @@ export function BackroomsSocialsSection({
             </h2>
           </div>
           <span className="font-mono text-xs font-semibold text-[#544f42]">
-            1 ACTIVE CHANNEL / 2 SCHEDULED
+            {activeCount} ACTIVE {activeCount === 1 ? "CHANNEL" : "CHANNELS"}
+            {scheduledCount > 0 ? ` / ${scheduledCount} SCHEDULED` : ""}
           </span>
         </div>
 

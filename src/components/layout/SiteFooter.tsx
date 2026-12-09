@@ -37,7 +37,7 @@ export function SiteFooter() {
 
           {/* Studio Navigation */}
           <div className="md:col-span-3 space-y-3">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-corp-ink">
+            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-corp-ink">
               Company
             </h2>
             <ul className="space-y-2 text-sm">
@@ -56,7 +56,7 @@ export function SiteFooter() {
 
           {/* Games Catalog */}
           <div className="md:col-span-4 space-y-3">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-corp-ink">
+            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-corp-ink">
               Games
             </h2>
             <ul className="space-y-2.5 text-sm">
@@ -68,7 +68,7 @@ export function SiteFooter() {
                   >
                     {game.title}
                   </Link>
-                  <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.14em] text-corp-muted">
+                  <span className="ml-2 font-mono text-xs uppercase tracking-[0.12em] text-corp-muted">
                     ({game.status})
                   </span>
                 </li>
@@ -81,7 +81,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-corp-border pt-6 font-mono text-[11px] text-corp-muted sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-corp-border pt-6 font-mono text-xs text-corp-muted sm:flex-row sm:items-center">
           <p>
             &copy; {year} {SITE_CONFIG.studioName}. All rights reserved.
           </p>

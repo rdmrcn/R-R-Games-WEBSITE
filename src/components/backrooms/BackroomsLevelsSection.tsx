@@ -20,7 +20,7 @@ export function BackroomsLevelsSection({
     <figure
       key={level.id}
       id={`sector-${level.id}`}
-      className="scroll-mt-48 retro-photo-card group overflow-hidden"
+      className="scroll-mt-56 retro-photo-card group overflow-hidden"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#1e1d17] bg-[#262822] px-3.5 py-2.5 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.1em] text-[#e6dfc7] transition-colors group-hover:bg-[#102542] group-hover:text-[#f5e39d]">
         <span className="inline-flex items-center gap-2">
@@ -87,7 +87,7 @@ export function BackroomsLevelsSection({
   );
 
   return (
-    <section id="levels" className="scroll-mt-48 retro-window">
+    <section id="levels" className="scroll-mt-56 retro-window">
       <div className="retro-titlebar-dark flex items-center justify-between px-3.5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.12em] sm:text-sm">
         <span>DATABASE // LEAKED_LEVELS.DB &mdash; SOME OF OUR LEAKED LEVELS (PREVIEW)</span>
         <span className="flex gap-1" aria-hidden="true">

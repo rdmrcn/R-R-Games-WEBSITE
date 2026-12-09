@@ -81,7 +81,7 @@ export function BackroomsGallerySection({
   const totalIntelCount = 1 + COOP_SHOTS.length;
 
   return (
-    <section id="more-fun-intel" className="scroll-mt-48 retro-window">
+    <section id="more-fun-intel" className="scroll-mt-56 retro-window">
       <div className="retro-titlebar-amber flex items-center justify-between px-3.5 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.12em]">
         <span className="inline-flex items-center gap-2">
           <FolderOpen className="h-4 w-4 text-[#f5e39d]" />

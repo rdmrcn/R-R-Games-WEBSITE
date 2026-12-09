@@ -203,7 +203,7 @@ export function NewsHubClient() {
                           href="/games/backrooms-lost-in-time#early-access"
                           className="inline-flex w-full items-center justify-center gap-2 border border-corp-border bg-corp-bg px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-corp-silver transition-colors hover:border-corp-silver hover:text-white"
                         >
-                          <span>Join Early Access List</span>
+                          <span>Register for Early Access Notify</span>
                         </Link>
                       </div>
                     </aside>

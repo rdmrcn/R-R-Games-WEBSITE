@@ -18,7 +18,7 @@ export function BackroomsArchiveSection() {
   };
 
   return (
-    <section id="archive" className="scroll-mt-48 retro-window">
+    <section id="archive" className="scroll-mt-56 retro-window">
       <div className="retro-titlebar flex items-center justify-between px-3.5 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.12em]">
         <span>TERMINAL_07.EXE &mdash; M.E.G. RESEARCH &amp; SURVIVAL ARCHIVE</span>
         <span className="flex gap-1" aria-hidden="true">

@@ -17,7 +17,7 @@ export function BackroomsEntitiesSection({
   const [activeTab, setActiveTab] = useState<ReportTab>("advisory");
 
   return (
-    <section id="entities" className="scroll-mt-48 retro-window">
+    <section id="entities" className="scroll-mt-56 retro-window">
       <div className="retro-titlebar-amber flex items-center justify-between px-3.5 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.12em]">
         <span>
           INCIDENT REPORT // {ENTITY_OBSERVATION.fileId} &mdash; ENTITIES

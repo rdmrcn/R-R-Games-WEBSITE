@@ -19,7 +19,6 @@ import { BackroomsSteamSection } from "./BackroomsSteamSection";
 import { EarlyReleaseSection } from "./EarlyReleaseSection";
 import { BackroomsSocialsSection } from "./BackroomsSocialsSection";
 import { BackroomsTeaserSection } from "./BackroomsTeaserSection";
-import { BackroomsConceptArtsSection } from "./BackroomsConceptArtsSection";
 import { ImageLightbox } from "./ImageLightbox";
 
 interface BackroomsPageClientProps {
@@ -40,7 +39,21 @@ const SIDEBAR_LINKS = [
   { id: "early-access", file: "NOTIFY.CGI", label: "Early Access Notify" },
   { id: "game-socials", file: "LINKS.HTM", label: "Official Channels" },
   { id: "teaser", file: "TAPE_07.AVI", label: "Video Slot (Pending)" },
-  { id: "concept-arts", file: "CONCEPT_ART/", label: "Concept Arts (8)" },
+];
+
+const SCROLL_TRACKED_IDS = [
+  "about-game",
+  "story",
+  "features",
+  "levels",
+  "entities",
+  "more-fun-intel",
+  "development",
+  "archive",
+  "steam-wishlist",
+  "early-access",
+  "game-socials",
+  "teaser",
 ];
 
 export function BackroomsPageClient({
@@ -57,14 +70,14 @@ export function BackroomsPageClient({
 
   useEffect(() => {
     const handleScroll = () => {
-      const offset = 190;
-      let current = SIDEBAR_LINKS[0].id;
-      for (const item of SIDEBAR_LINKS) {
-        const el = document.getElementById(item.id);
+      const offset = 235;
+      let current = SCROLL_TRACKED_IDS[0];
+      for (const id of SCROLL_TRACKED_IDS) {
+        const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
           if (rect.top <= offset) {
-            current = item.id;
+            current = id;
           }
         }
       }
@@ -97,7 +110,7 @@ export function BackroomsPageClient({
             {/* LEFT SIDEBAR: Classic Retro Site Directory & Telemetry */}
             <aside
               aria-label="M.E.G. Archive Directory"
-              className="space-y-4 lg:sticky lg:top-[196px]"
+              className="space-y-4 lg:sticky lg:top-[218px]"
             >
               {/* Window 1: Main Directory Index */}
               <div className="retro-window">
@@ -114,7 +127,9 @@ export function BackroomsPageClient({
                 >
                   <ul className="space-y-1.5">
                     {SIDEBAR_LINKS.map((item) => {
-                      const isActive = activeSection === item.id;
+                      const isActive =
+                        activeSection === item.id ||
+                        (item.id === "about-game" && activeSection === "story");
                       return (
                         <li key={item.id}>
                           <a
@@ -193,10 +208,10 @@ export function BackroomsPageClient({
                     &gt; Early Access Notify
                   </a>
                   <a
-                    href="#concept-arts"
+                    href="#teaser"
                     className="retro-btn-yellow block px-3.5 py-2.5 text-center"
                   >
-                    &gt; Concept Arts (8)
+                    &gt; Video Archive Slot
                   </a>
                   <Link
                     href="/"
@@ -249,14 +264,6 @@ export function BackroomsPageClient({
               />
               <BackroomsSocialsSection socials={socials} />
               <BackroomsTeaserSection />
-              <BackroomsConceptArtsSection
-                onSelectAsset={handleSelectAsset}
-                selectedAssetId={
-                  lightboxIndex !== null
-                    ? GALLERY_ASSETS[lightboxIndex]?.id ?? null
-                    : null
-                }
-              />
             </div>
           </div>
 

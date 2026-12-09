@@ -128,10 +128,7 @@ export function ImageLightbox({
             {asset.caption}
           </p>
           <span className="shrink-0 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#544f42]">
-            {asset.category === "Concept Art"
-              ? "OFFICIAL CONCEPT ART"
-              : "IN-GAME CAPTURE"}{" "}
-            &middot; ESC TO CLOSE
+            IN-GAME CAPTURE &middot; ESC TO CLOSE
           </span>
         </div>
       </div>
