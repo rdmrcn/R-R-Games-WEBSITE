@@ -100,14 +100,13 @@ export function BackroomsGallerySection({
         <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-[#7e7762] pb-4">
           <div>
             <p className="font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#8a5b14]">
-              [SECTION 5.0] // CO-OP GAMEPLAY PREVIEW &amp; BONUS INTEL
+              [SECTION 2.0] // CO-OP CAPTURES
             </p>
             <h2 className="mt-1 font-mono text-2xl font-bold text-[#14130f] sm:text-[1.85rem]">
               More Fun Intel
             </h2>
             <p className="mt-1.5 text-[15px] leading-relaxed text-[#353229] sm:text-base">
-              See how <strong>Backrooms: Lost In Time</strong> looks in live
-              co-op mode with friends. Click any image to view full size.
+              Nine recovered co-op captures. Click any image to view full size.
             </p>
           </div>
           <span className="border border-[#8a5b14] bg-[#fbf5df] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#7a5010]">
@@ -167,7 +166,8 @@ export function BackroomsGallerySection({
                     {featuredCoop.title}
                   </p>
                   <p className="mt-2.5 text-[15px] leading-relaxed text-[#29261e] sm:text-base">
-                    {featuredCoop.caption}
+                    File INTEL_01.PNG. Party-room capture with two hazmat suits
+                    and a dropped kit on the floor.
                   </p>
                 </div>
 

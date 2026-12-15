@@ -156,14 +156,12 @@ export function BackroomsEntitiesSection({
                 ) : (
                   <div className="space-y-3">
                     <p>
-                      When moving through unfamiliar corridors, keep teammates
-                      within earshot and establish a clear fallback route before
-                      investigating dark hallways.
+                      Mark a fallback door before entering a dark hallway, and
+                      keep one light source free for the return path.
                     </p>
                     <p>
-                      Do not assume distant stillness guarantees safety. Manage
-                      light sources carefully and stay alert for sudden movement
-                      ahead or behind your research team.
+                      If contact is lost, regroup at the last confirmed junction
+                      instead of searching alone.
                     </p>
                   </div>
                 )}

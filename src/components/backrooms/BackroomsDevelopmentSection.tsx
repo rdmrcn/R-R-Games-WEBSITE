@@ -17,7 +17,7 @@ const DEV_FACTS = [
     label: "Play Style",
     value: "Single-Player & Co-op",
     detail:
-      "Designed for solo immersion or cooperative exploration with friends as a stranded M.E.G. research crew.",
+          "Solo and co-op modes are both in active design.",
   },
   {
     label: "Early-Release Access",

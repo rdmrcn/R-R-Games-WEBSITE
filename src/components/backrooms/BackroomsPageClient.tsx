@@ -29,10 +29,10 @@ interface BackroomsPageClientProps {
 
 const SIDEBAR_LINKS = [
   { id: "about-game", file: "OVERVIEW.HTM", label: "Overview & Story" },
-  { id: "features", file: "SPECS.HTM", label: "Gameplay Features" },
+  { id: "more-fun-intel", file: "FUN_INTEL/", label: "More Fun Intel (9)" },
   { id: "levels", file: "LEAKED.DB", label: "Leaked Levels (Preview)" },
   { id: "entities", file: "THREAT_01.HTM", label: "Entities & Threats" },
-  { id: "more-fun-intel", file: "FUN_INTEL/", label: "More Fun Intel (9)" },
+  { id: "features", file: "SPECS.HTM", label: "Gameplay Features" },
   { id: "development", file: "DEVLOG.TXT", label: "Project Status" },
   { id: "archive", file: "TERM_07.EXE", label: "M.E.G. Terminal 07" },
   { id: "steam-wishlist", file: "STEAM.HTM", label: "Steam PC Release" },
@@ -44,10 +44,10 @@ const SIDEBAR_LINKS = [
 const SCROLL_TRACKED_IDS = [
   "about-game",
   "story",
-  "features",
+  "more-fun-intel",
   "levels",
   "entities",
-  "more-fun-intel",
+  "features",
   "development",
   "archive",
   "steam-wishlist",
@@ -244,9 +244,6 @@ export function BackroomsPageClient({
             {/* RIGHT MAIN DOCUMENT COLUMN: Classic Archival HTML Documents */}
             <div className="min-w-0 space-y-5">
               <BackroomsAboutSection onSelectAsset={handleSelectAsset} />
-              <BackroomsFeaturesSection onSelectAsset={handleSelectAsset} />
-              <BackroomsLevelsSection onSelectAsset={handleSelectAsset} />
-              <BackroomsEntitiesSection onSelectAsset={handleSelectAsset} />
               <BackroomsGallerySection
                 onSelectAsset={handleSelectAsset}
                 selectedAssetId={
@@ -255,6 +252,9 @@ export function BackroomsPageClient({
                     : null
                 }
               />
+              <BackroomsLevelsSection onSelectAsset={handleSelectAsset} />
+              <BackroomsEntitiesSection onSelectAsset={handleSelectAsset} />
+              <BackroomsFeaturesSection />
               <BackroomsDevelopmentSection />
               <BackroomsArchiveSection />
               <BackroomsSteamSection steamStoreUrl={steamStoreUrl} />
