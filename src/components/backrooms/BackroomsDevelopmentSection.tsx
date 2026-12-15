@@ -23,7 +23,7 @@ const DEV_FACTS = [
     label: "Early-Release Access",
     value: "Early Access Notify Open",
     detail:
-      "Interested players can register for Early Access Notify below for release alerts and a chance at early-access opportunities.",
+      "Interested players can register for Early Access Notify on this page for release alerts and a chance at early-access opportunities.",
   },
 ];
 
