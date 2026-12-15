@@ -73,6 +73,7 @@ export function EarlyReleaseSection({
           consent,
           company: honeypot,
           startedAt: mountedAtRef.current,
+          source: "early_access_notify",
         }),
       });
 
