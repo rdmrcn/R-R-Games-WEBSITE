@@ -245,21 +245,9 @@ export function BackroomsAboutSection({
             Cooperative Backrooms Survival Horror
           </h2>
 
-          <div className="mt-3.5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-            <div className="retro-inset p-4 text-[15px] leading-relaxed text-[#292720] sm:text-base">
-              <strong className="font-semibold text-[#11110d]">
-                Backrooms: Lost In Time
-              </strong>{" "}
-              places you and your friends inside the disorienting architecture
-              of the Backrooms as members of an M.E.G. research team. Every
-              level brings unfamiliar spaces, scarce supplies, and threats that
-              force careful coordination.
-            </div>
-            <div className="retro-inset p-4 text-[15px] leading-relaxed text-[#292720] sm:text-base">
-              Built around atmospheric tension, environmental puzzles, and
-              shared survival, the experience emphasizes staying calm, reading
-              your surroundings, and working together to uncover a route forward.
-            </div>
+          <div className="retro-inset mt-3.5 p-4 text-[15px] leading-relaxed text-[#292720] sm:text-base">
+            Solo and co-op PC release for Steam. Full gameplay systems are listed
+            later in the specs file.
           </div>
         </div>
 

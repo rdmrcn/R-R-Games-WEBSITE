@@ -32,10 +32,9 @@ export interface ArchiveTab {
 
 export const BLIT_STORY = {
   tagline: "Stay quiet. Stay together. Stay lost in time.",
-  lead: "You are a scientist assigned to an M.E.G. research team. What began as a controlled field investigation inside the Backrooms has turned into a desperate struggle to survive.",
+  lead: "Assigned role: M.E.G. research scientist. The field investigation did not end at the lab threshold.",
   paragraphs: [
-    "Cut off from safety and stranded with your fellow researchers inside an unfamiliar level, every decision carries weight. The corridors shift from damp fluorescent rooms and flooded subterranean tunnels to unsettling expanses that defy normal architecture.",
-    "With limited resources and no clear path home, your team must explore distinct levels, document anomalies, solve environmental puzzles, and stay alert for hostile entities moving nearby. Cooperation, observation, and composure are your only reliable tools as you search for an exit.",
+    "Logged sectors in this archive include fluorescent rooms, flooded service tunnels, and wide halls that do not match the last corridor.",
   ],
 };
 
@@ -44,42 +43,42 @@ export const GAMEPLAY_FEATURES: GameplayFeature[] = [
     code: "SYS-01",
     title: "Explore the Backrooms",
     description:
-      "Navigate eerie, disorienting spaces where familiar architectural cues dissolve into quiet, unpredictable labyrinths.",
+      "Move through repeating rooms, dead-end halls, and spaces that stop matching the last turn.",
     icon: "compass",
   },
   {
     code: "SYS-02",
     title: "Discover Different Levels",
     description:
-      "Progress through markedly different environments—from damp yellow halls and dark brick sewers to silent libraries and sunlit stone canals.",
+      "Each logged sector has its own layout, light, and hazards, from Level 0 to Level The End.",
     icon: "layers",
   },
   {
     code: "SYS-03",
     title: "Survive Unknown Entities",
     description:
-      "Dangerous entities may be close at hand. Read your surroundings carefully, react decisively, and avoid drawing unwanted attention.",
+      "Hostile presence is confirmed in at least one preview sector. Detection and retreat matter more than confrontation.",
     icon: "alert",
   },
   {
     code: "SYS-04",
     title: "Solve Environmental Puzzles",
     description:
-      "The way forward is rarely obvious. Inspect rooms, trace clues embedded in each level, and unlock routes to deeper sectors.",
+      "Locked routes open from clues left in rooms, terminals, and abandoned equipment.",
     icon: "puzzle",
   },
   {
     code: "SYS-05",
     title: "Collect Resources",
     description:
-      "Supplies are scarce inside the Backrooms. Search carefully for useful equipment and manage what your team carries.",
+      "Useful gear is limited. Search deliberately and keep a reserve before entering unmapped corridors.",
     icon: "package",
   },
   {
     code: "SYS-06",
     title: "Experience Cooperative Horror",
     description:
-      "Coordinate with friends as fellow M.E.G. researchers—splitting tasks, watching corridors, and sharing both the tension and the unexpected chaos.",
+      "Play solo or in a squad. Squad play adds shared inspection, corner coverage, and regroup points.",
     icon: "users",
   },
 ];
@@ -146,9 +145,9 @@ export const ENTITY_OBSERVATION = {
   summary:
     "Recovered M.E.G. Archives Terminal 24 directory listing classified entries for Levels, Entities, and Gadgets & Tools—exact counts remain redacted while field investigations continue.",
   advisories: [
-    "Entities may be nearby even when corridors appear silent or well-lit.",
-    "Limited equipment leaves minimal room for error—conserve supplies and watch doorway angles.",
-    "Stay in communication with fellow M.E.G. researchers; isolation dramatically lowers survival odds.",
+    "Hostiles have been logged in lit corridors as well as dark ones.",
+    "Doorway angles and unlit tunnel bends are the usual approach paths.",
+    "If a figure is confirmed, break line of sight and move to the marked fallback door.",
   ],
   disclaimer:
     "Full entity, level, and equipment records remain redacted inside M.E.G. Terminal 24 ahead of release.",

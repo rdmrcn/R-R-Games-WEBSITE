@@ -6,10 +6,10 @@ import Link from "next/link";
 const NAV_LINKS = [
   { id: "about-game", label: "OVERVIEW", href: "#about-game" },
   { id: "story", label: "STORY", href: "#story" },
-  { id: "features", label: "GAMEPLAY", href: "#features" },
+  { id: "more-fun-intel", label: "FUN INTEL", href: "#more-fun-intel" },
   { id: "levels", label: "LEVELS", href: "#levels" },
   { id: "entities", label: "ENTITIES", href: "#entities" },
-  { id: "more-fun-intel", label: "FUN INTEL", href: "#more-fun-intel" },
+  { id: "features", label: "GAMEPLAY", href: "#features" },
   { id: "archive", label: "TERM-07", href: "#archive" },
   { id: "steam-wishlist", label: "STEAM", href: "#steam-wishlist" },
   { id: "early-access", label: "EARLY ACCESS", href: "#early-access" },

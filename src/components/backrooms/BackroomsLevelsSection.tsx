@@ -106,10 +106,8 @@ export function BackroomsLevelsSection({
               Some of Our Leaked Levels
             </h2>
             <p className="mt-1.5 max-w-3xl text-[15px] leading-relaxed text-[#38352b] sm:text-base">
-              Below are only <strong>some of the leaked &amp; declassified levels</strong>{" "}
-              we are sharing ahead of release&mdash;not the full game. Many more
-              unannounced Backrooms sectors, hidden corridors, and surprises
-              remain classified for players to discover.
+              Five declassified sectors are shown below. Additional levels stay
+              classified until release.
             </p>
           </div>
           <span className="border border-[#8a5b14] bg-[#fbf5df] px-3 py-1.5 font-mono text-xs font-bold uppercase text-[#7a5010]">
