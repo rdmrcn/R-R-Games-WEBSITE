@@ -18,6 +18,7 @@ import { BackroomsArchiveSection } from "./BackroomsArchiveSection";
 import { BackroomsSteamSection } from "./BackroomsSteamSection";
 import { EarlyReleaseSection } from "./EarlyReleaseSection";
 import { BackroomsSocialsSection } from "./BackroomsSocialsSection";
+import { BackroomsExpeditionBriefingSection } from "./BackroomsExpeditionBriefingSection";
 import { BackroomsTeaserSection } from "./BackroomsTeaserSection";
 import { ImageLightbox } from "./ImageLightbox";
 
@@ -28,31 +29,33 @@ interface BackroomsPageClientProps {
 }
 
 const SIDEBAR_LINKS = [
-  { id: "about-game", file: "OVERVIEW.HTM", label: "Overview & Story" },
+  { id: "about-game", file: "OVERVIEW.HTM", label: "Overview" },
+  { id: "steam-wishlist", file: "STEAM.HTM", label: "Steam PC Release" },
+  { id: "early-access", file: "NOTIFY.CGI", label: "Early Access Notify" },
+  { id: "game-socials", file: "LINKS.HTM", label: "Official Channels" },
   { id: "more-fun-intel", file: "FUN_INTEL/", label: "More Fun Intel (9)" },
   { id: "levels", file: "LEAKED.DB", label: "Leaked Levels (Preview)" },
   { id: "entities", file: "THREAT_01.HTM", label: "Entities & Threats" },
   { id: "features", file: "SPECS.HTM", label: "Gameplay Features" },
   { id: "development", file: "DEVLOG.TXT", label: "Project Status" },
   { id: "archive", file: "TERM_07.EXE", label: "M.E.G. Terminal 07" },
-  { id: "steam-wishlist", file: "STEAM.HTM", label: "Steam PC Release" },
-  { id: "early-access", file: "NOTIFY.CGI", label: "Early Access Notify" },
-  { id: "game-socials", file: "LINKS.HTM", label: "Official Channels" },
+  { id: "expedition-briefing", file: "DOC_01.HTM", label: "Expedition Briefing" },
   { id: "teaser", file: "TAPE_07.AVI", label: "Video Slot (Pending)" },
 ];
 
 const SCROLL_TRACKED_IDS = [
   "about-game",
-  "story",
+  "steam-wishlist",
+  "early-access",
+  "game-socials",
   "more-fun-intel",
   "levels",
   "entities",
   "features",
   "development",
   "archive",
-  "steam-wishlist",
-  "early-access",
-  "game-socials",
+  "expedition-briefing",
+  "story",
   "teaser",
 ];
 
@@ -129,7 +132,8 @@ export function BackroomsPageClient({
                     {SIDEBAR_LINKS.map((item) => {
                       const isActive =
                         activeSection === item.id ||
-                        (item.id === "about-game" && activeSection === "story");
+                        (item.id === "expedition-briefing" &&
+                          activeSection === "story");
                       return (
                         <li key={item.id}>
                           <a
@@ -243,7 +247,13 @@ export function BackroomsPageClient({
 
             {/* RIGHT MAIN DOCUMENT COLUMN: Classic Archival HTML Documents */}
             <div className="min-w-0 space-y-5">
-              <BackroomsAboutSection onSelectAsset={handleSelectAsset} />
+              <BackroomsAboutSection />
+              <BackroomsSteamSection steamStoreUrl={steamStoreUrl} />
+              <EarlyReleaseSection
+                isDatabaseConfigured={isDatabaseConfigured}
+                steamStoreUrl={steamStoreUrl}
+              />
+              <BackroomsSocialsSection socials={socials} />
               <BackroomsGallerySection
                 onSelectAsset={handleSelectAsset}
                 selectedAssetId={
@@ -257,12 +267,9 @@ export function BackroomsPageClient({
               <BackroomsFeaturesSection />
               <BackroomsDevelopmentSection />
               <BackroomsArchiveSection />
-              <BackroomsSteamSection steamStoreUrl={steamStoreUrl} />
-              <EarlyReleaseSection
-                isDatabaseConfigured={isDatabaseConfigured}
-                steamStoreUrl={steamStoreUrl}
+              <BackroomsExpeditionBriefingSection
+                onSelectAsset={handleSelectAsset}
               />
-              <BackroomsSocialsSection socials={socials} />
               <BackroomsTeaserSection />
             </div>
           </div>
