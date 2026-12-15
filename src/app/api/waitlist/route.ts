@@ -6,6 +6,7 @@ import {
   reactivateWaitlistRecord,
   waitlistSuccessMessage,
 } from "@/lib/waitlist/store";
+import { stringifyWaitlistFailure } from "@/lib/waitlist/supabase-error";
 import {
   checkRateLimit,
   extractClientIp,
@@ -115,12 +116,16 @@ export async function POST(request: NextRequest) {
     const normalizedEmail = normalizeEmail(rawEmail);
 
     const lookup = await findWaitlistRecord(normalizedEmail);
-    if (lookup.errorCode) {
-      console.error("[waitlist] lookup failed:", lookup.errorCode);
+    if (lookup.errorCode || lookup.diagnostic) {
+      console.error(
+        "[waitlist] lookup failed:",
+        stringifyWaitlistFailure(lookup)
+      );
       return NextResponse.json(
         {
           error:
             "Unable to process registration right now. Please try again shortly.",
+          diagnostic: lookup.diagnostic,
         },
         { status: 500 }
       );
@@ -132,12 +137,13 @@ export async function POST(request: NextRequest) {
         if (!reactivated.ok) {
           console.error(
             "[waitlist] reactivation failed:",
-            reactivated.errorCode
+            stringifyWaitlistFailure(reactivated)
           );
           return NextResponse.json(
             {
               error:
                 "Could not complete your email registration. Please try again.",
+              diagnostic: reactivated.diagnostic,
             },
             { status: 500 }
           );
@@ -155,11 +161,15 @@ export async function POST(request: NextRequest) {
     });
 
     if (!inserted.ok) {
-      console.error("[waitlist] insert failed:", inserted.errorCode);
+      console.error(
+        "[waitlist] insert failed:",
+        stringifyWaitlistFailure(inserted)
+      );
       return NextResponse.json(
         {
           error:
             "We could not save your registration right now. Please try again later.",
+          diagnostic: inserted.diagnostic,
         },
         { status: 500 }
       );

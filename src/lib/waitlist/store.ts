@@ -2,6 +2,11 @@ import {
   getSupabaseAdminClient,
   isSupabaseConfigured,
 } from "@/lib/supabase/server";
+import {
+  type WaitlistStoreFailure,
+  unavailableWaitlistFailure,
+  waitlistStoreFailure,
+} from "@/lib/waitlist/supabase-error";
 
 export const WAITLIST_GAME_SLUG = "backrooms-lost-in-time";
 export const WAITLIST_SOURCE_FORM = "early_access_notify";
@@ -36,10 +41,12 @@ function isMissingColumnError(code: string | undefined): boolean {
 
 export async function findWaitlistRecord(
   emailNormalized: string
-): Promise<{ record: WaitlistRecord | null; errorCode?: string }> {
+): Promise<
+  { record: WaitlistRecord | null } & Partial<WaitlistStoreFailure>
+> {
   const supabase = getSupabaseAdminClient();
   if (!supabase) {
-    return { record: null, errorCode: "UNAVAILABLE" };
+    return { record: null, ...unavailableWaitlistFailure() };
   }
 
   const { data, error } = await supabase
@@ -50,7 +57,7 @@ export async function findWaitlistRecord(
     .maybeSingle();
 
   if (error) {
-    return { record: null, errorCode: error.code };
+    return { record: null, ...waitlistStoreFailure(error) };
   }
 
   return { record: (data as WaitlistRecord | null) ?? null };
@@ -58,10 +65,10 @@ export async function findWaitlistRecord(
 
 export async function reactivateWaitlistRecord(
   id: string
-): Promise<{ ok: boolean; errorCode?: string }> {
+): Promise<{ ok: boolean } & Partial<WaitlistStoreFailure>> {
   const supabase = getSupabaseAdminClient();
   if (!supabase) {
-    return { ok: false, errorCode: "UNAVAILABLE" };
+    return { ok: false, ...unavailableWaitlistFailure() };
   }
 
   const { error } = await supabase
@@ -86,20 +93,22 @@ export async function reactivateWaitlistRecord(
       })
       .eq("id", id);
     return retry.error
-      ? { ok: false, errorCode: retry.error.code }
+      ? { ok: false, ...waitlistStoreFailure(retry.error) }
       : { ok: true };
   }
 
-  return error ? { ok: false, errorCode: error.code } : { ok: true };
+  return error ? { ok: false, ...waitlistStoreFailure(error) } : { ok: true };
 }
 
 export async function insertWaitlistRecord(input: {
   emailNormalized: string;
   ipHash: string;
-}): Promise<{ ok: boolean; duplicate?: boolean; errorCode?: string }> {
+}): Promise<
+  { ok: boolean; duplicate?: boolean } & Partial<WaitlistStoreFailure>
+> {
   const supabase = getSupabaseAdminClient();
   if (!supabase) {
-    return { ok: false, errorCode: "UNAVAILABLE" };
+    return { ok: false, ...unavailableWaitlistFailure() };
   }
 
   const registeredAt = new Date().toISOString();
@@ -136,10 +145,10 @@ export async function insertWaitlistRecord(input: {
     if (retry.error.code === "23505") {
       return { ok: true, duplicate: true };
     }
-    return { ok: false, errorCode: retry.error.code };
+    return { ok: false, ...waitlistStoreFailure(retry.error) };
   }
 
-  return { ok: false, errorCode: error.code };
+  return { ok: false, ...waitlistStoreFailure(error) };
 }
 
 export async function listWaitlistSubscribers(): Promise<{
