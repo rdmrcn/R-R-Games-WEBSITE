@@ -17,6 +17,9 @@ build/
 .env.test.local
 .env.production.local
 
+# Local waitlist verification store (never used in production)
+.data/
+
 # Logs & OS files
 npm-debug.log*
 yarn-debug.log*

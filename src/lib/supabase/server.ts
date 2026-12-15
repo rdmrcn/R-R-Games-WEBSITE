@@ -1,9 +1,29 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
+function isAllowedSupabaseUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol === "https:") {
+      return true;
+    }
+    // Local verification can use a loopback PostgREST/Supabase URL over HTTP.
+    if (
+      process.env.NODE_ENV !== "production" &&
+      parsed.protocol === "http:" &&
+      (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1")
+    ) {
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 export function isSupabaseConfigured(): boolean {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-  return Boolean(url && serviceKey && url.startsWith("https://"));
+  return Boolean(url && serviceKey && isAllowedSupabaseUrl(url));
 }
 
 let cachedClient: SupabaseClient | null = null;

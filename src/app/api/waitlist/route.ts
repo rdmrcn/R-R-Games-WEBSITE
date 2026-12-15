@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isSupabaseConfigured } from "@/lib/supabase/server";
 import {
-  getSupabaseAdminClient,
-  isSupabaseConfigured,
-} from "@/lib/supabase/server";
+  findWaitlistRecord,
+  insertWaitlistRecord,
+  reactivateWaitlistRecord,
+  waitlistSuccessMessage,
+} from "@/lib/waitlist/store";
 import {
   checkRateLimit,
   extractClientIp,
@@ -11,7 +14,6 @@ import {
   normalizeEmail,
 } from "@/lib/waitlist/validation";
 
-const GAME_SLUG = "backrooms-lost-in-time";
 const MIN_HUMAN_SUBMIT_MS = 800;
 
 interface WaitlistRequestBody {
@@ -19,6 +21,16 @@ interface WaitlistRequestBody {
   consent?: unknown;
   company?: unknown; // Honeypot field (should always remain empty)
   startedAt?: unknown;
+}
+
+function genericSuccess() {
+  return NextResponse.json(
+    {
+      status: "registered",
+      message: waitlistSuccessMessage(),
+    },
+    { status: 200 }
+  );
 }
 
 export async function POST(request: NextRequest) {
@@ -94,32 +106,17 @@ export async function POST(request: NextRequest) {
         {
           code: "SUPABASE_NOT_CONFIGURED",
           error:
-            "Early-release registration is not active yet because the mailing list database is still being configured. Please check back shortly.",
+            "Early Access registration cannot save emails until the mailing-list database is connected. Please try again later.",
         },
-        { status: 503 }
-      );
-    }
-
-    const supabase = getSupabaseAdminClient();
-    if (!supabase) {
-      return NextResponse.json(
-        { error: "Database service unavailable." },
         { status: 503 }
       );
     }
 
     const normalizedEmail = normalizeEmail(rawEmail);
 
-    // Check existing record so re-subscribing or duplicate emails are handled cleanly
-    const { data: existing, error: lookupError } = await supabase
-      .from("waitlist_subscribers")
-      .select("id, confirmation_status")
-      .eq("game_slug", GAME_SLUG)
-      .eq("email_normalized", normalizedEmail)
-      .maybeSingle();
-
-    if (lookupError) {
-      console.error("[waitlist] lookup failed:", lookupError.code);
+    const lookup = await findWaitlistRecord(normalizedEmail);
+    if (lookup.errorCode) {
+      console.error("[waitlist] lookup failed:", lookup.errorCode);
       return NextResponse.json(
         {
           error:
@@ -129,74 +126,36 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (existing) {
-      if (existing.confirmation_status === "unsubscribed") {
-        const { error: reactivateError } = await supabase
-          .from("waitlist_subscribers")
-          .update({
-            confirmation_status: "pending",
-            consent_given: true,
-            consent_at: new Date().toISOString(),
-            unsubscribed_at: null,
-          })
-          .eq("id", existing.id);
-
-        if (reactivateError) {
-          console.error("[waitlist] reactivation failed:", reactivateError.code);
+    if (lookup.record) {
+      if (lookup.record.confirmation_status === "unsubscribed") {
+        const reactivated = await reactivateWaitlistRecord(lookup.record.id);
+        if (!reactivated.ok) {
+          console.error(
+            "[waitlist] reactivation failed:",
+            reactivated.errorCode
+          );
           return NextResponse.json(
             {
               error:
-                "Could not reactivate your email registration. Please try again.",
+                "Could not complete your email registration. Please try again.",
             },
             { status: 500 }
           );
         }
-
-        return NextResponse.json(
-          {
-            status: "reactivated",
-            message:
-              "Welcome back. Your email has been re-added to the Backrooms: Lost In Time Early Access Notify list.",
-          },
-          { status: 200 }
-        );
       }
 
-      return NextResponse.json(
-        {
-          code: "DUPLICATE_EMAIL",
-          error:
-            "This email address is already registered on the Backrooms: Lost In Time Early Access Notify list.",
-        },
-        { status: 409 }
-      );
+      // Same success copy as a first-time signup so the form cannot be used
+      // to discover whether an address is already on the list.
+      return genericSuccess();
     }
 
-    const { error: insertError } = await supabase
-      .from("waitlist_subscribers")
-      .insert({
-        email: normalizedEmail,
-        game_slug: GAME_SLUG,
-        consent_given: true,
-        consent_at: new Date().toISOString(),
-        consent_version: "v1",
-        confirmation_status: "pending",
-        source_ip_hash: ipHash,
-      });
+    const inserted = await insertWaitlistRecord({
+      emailNormalized: normalizedEmail,
+      ipHash,
+    });
 
-    if (insertError) {
-      if (insertError.code === "23505") {
-        return NextResponse.json(
-          {
-            code: "DUPLICATE_EMAIL",
-            error:
-              "This email address is already registered on the Backrooms: Lost In Time Early Access Notify list.",
-          },
-          { status: 409 }
-        );
-      }
-
-      console.error("[waitlist] insert failed:", insertError.code);
+    if (!inserted.ok) {
+      console.error("[waitlist] insert failed:", inserted.errorCode);
       return NextResponse.json(
         {
           error:
@@ -206,14 +165,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    return NextResponse.json(
-      {
-        status: "registered",
-        message:
-          "You're registered for Early Access Notify. You'll receive early-release notifications, major announcements, and a chance for early access.",
-      },
-      { status: 201 }
-    );
+    return genericSuccess();
   } catch (error) {
     console.error("[waitlist] unexpected error:", error);
     return NextResponse.json(

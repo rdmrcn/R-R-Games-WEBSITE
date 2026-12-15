@@ -22,6 +22,7 @@ create table if not exists public.waitlist_subscribers (
   consent_version text not null default 'v1',
   confirmation_status text not null default 'pending'
     check (confirmation_status in ('pending', 'confirmed', 'unsubscribed')),
+  source_form text not null default 'early_access_notify',
   unsubscribe_token uuid not null default gen_random_uuid(),
   unsubscribed_at timestamptz null,
   source_ip_hash text null,

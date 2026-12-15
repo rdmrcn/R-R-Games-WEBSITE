@@ -15,13 +15,39 @@ Official web platform for **R&R Games**, an independent game development and pub
 
 ## Database & Environment Setup
 
-1. Run both Supabase SQL migrations in the Supabase SQL Editor:
+Early Access signup on `/games/backrooms-lost-in-time` writes to the existing Supabase table `waitlist_subscribers`. Vercel serverless cannot persist this list in a local file. Until the variables below are set on the Vercel project and a new production deploy finishes, `POST /api/waitlist` returns `503 SUPABASE_NOT_CONFIGURED` and the live form cannot store emails.
+
+1. Create or open the project's Supabase instance.
+2. Run these SQL migrations in the Supabase SQL Editor:
    - `supabase/migrations/001_create_waitlist_subscribers.sql`
    - `supabase/migrations/002_create_analytics_tables.sql`
-2. Copy `.env.example` to `.env.local` (or add the variables in Vercel Project Settings -> Environment Variables):
-   - **Supabase:** `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `WAITLIST_SECURITY_SALT`, `ANALYTICS_SECURITY_SALT`
-   - **Developer Dashboard Auth:** `DEVELOPER_ADMIN_PASSWORD` (min 8 chars), `DEVELOPER_SESSION_SECRET` (min 16 chars), optional `DEVELOPER_ADMIN_EMAIL`
+   - `supabase/migrations/003_waitlist_source_form.sql`
+3. Copy `.env.example` to `.env.local` (or add the variables in Vercel Project Settings -> Environment Variables). Required for live signup:
+   - `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL (`https://<project>.supabase.co`)
+   - `SUPABASE_SERVICE_ROLE_KEY` — server-only service role key. Never expose this in client code.
+   - `WAITLIST_SECURITY_SALT` — random string used to hash rate-limit identifiers
+   - `ANALYTICS_SECURITY_SALT` — random string for analytics visitor hashes
+   - **Developer Dashboard Auth (required to export the list):** `DEVELOPER_ADMIN_PASSWORD` (min 8 chars), `DEVELOPER_SESSION_SECRET` (min 16 chars), optional `DEVELOPER_ADMIN_EMAIL`
    - **Configurable Channels (optional until ready):** `NEXT_PUBLIC_STUDIO_CONTACT_EMAIL`, `NEXT_PUBLIC_BLIT_STEAM_URL`, `NEXT_PUBLIC_BLIT_YOUTUBE_URL`, `NEXT_PUBLIC_BLIT_X_URL`
+4. Redeploy the Vercel project after saving the environment variables.
+
+Do not invent placeholder secret values. The live form stays closed until the real Supabase URL and service role key are present.
+
+## Export Early Access emails for a later announcement
+
+This site stores the list only. It does not send announcement emails.
+
+1. Sign in at `/developer/login` with the developer admin credentials.
+2. Open `/developer/analytics`, go to **Email Registrations**, then **Open Protected List** and **Export CSV**.
+3. Or, while signed in, download `GET /api/developer/subscribers?format=csv`. Add `include=all` to also include unsubscribed rows.
+4. Direct SQL in the Supabase SQL Editor:
+
+```sql
+select email, game_slug, source_form, registered_at, confirmation_status
+from public.waitlist_subscribers
+where confirmation_status <> 'unsubscribed'
+order by registered_at desc;
+```
 
 ## Local Development
 

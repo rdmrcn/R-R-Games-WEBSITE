@@ -49,6 +49,7 @@ interface ProtectedSubscriber {
   id: string;
   email: string;
   game_slug: string;
+  source_form?: string;
   registered_at: string;
   consent_given: boolean;
   confirmation_status: string;
@@ -1362,10 +1363,17 @@ export function DeveloperAnalyticsDashboard({
                         type="button"
                         onClick={() =>
                           downloadCsv("rr-games-subscribers.csv", [
-                            ["Email", "Game", "Status", "Registered At"],
+                            [
+                              "Email",
+                              "Game",
+                              "Form",
+                              "Status",
+                              "Registered At",
+                            ],
                             ...subscribers.map((sub) => [
                               sub.email,
                               sub.game_slug,
+                              sub.source_form || "early_access_notify",
                               sub.confirmation_status,
                               sub.registered_at,
                             ]),
