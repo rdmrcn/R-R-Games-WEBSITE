@@ -38,7 +38,7 @@ export function StudioCraftSection() {
             <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/[0.08] bg-black shadow-2xl shadow-black/60">
               <Image
                 src={BRAND_ASSETS.studioCraftWebp}
-                alt="R&R Games dark interior illustration of two black cubes marked with silver and gold R letters"
+                alt="R&R Games dark anthracite studio interior with two stacked black cubes, one engraved with a machined R"
                 fill
                 sizes="(max-width: 1024px) 100vw, 820px"
                 className="object-cover object-center"
