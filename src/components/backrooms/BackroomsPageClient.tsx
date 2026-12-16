@@ -8,7 +8,6 @@ import type { GameSocialChannel } from "@/config/site";
 import { trackEvent } from "@/lib/analytics/client";
 import { BackroomsSubNav } from "./BackroomsSubNav";
 import { BackroomsHero } from "./BackroomsHero";
-import { BackroomsAboutSection } from "./BackroomsAboutSection";
 import { BackroomsFeaturesSection } from "./BackroomsFeaturesSection";
 import { BackroomsLevelsSection } from "./BackroomsLevelsSection";
 import { BackroomsEntitiesSection } from "./BackroomsEntitiesSection";
@@ -29,7 +28,6 @@ interface BackroomsPageClientProps {
 }
 
 const SIDEBAR_LINKS = [
-  { id: "about-game", file: "OVERVIEW.HTM", label: "Overview" },
   { id: "steam-wishlist", file: "STEAM.HTM", label: "Steam PC Release" },
   { id: "early-access", file: "NOTIFY.CGI", label: "Early Access Notify" },
   { id: "game-socials", file: "LINKS.HTM", label: "Official Channels" },
@@ -44,7 +42,6 @@ const SIDEBAR_LINKS = [
 ];
 
 const SCROLL_TRACKED_IDS = [
-  "about-game",
   "steam-wishlist",
   "early-access",
   "game-socials",
@@ -65,7 +62,7 @@ export function BackroomsPageClient({
   socials,
 }: BackroomsPageClientProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [activeSection, setActiveSection] = useState<string>("about-game");
+  const [activeSection, setActiveSection] = useState<string>("steam-wishlist");
 
   useEffect(() => {
     trackEvent("backrooms_page_open", { game: "backrooms-lost-in-time" });
@@ -247,7 +244,6 @@ export function BackroomsPageClient({
 
             {/* RIGHT MAIN DOCUMENT COLUMN: Classic Archival HTML Documents */}
             <div className="min-w-0 space-y-5">
-              <BackroomsAboutSection />
               <BackroomsSteamSection steamStoreUrl={steamStoreUrl} />
               <EarlyReleaseSection
                 isDatabaseConfigured={isDatabaseConfigured}
