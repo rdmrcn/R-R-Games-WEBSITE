@@ -33,12 +33,12 @@ export function StudioCraftSection() {
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-          {/* Left: Clean Uncluttered AAA Studio Workstation Photography */}
+          {/* Left: Dark interior R&R cubes illustration */}
           <div className="lg:col-span-7">
             <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/[0.08] bg-black shadow-2xl shadow-black/60">
               <Image
                 src={BRAND_ASSETS.studioCraftWebp}
-                alt="R&R Games minimalist dark game development workstation displaying 3D level lighting and audio production gear"
+                alt="R&R Games dark anthracite studio interior with two stacked black cubes, one engraved with a machined R"
                 fill
                 sizes="(max-width: 1024px) 100vw, 820px"
                 className="object-cover object-center"
