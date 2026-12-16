@@ -3,33 +3,34 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Clock } from "lucide-react";
-import { SITE_CONFIG, type StudioSocialChannel } from "@/config/site";
+import { SITE_CONFIG, type SocialChannelId } from "@/config/site";
 import {
   DiscordIcon,
-  SteamLogo,
+  InstagramIcon,
   TikTokIcon,
   XTwitterIcon,
   YouTubeIcon,
 } from "@/components/icons/BrandIcons";
 import { trackEvent } from "@/lib/analytics/client";
+import { socialEventFor } from "@/components/layout/SiteSocialLinks";
 
-function getStudioSocialIcon(id: StudioSocialChannel["id"]) {
+function getStudioSocialIcon(id: SocialChannelId) {
   switch (id) {
     case "youtube":
       return YouTubeIcon;
+    case "instagram":
+      return InstagramIcon;
+    case "tiktok":
+      return TikTokIcon;
     case "twitter":
       return XTwitterIcon;
     case "discord":
       return DiscordIcon;
-    case "tiktok":
-      return TikTokIcon;
-    case "steam-community":
-      return SteamLogo;
   }
 }
 
 export function StudioSocialLinksSection() {
-  const channels = SITE_CONFIG.studioSocials;
+  const channels = SITE_CONFIG.socials;
 
   return (
     <section
@@ -51,23 +52,26 @@ export function StudioSocialLinksSection() {
           </p>
         </div>
 
-        {/* Clean Symmetric Studio Social Links Grid: YouTube, Twitter/X, Discord, TikTok, Steam Community */}
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {channels.map((channel) => {
             const Icon = getStudioSocialIcon(channel.id);
 
             if (channel.active && channel.url) {
+              const eventName = socialEventFor(channel);
               return (
                 <a
                   key={channel.id}
                   href={channel.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent("nav_click", {
-                      target: `studio_social_${channel.id}`,
-                    })
-                  }
+                  onClick={() => {
+                    if (eventName) {
+                      trackEvent(eventName, {
+                        source: "contact_page_social_grid",
+                        channel: channel.id,
+                      });
+                    }
+                  }}
                   className="group flex flex-col justify-between border border-corp-navy-accent bg-corp-bg p-6 transition-colors hover:border-corp-silver hover:bg-corp-navy/50"
                 >
                   <div>
@@ -99,14 +103,13 @@ export function StudioSocialLinksSection() {
             return (
               <div
                 key={channel.id}
-                role="button"
                 aria-disabled="true"
                 title={`${channel.label} — official studio channel coming soon`}
-                className="flex cursor-not-allowed select-none flex-col justify-between border border-corp-border bg-corp-bg/85 p-6 text-corp-muted"
+                className="flex cursor-not-allowed select-none flex-col justify-between border border-corp-border bg-corp-bg/85 p-6 text-corp-muted opacity-80"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="flex h-12 w-12 items-center justify-center border border-corp-border bg-corp-surface text-corp-silver">
+                    <span className="flex h-12 w-12 items-center justify-center border border-corp-border bg-corp-surface text-corp-silver opacity-70">
                       <Icon className="h-5 w-5" />
                     </span>
                     <span className="inline-flex items-center gap-1.5 border border-corp-border bg-corp-surface px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-corp-muted">
@@ -130,7 +133,6 @@ export function StudioSocialLinksSection() {
             );
           })}
 
-          {/* 6th Balanced Card: Dedicated Game Channel Shortcut (Backrooms: Lost In Time TikTok) */}
           <Link
             href="/games/backrooms-lost-in-time#game-socials"
             onClick={() =>
@@ -143,10 +145,10 @@ export function StudioSocialLinksSection() {
             <div>
               <div className="flex items-center justify-between">
                 <span className="flex h-12 w-12 items-center justify-center border border-[#5e5232] bg-[#1e1b12] text-[#f3de8a]">
-                  <TikTokIcon className="h-5 w-5" />
+                  <InstagramIcon className="h-5 w-5" />
                 </span>
                 <span className="inline-flex items-center gap-1 border border-[#e5cd77]/50 bg-[#1e1b12] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#f3de8a]">
-                  <span>Active Game Channel</span>
+                  <span>Active Game Channels</span>
                   <ArrowUpRight className="h-3 w-3" />
                 </span>
               </div>
@@ -156,8 +158,10 @@ export function StudioSocialLinksSection() {
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-corp-muted">
                 Looking for game-specific updates? Visit the dedicated
-                Backrooms: Lost In Time social channels, including our active
-                TikTok (<span className="text-[#f3de8a]">@projectmegr</span>).
+                Backrooms: Lost In Time social channels, including live
+                Instagram (
+                <span className="text-[#f3de8a]">@blit_steam</span>) and TikTok
+                (<span className="text-[#f3de8a]">@projectmegr</span>).
               </p>
             </div>
 

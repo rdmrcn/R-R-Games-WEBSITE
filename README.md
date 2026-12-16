@@ -9,7 +9,7 @@ Official web platform for **R&R Games**, an independent game development and pub
    - Original 3D architectural studio sculpture & geometric vector artwork, multi-title Games dropdown navigation, Featured Game showcase, Upcoming Releases portfolio, About the Studio, News, and Contact.
 2. **Backrooms: Lost In Time Dedicated Game Website (`/games/backrooms-lost-in-time`)**:
    - Distinct game identity in **aged yellow, warm cream, black, white, muted blue, industrial grey, and amber**, with M.E.G. research documentation aesthetics.
-   - Features the illustrated **Backrooms: Lost In Time** game logo, authentic gameplay screenshots, confirmed Level Exploration archive, Entity Archive, Media Gallery + Lightbox, Development Info, M.E.G. Terminal 07 archive, dedicated Steam/Wishlist section (`WISHLIST FOR THE UPCOMING RELEASE` / `WILL BE RELEASED SOON`), Early-Release Email Registration (`JOIN THE M.E.G. RESEARCH LIST`), and game-specific 3-icon social section (TikTok active, YouTube & X disabled placeholders until official URLs exist).
+   - Features the illustrated **Backrooms: Lost In Time** game logo, authentic gameplay screenshots, confirmed Level Exploration archive, Entity Archive, Media Gallery + Lightbox, Development Info, M.E.G. Terminal 07 archive, dedicated Steam/Wishlist section (`WISHLIST FOR THE UPCOMING RELEASE` / `WILL BE RELEASED SOON`), Early-Release Email Registration (`JOIN THE M.E.G. RESEARCH LIST`), and a 5-icon social row (YouTube empty, Instagram `@blit_steam` active, TikTok `@projectmegr` active, Twitter/X empty, Discord empty). The same row is used in the site header, footer, and studio/contact pages.
 3. **Private Developer Analytics Dashboard (`/developer/analytics`)**:
    - Admin-authenticated corporate analytics tool (anthracite & dark navy UI) with Overview KPIs & previous-period comparisons, Website Analytics, Page Performance, Traffic Sources & UTM campaigns, Visitor Countries & Devices, Real-Time Activity, Game Page Performance & interaction events, and Email Registrations + separate protected Subscriber Management.
 
@@ -28,7 +28,7 @@ Early Access signup on `/games/backrooms-lost-in-time` writes to the existing Su
    - `WAITLIST_SECURITY_SALT` — random string used to hash rate-limit identifiers
    - `ANALYTICS_SECURITY_SALT` — random string for analytics visitor hashes
    - **Developer Dashboard Auth (required to export the list):** `DEVELOPER_ADMIN_PASSWORD` (min 8 chars), `DEVELOPER_SESSION_SECRET` (min 16 chars), optional `DEVELOPER_ADMIN_EMAIL`
-   - **Configurable Channels (optional until ready):** `NEXT_PUBLIC_STUDIO_CONTACT_EMAIL`, `NEXT_PUBLIC_BLIT_STEAM_URL`, `NEXT_PUBLIC_BLIT_YOUTUBE_URL`, `NEXT_PUBLIC_BLIT_X_URL`
+   - **Configurable Channels (optional until ready):** `NEXT_PUBLIC_STUDIO_CONTACT_EMAIL`, `NEXT_PUBLIC_BLIT_STEAM_URL`. Official Instagram and TikTok URLs live in `src/config/site.ts`; YouTube, Twitter/X, and Discord stay empty until real destinations exist.
 4. Redeploy the Vercel project after saving the environment variables.
 
 Do not invent placeholder secret values. The live form stays closed until the real Supabase URL and service role key are present.

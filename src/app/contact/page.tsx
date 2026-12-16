@@ -7,7 +7,7 @@ import { StudioSocialLinksSection } from "@/components/studio/StudioSocialLinksS
 export const metadata: Metadata = {
   title: "Contact & Social Links",
   description:
-    "Contact R&R Games for business, publishing, press, and automation collaborations, and connect with our official YouTube, Twitter/X, Discord, TikTok, and Steam Community channels.",
+    "Contact R&R Games for business, publishing, press, and automation collaborations, and connect with our official Instagram, TikTok, YouTube, Twitter/X, and Discord channels.",
   alternates: {
     canonical: "/contact",
   },
@@ -37,7 +37,7 @@ export default function ContactPage() {
       {/* Studio Business / Press / Collaboration Inquiries */}
       <ContactSection showPageLink={false} />
 
-      {/* Dedicated Studio Social Links: YouTube, Twitter/X, Discord, TikTok, Steam Community */}
+      {/* Dedicated Studio Social Links: YouTube, Instagram, TikTok, Twitter/X, Discord */}
       <StudioSocialLinksSection />
     </div>
   );
