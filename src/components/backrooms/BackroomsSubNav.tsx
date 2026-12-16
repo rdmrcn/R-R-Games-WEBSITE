@@ -4,7 +4,6 @@ import React from "react";
 import Link from "next/link";
 
 const NAV_LINKS = [
-  { id: "about-game", label: "OVERVIEW", href: "#about-game" },
   { id: "steam-wishlist", label: "STEAM", href: "#steam-wishlist" },
   { id: "early-access", label: "EARLY ACCESS", href: "#early-access" },
   { id: "game-socials", label: "LINKS", href: "#game-socials" },
@@ -22,7 +21,7 @@ interface BackroomsSubNavProps {
 }
 
 export function BackroomsSubNav({
-  activeSection = "about-game",
+  activeSection = "steam-wishlist",
 }: BackroomsSubNavProps) {
   return (
     <div className="sticky top-16 z-40 border-b-2 border-[#595444] bg-[#d6d0bc] text-[#151410]">
