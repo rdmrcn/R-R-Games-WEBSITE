@@ -4,6 +4,7 @@ export type AnalyticsEventName =
   | "backrooms_card_click"
   | "backrooms_page_open"
   | "social_tiktok_click"
+  | "social_instagram_click"
   | "social_youtube_click"
   | "social_x_click"
   | "steam_wishlist_click"

@@ -42,6 +42,8 @@ export function classifyTrafficSource(params: {
   const utm = params.utmSource?.trim().toLowerCase() || "";
   if (utm) {
     if (utm.includes("tiktok")) return { source: "TikTok", referrerDomain: "tiktok.com" };
+    if (utm.includes("instagram"))
+      return { source: "Instagram", referrerDomain: "instagram.com" };
     if (utm.includes("youtube") || utm === "yt")
       return { source: "YouTube", referrerDomain: "youtube.com" };
     if (utm === "x" || utm.includes("twitter"))
@@ -73,6 +75,8 @@ export function classifyTrafficSource(params: {
     if (host.includes("google.")) return { source: "Google", referrerDomain: host };
     if (host.includes("bing.com")) return { source: "Bing", referrerDomain: host };
     if (host.includes("tiktok.com")) return { source: "TikTok", referrerDomain: host };
+    if (host.includes("instagram.com"))
+      return { source: "Instagram", referrerDomain: host };
     if (host.includes("youtube.com") || host === "youtu.be")
       return { source: "YouTube", referrerDomain: host };
     if (host === "t.co" || host.includes("twitter.com") || host === "x.com")

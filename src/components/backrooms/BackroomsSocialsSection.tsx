@@ -4,26 +4,32 @@ import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { GameSocialChannel } from "@/config/site";
 import {
+  DiscordIcon,
+  InstagramIcon,
   TikTokIcon,
-  YouTubeIcon,
   XTwitterIcon,
+  YouTubeIcon,
 } from "@/components/icons/BrandIcons";
-import { trackEvent, type AnalyticsEventName } from "@/lib/analytics/client";
+import { socialEventFor } from "@/components/layout/SiteSocialLinks";
+import { trackEvent } from "@/lib/analytics/client";
 
 interface BackroomsSocialsSectionProps {
   socials: readonly GameSocialChannel[];
 }
 
 function getSocialIcon(id: GameSocialChannel["id"]) {
-  if (id === "tiktok") return TikTokIcon;
-  if (id === "youtube") return YouTubeIcon;
-  return XTwitterIcon;
-}
-
-function getSocialEvent(id: GameSocialChannel["id"]): AnalyticsEventName {
-  if (id === "tiktok") return "social_tiktok_click";
-  if (id === "youtube") return "social_youtube_click";
-  return "social_x_click";
+  switch (id) {
+    case "youtube":
+      return YouTubeIcon;
+    case "instagram":
+      return InstagramIcon;
+    case "tiktok":
+      return TikTokIcon;
+    case "twitter":
+      return XTwitterIcon;
+    case "discord":
+      return DiscordIcon;
+  }
 }
 
 export function BackroomsSocialsSection({
@@ -58,23 +64,25 @@ export function BackroomsSocialsSection({
           </span>
         </div>
 
-        {/* Classic Retro Link Directory Grid */}
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {socials.map((channel) => {
             const Icon = getSocialIcon(channel.id);
 
             if (channel.active && channel.url) {
+              const eventName = socialEventFor(channel);
               return (
                 <a
                   key={channel.id}
                   href={channel.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent(getSocialEvent(channel.id), {
-                      game: "backrooms-lost-in-time",
-                    })
-                  }
+                  onClick={() => {
+                    if (eventName) {
+                      trackEvent(eventName, {
+                        game: "backrooms-lost-in-time",
+                      });
+                    }
+                  }}
                   className="retro-btn-yellow flex items-center justify-between gap-3 px-4 py-3.5"
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -96,10 +104,9 @@ export function BackroomsSocialsSection({
             return (
               <div
                 key={channel.id}
-                role="button"
                 aria-disabled="true"
                 title={`${channel.label} — official channel coming soon`}
-                className="retro-inset flex cursor-not-allowed select-none items-center justify-between gap-3 bg-[#e6dfd0] px-4 py-3.5 text-[#6a6558]"
+                className="retro-inset flex cursor-not-allowed select-none items-center justify-between gap-3 bg-[#e6dfd0] px-4 py-3.5 text-[#6a6558] opacity-80"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <Icon className="h-5 w-5 shrink-0 opacity-60" />

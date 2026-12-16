@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
+import { SiteSocialLinks } from "@/components/layout/SiteSocialLinks";
 import { trackEvent } from "@/lib/analytics/client";
 
 const INQUIRY_LANES = [
@@ -82,7 +83,7 @@ export function ContactSection({
         </div>
 
         {/* Minimal Executive Contact Bar */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border border-white/[0.09] bg-[#10131a] px-6 py-6 sm:flex-row sm:items-center sm:px-8">
+        <div className="mt-10 flex flex-col items-start justify-between gap-5 border border-white/[0.09] bg-[#10131a] px-6 py-6 sm:px-8 lg:flex-row lg:items-center">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-corp-muted">
               Official Studio Contact Email
@@ -103,7 +104,16 @@ export function ContactSection({
               </p>
             )}
           </div>
-          <p className="max-w-md text-xs leading-relaxed text-corp-muted sm:text-right">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-corp-muted">
+              Official Channels
+            </p>
+            <SiteSocialLinks
+              className="mt-2 flex items-center gap-0.5"
+              source="studio_contact_social_row"
+            />
+          </div>
+          <p className="max-w-md text-xs leading-relaxed text-corp-muted lg:text-right">
             Our dedicated corporate contact address will be published here once
             finalized. Follow our official social channels on the{" "}
             <Link

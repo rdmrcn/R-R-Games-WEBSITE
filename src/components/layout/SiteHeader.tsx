@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
 import { STUDIO_GAMES } from "@/data/games";
 import { RRGamesLogo } from "@/components/brand/RRGamesLogo";
+import { SiteSocialLinks } from "@/components/layout/SiteSocialLinks";
 import { trackEvent } from "@/lib/analytics/client";
 
 export function SiteHeader() {
@@ -190,8 +191,12 @@ export function SiteHeader() {
           </Link>
         </nav>
 
-        {/* Corporate Action CTA */}
-        <div className="hidden lg:flex items-center gap-3">
+        {/* Compact official social row + featured title CTA */}
+        <div className="hidden lg:flex items-center gap-4">
+          <SiteSocialLinks
+            className="flex items-center gap-0.5"
+            source="header_social_row"
+          />
           <Link
             href="/games/backrooms-lost-in-time"
             onClick={() =>
@@ -284,6 +289,15 @@ export function SiteHeader() {
             >
               Contact
             </Link>
+            <div className="pt-4">
+              <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-corp-muted">
+                Official Channels
+              </p>
+              <SiteSocialLinks
+                className="flex items-center gap-1"
+                source="mobile_header_social_row"
+              />
+            </div>
           </nav>
         </div>
       )}

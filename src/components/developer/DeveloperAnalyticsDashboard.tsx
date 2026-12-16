@@ -638,7 +638,13 @@ export function DeveloperAnalyticsDashboard({
                     </div>
                     <div className="flex items-center justify-between border border-corp-border bg-corp-bg px-3.5 py-2.5">
                       <span className="text-corp-muted">Game Socials</span>
-                      <span className="text-corp-silver">1 / 3 ACTIVE</span>
+                      <span className="text-corp-silver">
+                        {
+                          SITE_CONFIG.socials.filter((c) => c.active && c.url)
+                            .length
+                        }{" "}
+                        / {SITE_CONFIG.socials.length} ACTIVE
+                      </span>
                     </div>
                   </div>
 
@@ -905,7 +911,7 @@ export function DeveloperAnalyticsDashboard({
                   Traffic Sources, Referrers &amp; UTM Campaigns
                 </h2>
                 <p className="mt-1 text-xs text-corp-muted">
-                  Tracks Direct, Google, Bing, TikTok, YouTube, X / Twitter,
+                  Tracks Direct, Google, Bing, TikTok, Instagram, YouTube, X / Twitter,
                   Reddit, Steam, external referrers, and UTM campaign tags.
                 </p>
               </div>

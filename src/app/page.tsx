@@ -17,6 +17,9 @@ export default function HomePage() {
     logo: `${SITE_CONFIG.siteUrl}/branding/rr-games-logo-transparent.png`,
     description:
       "Independent game development and software studio mainly focused on Steam PC multiplayer and high-quality horror games, alongside mobile games, apps, and automation projects.",
+    sameAs: SITE_CONFIG.socials
+      .filter((channel) => channel.active && channel.url)
+      .map((channel) => channel.url as string),
   };
 
   return (

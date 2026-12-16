@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { SITE_CONFIG } from "@/config/site";
 import { STUDIO_GAMES } from "@/data/games";
 import { RRGamesLogo } from "@/components/brand/RRGamesLogo";
+import { SiteSocialLinks } from "@/components/layout/SiteSocialLinks";
 
 export function SiteFooter() {
   const pathname = usePathname();
@@ -33,6 +34,10 @@ export function SiteFooter() {
               original worlds, distinctive atmosphere, and focused player
               experiences.
             </p>
+            <SiteSocialLinks
+              className="flex items-center gap-0.5"
+              source="footer_social_row"
+            />
           </div>
 
           {/* Studio Navigation */}
