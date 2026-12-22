@@ -7,7 +7,6 @@ import { StudioCraftSection } from "@/components/studio/StudioCraftSection";
 import { FeaturedGameSection } from "@/components/studio/FeaturedGameSection";
 import { UpdatesSection } from "@/components/studio/UpdatesSection";
 import { ContactSection } from "@/components/studio/ContactSection";
-import { HomepageTeaserSection } from "@/components/studio/HomepageTeaserSection";
 
 export default function HomePage() {
   const organizationJsonLd = {
@@ -45,8 +44,6 @@ export default function HomePage() {
       <UpdatesSection />
       {/* 7. Contact & Collaborations */}
       <ContactSection />
-      {/* 8. Cinematic teaser — bottom of homepage, paused until click */}
-      <HomepageTeaserSection />
     </>
   );
 }
