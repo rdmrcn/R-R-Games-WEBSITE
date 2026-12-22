@@ -21,21 +21,22 @@ export const BLIT_TIKTOK_URL =
   "https://www.tiktok.com/@projectmegr?_r=1&_t=ZS-9Byy3ll81lV";
 export const BLIT_INSTAGRAM_URL =
   "https://www.instagram.com/blit_steam?knvt=bjd1OWowNWN0aHBv&utm_source=qr";
+export const BLIT_YOUTUBE_URL = "https://www.youtube.com/@backroomslostintime";
 
 /**
  * Canonical social row used in header, footer, studio, contact, and the
  * Backrooms page. Order is fixed:
- * YouTube (empty) → Instagram (live) → TikTok (live) → Twitter/X (empty) → Discord (empty).
- * Do not invent YouTube, Twitter, or Discord destinations.
+ * YouTube (live) → Instagram (live) → TikTok (live) → Twitter/X (empty) → Discord (empty).
+ * Do not invent Twitter or Discord destinations.
  */
 export const SOCIALS = [
   {
     id: "youtube",
     label: "YouTube",
     description: "Official trailers, developer logs, and studio showcases.",
-    handle: null,
-    url: null,
-    active: false,
+    handle: "@backroomslostintime",
+    url: BLIT_YOUTUBE_URL,
+    active: true,
   },
   {
     id: "instagram",
